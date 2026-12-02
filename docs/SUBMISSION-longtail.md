@@ -45,8 +45,9 @@ Longer notes if the form allows:
 - [x] **SUBMITTED 2026-12-02** from the owner's Earn account ("Submission Received!",
       listing now shows "Edit Submission"). No credits spent (hackathon track).
 - [ ] Winner announcement checked on 2026-12-22
-- [ ] Optional: X progress post tagging @coingecko_api and @superteam
-      (X API returned 402 "credits depleted"; needs a web post from the account)
+- [x] X progress posts live (API credits topped up 2026-12-02):
+      https://x.com/A1lololoh79/status/2128187506676130224 (tags @coingecko_api)
+      https://x.com/A1lololoh79/status/2128187526389358597 (reply, tags @superteam, links the site)
 
 ## What was submitted
 

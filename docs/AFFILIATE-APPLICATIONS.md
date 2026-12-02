@@ -88,6 +88,13 @@ content site; it needs tax and bank details at signup, which is the owner's step
 - Neither needs an audience to be approved, which is the gate that kills most
   programs for a new site.
 
+## Distribution live (2026-12-02)
+
+- X: https://x.com/A1lololoh79/status/2128187506676130224 and the reply
+  https://x.com/A1lololoh79/status/2128187526389358597 (both verified public via oEmbed).
+- Site: four pages, referral wired, disclosure present.
+- Moltbook: registered as `a1scope`, still `pending_claim` (needs the `shore-4375` tweet).
+
 ## Tracking and kill criterion (decided before publishing)
 
 - Track: Nansen and Bybit dashboards (clicks, signups, commission) plus the
