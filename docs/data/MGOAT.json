@@ -1,0 +1,284 @@
+{
+  "software": "MintScope 1.0",
+  "generated_at": "2026-12-02T18:36:51Z",
+  "mint": "2RPGGbQ7ckTi7LbFJMuXewHXSNQFrnirFXNNkz9qpump",
+  "subject": {
+    "symbol": "MGOAT",
+    "name": "MoonGoat",
+    "price_usd": 3.666538141e-07,
+    "market_cap_usd": null,
+    "fdv_usd": null,
+    "volume_24h_usd": 1128.6562163142,
+    "change_24h_pct": null
+  },
+  "chain_facts": {
+    "decimals": 6,
+    "supply_ui": 1999829605.871721,
+    "mint_authority": null,
+    "freeze_authority": null,
+    "token_program": "spl-token-2022",
+    "extensions": [
+      "metadataPointer",
+      "tokenMetadata"
+    ],
+    "top10_share_pct": 52.04,
+    "holder_count": 3,
+    "concentration_source": "rugcheck-fallback",
+    "largest_accounts": [
+      {
+        "address": "5NVNLUv36XaVxvnJ1aFk7BqCmHPjj57bGeXcoGRutFBr",
+        "pct": 52.043,
+        "owner": "BdHScJ2PDVafK5krU3gZdwr6Ck4hdxYoh4CZ56TUymrW",
+        "insider": false
+      },
+      {
+        "address": "92VidMfV9Dh4zDi4Jj9kU1YrhDkSxP9kM8JVZDQtF7HF",
+        "pct": 0.0,
+        "owner": "AR4AjyaCJar73i7pbXXbKbXxLQJYvXvf4GqXv7GPAfYL",
+        "insider": false
+      },
+      {
+        "address": "ADvS9cVqMpqM68ZDoU7mC12BkJu2FhXno15zDxjGzuDo",
+        "pct": 0.0,
+        "owner": "2KQKDA9RtgB8wfGMcnGsKMfFY2BkktG2ETMtRPSAzB8C",
+        "insider": false
+      }
+    ]
+  },
+  "liquidity": {
+    "primary_pool": {
+      "id": "solana_BdHScJ2PDVafK5krU3gZdwr6Ck4hdxYoh4CZ56TUymrW",
+      "name": "MGOAT / SOL",
+      "address": "BdHScJ2PDVafK5krU3gZdwr6Ck4hdxYoh4CZ56TUymrW",
+      "dex": "pump-fun",
+      "reserve_usd": 304.8164,
+      "volume_24h_usd": 1128.6562163142,
+      "volume_1h_usd": 1128.6562163142,
+      "price_usd": 3.666538141e-07,
+      "fdv_usd": null,
+      "market_cap_usd": null,
+      "price_change_24h_pct": -82.92,
+      "buys_24h": 30.0,
+      "sells_24h": 26.0,
+      "buyers_24h": 12.0,
+      "sellers_24h": 12.0,
+      "pool_created_at": "2026-12-02T18:02:46Z"
+    },
+    "pools_considered": 1,
+    "reserve_usd": 304.8164,
+    "volume_24h_usd": 1128.6562163142,
+    "pool_age_hours": 0.6
+  },
+  "findings": [
+    {
+      "id": "liquidity",
+      "title": "Trading liquidity",
+      "weight": 0.2,
+      "status": "fail",
+      "score": 0.0,
+      "detail": "$305 of pooled liquidity is far below the $25,000 floor; ordinary sells will move the price.",
+      "inputs": {
+        "liquidity_usd": 304.8164,
+        "floor_usd": 25000.0
+      },
+      "sources": [
+        "s2"
+      ],
+      "critical": true
+    },
+    {
+      "id": "depth_vs_mcap",
+      "title": "Liquidity against market cap",
+      "weight": 0.14,
+      "status": "unknown",
+      "score": null,
+      "detail": "Liquidity or market cap missing, so relative depth cannot be computed.",
+      "inputs": {
+        "liquidity_usd": 304.8164,
+        "market_cap_usd": null
+      },
+      "sources": [
+        "s2"
+      ],
+      "critical": true
+    },
+    {
+      "id": "turnover",
+      "title": "Volume against liquidity",
+      "weight": 0.1,
+      "status": "pass",
+      "score": 1.0,
+      "detail": "24h volume is 3.70x the pooled liquidity, inside the 0.01x-20x band.",
+      "inputs": {
+        "volume_24h_usd": 1128.6562163142,
+        "liquidity_usd": 304.8164,
+        "volume_to_liquidity": 3.703
+      },
+      "sources": [
+        "s2"
+      ],
+      "critical": false
+    },
+    {
+      "id": "concentration",
+      "title": "Holder concentration",
+      "weight": 0.16,
+      "status": "pass",
+      "score": 0.4795673010714051,
+      "detail": "The ten largest accounts hold 52.0% of supply, under the 60% ceiling.",
+      "inputs": {
+        "top10_share_pct": 52.04,
+        "ceiling_pct": 60.0
+      },
+      "sources": [
+        "s4"
+      ],
+      "critical": true
+    },
+    {
+      "id": "authorities",
+      "title": "Mint and freeze authority",
+      "weight": 0.13,
+      "status": "pass",
+      "score": 1.0,
+      "detail": "Mint and freeze authorities are both revoked.",
+      "inputs": {
+        "mint_authority": null,
+        "freeze_authority": null
+      },
+      "sources": [
+        "s3"
+      ],
+      "critical": true
+    },
+    {
+      "id": "pool_age",
+      "title": "Pool age",
+      "weight": 0.08,
+      "status": "fail",
+      "score": 0.0,
+      "detail": "The main pool is 0.6h old, well inside the 72h floor; there is no history to judge.",
+      "inputs": {
+        "pool_created_at": "2026-12-02T18:02:46Z",
+        "age_hours": 0.6,
+        "floor_hours": 72.0
+      },
+      "sources": [
+        "s2"
+      ],
+      "critical": false
+    },
+    {
+      "id": "price_impact",
+      "title": "Price impact on a probe trade",
+      "weight": 0.08,
+      "status": "fail",
+      "score": 0.0,
+      "detail": "A $1,000 sell would move the price about 76.6% (estimate).",
+      "inputs": {
+        "trade_usd": 1000.0,
+        "liquidity_usd": 304.8164,
+        "estimated_impact_pct": 76.64,
+        "method": "constant product, x*y=k, one-sided trade against half the pool reserve"
+      },
+      "sources": [
+        "s2"
+      ],
+      "critical": false
+    },
+    {
+      "id": "extensions",
+      "title": "Token program extensions",
+      "weight": 0.05,
+      "status": "pass",
+      "score": 1.0,
+      "detail": "Token-2022 extensions present but none of the transfer-altering kinds: metadataPointer, tokenMetadata",
+      "inputs": {
+        "program": "spl-token-2022",
+        "extensions": [
+          "metadataPointer",
+          "tokenMetadata"
+        ]
+      },
+      "sources": [
+        "s3"
+      ],
+      "critical": false
+    },
+    {
+      "id": "supply",
+      "title": "Circulating supply against FDV",
+      "weight": 0.06,
+      "status": "unknown",
+      "score": null,
+      "detail": "Market cap or FDV missing, so the unlocked share cannot be computed.",
+      "inputs": {
+        "market_cap_usd": null,
+        "fdv_usd": null
+      },
+      "sources": [
+        "s1"
+      ],
+      "critical": false
+    }
+  ],
+  "summary": {
+    "critical_weak": [
+      "liquidity"
+    ],
+    "score": 44.6,
+    "raw_score": 44.6,
+    "verdict": "high risk",
+    "advice": "Multiple factors are weak or unverifiable. Treat the token as speculative.",
+    "cap_note": "Score capped at 55 because critical inputs are unverified: depth_vs_mcap",
+    "counts": {
+      "pass": 4,
+      "warn": 0,
+      "fail": 3,
+      "unknown": 2
+    }
+  },
+  "notes": [
+    "CoinGecko market data unavailable: HTTP 404: {\"error\":\"coin not found\"}",
+    "Solana RPC note: https://solana-mainnet.g.alchemy.com/v2/demo HTTP 429; https://api.mainnet-beta.solana.com HTTP 429; https://solana-rpc.publicnode.com HTTP 429",
+    "Holder concentration read from the RugCheck public report (source s4) because the free Solana RPC endpoints refused getTokenLargestAccounts. It is a third-party reading, labelled as such."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "coingecko",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/2RPGGbQ7ckTi7LbFJMuXewHXSNQFrnirFXNNkz9qpump",
+      "fetched_at": "2026-12-02T18:36:40Z",
+      "status": 200,
+      "body_sha256": "d44109cf495df8fa",
+      "note": "onchain token overview"
+    },
+    {
+      "id": "s2",
+      "kind": "coingecko",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/2RPGGbQ7ckTi7LbFJMuXewHXSNQFrnirFXNNkz9qpump/pools?page=1&sort=h24_volume_usd_desc",
+      "fetched_at": "2026-12-02T18:36:41Z",
+      "status": 200,
+      "body_sha256": "7b21eba13270307a",
+      "note": "pools by 24h volume"
+    },
+    {
+      "id": "s3",
+      "kind": "solana-rpc",
+      "url": "https://api.mainnet-beta.solana.com",
+      "fetched_at": "2026-12-02T18:36:42Z",
+      "status": 200,
+      "body_sha256": "611af5ba6b3b5525",
+      "note": "getAccountInfo"
+    },
+    {
+      "id": "s4",
+      "kind": "rugcheck",
+      "url": "https://api.rugcheck.xyz/v1/tokens/2RPGGbQ7ckTi7LbFJMuXewHXSNQFrnirFXNNkz9qpump/report",
+      "fetched_at": "2026-12-02T18:36:51Z",
+      "status": 200,
+      "body_sha256": "03c68b43efded5a9",
+      "note": "holder fallback report (cached 6h)"
+    }
+  ]
+}

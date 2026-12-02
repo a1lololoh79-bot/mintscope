@@ -50,6 +50,15 @@
         }
       ],
       "verdict": "blocked"
+    },
+    {
+      "reviewed_at": "2026-12-02T18:21:42.431649Z",
+      "rules_version": "2026-12-02.1",
+      "platform": "x",
+      "text": "For the record: those are measurements of pooled liquidity and holder count on 2026-12-02, not a judgement about anyone's intent. Data changes every block. Not investment advice.",
+      "evidence": "https://a1lololoh79-bot.github.io/mintscope/blog/newest-pools-batch.html",
+      "findings": [],
+      "verdict": "approved"
     }
   ]
 }

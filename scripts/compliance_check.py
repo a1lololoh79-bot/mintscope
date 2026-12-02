@@ -51,8 +51,13 @@ def check_page(path: Path) -> dict:
         if not any(re.search(p, low) for p in DISCLOSURE_PATTERNS):
             findings.append(("C1", "affiliate link without disclosure"))
         else:
-            first_link = min((html.find(m) for m in affiliate if html.find(m) >= 0), default=-1)
-            disc = min((low.find(p.strip("\\")) for p in ("affiliate disclosure", "may earn a commission") if low.find(p.strip("\\")) >= 0), default=-1)
+            # Both offsets must come from the SAME string. Comparing an index in the
+            # raw HTML with one in the tag-stripped text made every long page look
+            # like a distant disclosure.
+            raw_low = html.lower()
+            first_link = min((raw_low.find(m) for m in affiliate if raw_low.find(m) >= 0), default=-1)
+            disc = min((raw_low.find(p) for p in ("affiliate disclosure", "may earn a commission")
+                        if raw_low.find(p) >= 0), default=-1)
             if first_link >= 0 and disc >= 0 and abs(disc - first_link) > 2500:
                 findings.append(("C2", "disclosure more than ~2500 chars from the link"))
 
@@ -96,7 +101,8 @@ def main() -> int:
                     metavar=("RULE", "REASON"))
     args = ap.parse_args()
 
-    pages = [Path(p) for p in args.page] if args.page else sorted(DOCS.glob("*.html")) + sorted(DOCS.glob("blog/*.html"))
+    pages = ([Path(p) for p in args.page] if args.page
+             else sorted(DOCS.glob("*.html")) + sorted(DOCS.glob("blog/*.html")) + sorted(DOCS.glob("t/*.html")))
     results = [check_page(p) for p in pages]
 
     overrides = {r: reason for r, reason in args.override}

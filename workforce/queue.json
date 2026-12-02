@@ -1,0 +1,97 @@
+[
+  {
+    "type": "token",
+    "mint": "FL4X6959BhL4ZV6AS2ErV9aRkSEQEgbeQzdBHvrpump",
+    "symbol": "kittylick",
+    "reserve_usd": 1841.5638,
+    "added_at": "2026-12-02T19:11:31Z"
+  },
+  {
+    "type": "token",
+    "mint": "AwfyHW9257roRU2ZMmh3vMbU74kqtHfcZHzMyWmZpump",
+    "symbol": "GrenCAT",
+    "reserve_usd": 1766.1844,
+    "added_at": "2026-12-02T19:11:31Z"
+  },
+  {
+    "type": "token",
+    "mint": "2yN6Ndc41cfYxDaLMtMgx4BL9isXPT8SxkEm8NzSpump",
+    "symbol": "VOUCH",
+    "reserve_usd": 667.4019,
+    "added_at": "2026-12-02T19:11:31Z"
+  },
+  {
+    "type": "token",
+    "mint": "9Qzth5xcYyZBocdvLKwCp7sf1KhZ7EGUoEv8cXCDpump",
+    "symbol": "Stacy",
+    "reserve_usd": 2340.316,
+    "added_at": "2026-12-02T19:11:31Z"
+  },
+  {
+    "type": "token",
+    "mint": "DmQC86eMKTRd6nY8c5KuFN5WM1JHG6SinTPJkvkVpump",
+    "symbol": "PUMP",
+    "reserve_usd": 899.4844,
+    "added_at": "2026-12-02T19:11:31Z"
+  },
+  {
+    "type": "bounty",
+    "title": "The Raenest Global Bounty - Writing, Video & Animation Bounty",
+    "url": "https://earn.superteam.fun/listing/the-raenest-global-bounty-writing-video-and-animation/",
+    "deadline": "2026-12-13T22:59:59.000Z"
+  },
+  {
+    "type": "bounty",
+    "title": "MultiHopper Build & Route Challenge | Up to $50,000 + Revenue Share",
+    "url": "https://earn.superteam.fun/listing/multihopper-build-and-route-challenge-up-to-dollar50000-revenue-share-1/",
+    "deadline": "2027-01-11T21:59:59.000Z"
+  },
+  {
+    "type": "bounty",
+    "title": "Create Content About KriptoK · 200 USDC Creator Challenge",
+    "url": "https://earn.superteam.fun/listing/kriptok-creator-challenge-01/",
+    "deadline": "2026-12-02T20:59:59.000Z"
+  },
+  {
+    "type": "bounty",
+    "title": "The PumpCat Ticket Hunt",
+    "url": "https://earn.superteam.fun/listing/the-pumpcat-ticket-hunt/",
+    "deadline": "2026-12-04T21:59:59.000Z"
+  },
+  {
+    "type": "bounty",
+    "title": "Create an Engaging X Thread Introducing Aqevu",
+    "url": "https://earn.superteam.fun/listing/create-an-engaging-x-thread-introducing-aqevu/",
+    "deadline": "2026-12-05T22:59:59.999Z"
+  },
+  {
+    "type": "bounty",
+    "title": "Create & Earn: Explore TokenPocket’s Transfer Features",
+    "url": "https://earn.superteam.fun/listing/create-and-earn-explore-tokenpockets-transfer-features/",
+    "deadline": "2026-12-07T02:30:59.000Z"
+  },
+  {
+    "type": "bounty",
+    "title": "Publish CapsGame Review for Solana Audience (Video or X Thread)",
+    "url": "https://earn.superteam.fun/listing/publish-capsgame-review-for-solana-audience-video-or-x-thread/",
+    "deadline": "2026-12-07T16:59:59.999Z"
+  },
+  {
+    "type": "bounty",
+    "title": "Best Ukrainian Student Projects – Dev3Pack Hackathon",
+    "url": "https://earn.superteam.fun/listing/best-ukrainian-student-projects-dev3pack-hackathon/",
+    "deadline": "2026-12-09T21:59:59.999Z"
+  },
+  {
+    "type": "bounty",
+    "title": "Create an Engaging X Thread Introducing Anna AI Messenger",
+    "url": "https://earn.superteam.fun/listing/create-an-engaging-x-thread-introducing-anna-ai-messenger-1/",
+    "deadline": "2026-12-14T22:59:59.999Z"
+  },
+  {
+    "type": "bounty",
+    "title": "Build an Autonomous Capital Agent on Solana & Compete for $500 in Rewards",
+    "url": "https://earn.superteam.fun/listing/build-an-autonomous-capital-agent-on-solana-and-compete-for-dollar500-in-rewards/",
+    "deadline": "2026-12-24T22:59:59.000Z"
+  }
+]

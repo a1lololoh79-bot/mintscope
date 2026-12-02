@@ -1,0 +1,318 @@
+{
+  "software": "MintScope 1.0",
+  "generated_at": "2026-12-02T18:36:28Z",
+  "mint": "8GATLYv7SP62XXAPCdDxQZntfXEz45cWAfVjgtKEpump",
+  "subject": {
+    "symbol": "MP",
+    "name": "Mayhem PUMP",
+    "price_usd": 1.829584266e-09,
+    "market_cap_usd": null,
+    "fdv_usd": null,
+    "volume_24h_usd": 270.3654758068,
+    "change_24h_pct": null
+  },
+  "chain_facts": {
+    "decimals": 6,
+    "supply_ui": 2000000000.0,
+    "mint_authority": null,
+    "freeze_authority": null,
+    "token_program": "spl-token-2022",
+    "extensions": [
+      "metadataPointer",
+      "tokenMetadata"
+    ],
+    "top10_share_pct": 100.0,
+    "holder_count": 12,
+    "concentration_source": "rugcheck-fallback",
+    "largest_accounts": [
+      {
+        "address": "DwcrbsTPGqgVcVMD6fb5VBHc4Mo51wcCgsa4QpjZtHwe",
+        "pct": 56.935,
+        "owner": "9i58eDqgnbbxjG1SDHvPkkQ7ZvCnVuJjjYJaHAHknpu3",
+        "insider": false
+      },
+      {
+        "address": "9w8GgGzYVPSjJENQDTBhC84dh4RGcwLBLoXzFSSbzdqX",
+        "pct": 40.286,
+        "owner": "BwWK17cbHxwWBKZkUYvzxLcNQ1YVyaFezduWbtm2de6s",
+        "insider": false
+      },
+      {
+        "address": "8vwAV3o525KyCyhD1xmDPJrPL9MbQ4CQKVVrWMMkghUy",
+        "pct": 2.724,
+        "owner": "EN5C8vJTyoXHFhGcaGie8Qkk3fnoSF8t19JY8e6cotaA",
+        "insider": false
+      },
+      {
+        "address": "3PckDJjSoWqFzuwPyNDSHuwz4vWx7H6PsYEFLfAyUvgo",
+        "pct": 0.055,
+        "owner": "AY3U9gbSaPUqhEHJ4Bi7hqTdjYCXK7QjF6BTBMEW2DR1",
+        "insider": false
+      },
+      {
+        "address": "ANGvzoxcnZcStkHjUNxcKHc4U5QWtwu1fwQCT2CKRrv",
+        "pct": 0.0,
+        "owner": "B1vzJRKy8BZY44dXFE7ED9CcTatRhuLHJd3LnFRfpxGC",
+        "insider": false
+      },
+      {
+        "address": "qP6uxa23pVe6Ypj3C5ZLKyaviDuCEHnHob9UbZ6qcPb",
+        "pct": 0.0,
+        "owner": "81o99UWtur4TABbFb1KvcG9d5HAzptCA9Fzy9GmyuuPA",
+        "insider": false
+      },
+      {
+        "address": "2NoyAdMnwYAxKnzKFFNXJnYoUFWApfKbMX848mxa9k2T",
+        "pct": 0.0,
+        "owner": "Fx9ocqhwoWYHgUfXvwtf9kfxsXF8krv28zX2S7hJ36H1",
+        "insider": false
+      },
+      {
+        "address": "Bbmi6G37Pev94ZjkcpuVNuykvugtpdTsXCzHg1aFQsm2",
+        "pct": 0.0,
+        "owner": "Cb5bgneJkRJ4V1QCfk6dZnzccdmsGoxwuhb8Gbcu1843",
+        "insider": false
+      },
+      {
+        "address": "CtPbhndkDbsWFCP1TnrRW87RP8EmzHg2HG7Mpdae3riP",
+        "pct": 0.0,
+        "owner": "4mc4Hte8noM1qCrcAwK3VHfsXep62tnnunpJx9uJziQf",
+        "insider": false
+      },
+      {
+        "address": "DGo5wbNijH5GRJqet2tV2VHToztQCPifj1yjk2psT9HA",
+        "pct": 0.0,
+        "owner": "e1VRwb5r1KvGewH82XBdR4gSqUVhXcrUMwPjZuqrkHG",
+        "insider": false
+      }
+    ]
+  },
+  "liquidity": {
+    "primary_pool": {
+      "id": "solana_9i58eDqgnbbxjG1SDHvPkkQ7ZvCnVuJjjYJaHAHknpu3",
+      "name": "MP / SOL",
+      "address": "9i58eDqgnbbxjG1SDHvPkkQ7ZvCnVuJjjYJaHAHknpu3",
+      "dex": "pump-fun",
+      "reserve_usd": 2.6991,
+      "volume_24h_usd": 270.3654758068,
+      "volume_1h_usd": 270.3654758068,
+      "price_usd": 1.829584266e-09,
+      "fdv_usd": null,
+      "market_cap_usd": null,
+      "price_change_24h_pct": -99.91,
+      "buys_24h": 73.0,
+      "sells_24h": 86.0,
+      "buyers_24h": 23.0,
+      "sellers_24h": 22.0,
+      "pool_created_at": "2026-12-02T18:02:50Z"
+    },
+    "pools_considered": 1,
+    "reserve_usd": 2.6991,
+    "volume_24h_usd": 270.3654758068,
+    "pool_age_hours": 0.6
+  },
+  "findings": [
+    {
+      "id": "liquidity",
+      "title": "Trading liquidity",
+      "weight": 0.2,
+      "status": "fail",
+      "score": 0.0,
+      "detail": "$3 of pooled liquidity is far below the $25,000 floor; ordinary sells will move the price.",
+      "inputs": {
+        "liquidity_usd": 2.6991,
+        "floor_usd": 25000.0
+      },
+      "sources": [
+        "s2"
+      ],
+      "critical": true
+    },
+    {
+      "id": "depth_vs_mcap",
+      "title": "Liquidity against market cap",
+      "weight": 0.14,
+      "status": "unknown",
+      "score": null,
+      "detail": "Liquidity or market cap missing, so relative depth cannot be computed.",
+      "inputs": {
+        "liquidity_usd": 2.6991,
+        "market_cap_usd": null
+      },
+      "sources": [
+        "s2"
+      ],
+      "critical": true
+    },
+    {
+      "id": "turnover",
+      "title": "Volume against liquidity",
+      "weight": 0.1,
+      "status": "warn",
+      "score": 0.45,
+      "detail": "24h volume is 100.2x the pooled liquidity, a level that often means wash or incentive-driven churn rather than steady demand.",
+      "inputs": {
+        "volume_24h_usd": 270.3654758068,
+        "liquidity_usd": 2.6991,
+        "volume_to_liquidity": 100.169
+      },
+      "sources": [
+        "s2"
+      ],
+      "critical": false
+    },
+    {
+      "id": "concentration",
+      "title": "Holder concentration",
+      "weight": 0.16,
+      "status": "fail",
+      "score": 0.0,
+      "detail": "The ten largest accounts hold 100.0% of supply; a single seller can clear the book.",
+      "inputs": {
+        "top10_share_pct": 100.0,
+        "ceiling_pct": 60.0
+      },
+      "sources": [
+        "s4"
+      ],
+      "critical": true
+    },
+    {
+      "id": "authorities",
+      "title": "Mint and freeze authority",
+      "weight": 0.13,
+      "status": "pass",
+      "score": 1.0,
+      "detail": "Mint and freeze authorities are both revoked.",
+      "inputs": {
+        "mint_authority": null,
+        "freeze_authority": null
+      },
+      "sources": [
+        "s3"
+      ],
+      "critical": true
+    },
+    {
+      "id": "pool_age",
+      "title": "Pool age",
+      "weight": 0.08,
+      "status": "fail",
+      "score": 0.0,
+      "detail": "The main pool is 0.6h old, well inside the 72h floor; there is no history to judge.",
+      "inputs": {
+        "pool_created_at": "2026-12-02T18:02:50Z",
+        "age_hours": 0.6,
+        "floor_hours": 72.0
+      },
+      "sources": [
+        "s2"
+      ],
+      "critical": false
+    },
+    {
+      "id": "price_impact",
+      "title": "Price impact on a probe trade",
+      "weight": 0.08,
+      "status": "fail",
+      "score": 0.0,
+      "detail": "A $1,000 sell would move the price about 99.7% (estimate).",
+      "inputs": {
+        "trade_usd": 1000.0,
+        "liquidity_usd": 2.6991,
+        "estimated_impact_pct": 99.73,
+        "method": "constant product, x*y=k, one-sided trade against half the pool reserve"
+      },
+      "sources": [
+        "s2"
+      ],
+      "critical": false
+    },
+    {
+      "id": "extensions",
+      "title": "Token program extensions",
+      "weight": 0.05,
+      "status": "pass",
+      "score": 1.0,
+      "detail": "Token-2022 extensions present but none of the transfer-altering kinds: metadataPointer, tokenMetadata",
+      "inputs": {
+        "program": "spl-token-2022",
+        "extensions": [
+          "metadataPointer",
+          "tokenMetadata"
+        ]
+      },
+      "sources": [
+        "s3"
+      ],
+      "critical": false
+    },
+    {
+      "id": "supply",
+      "title": "Circulating supply against FDV",
+      "weight": 0.06,
+      "status": "unknown",
+      "score": null,
+      "detail": "Market cap or FDV missing, so the unlocked share cannot be computed.",
+      "inputs": {
+        "market_cap_usd": null,
+        "fdv_usd": null
+      },
+      "sources": [
+        "s1"
+      ],
+      "critical": false
+    }
+  ],
+  "summary": {
+    "critical_weak": [
+      "liquidity",
+      "concentration"
+    ],
+    "score": 28.1,
+    "raw_score": 28.1,
+    "verdict": "extreme risk",
+    "advice": "The measurable factors are bad or unknown. There is no evidence here that supports trading it.",
+    "cap_note": "Score capped at 55 because critical inputs are unverified: depth_vs_mcap",
+    "counts": {
+      "pass": 2,
+      "warn": 1,
+      "fail": 4,
+      "unknown": 2
+    }
+  },
+  "notes": [
+    "CoinGecko market data unavailable: HTTP 404: {\"error\":\"coin not found\"}",
+    "Solana RPC note: https://solana-mainnet.g.alchemy.com/v2/demo HTTP 429; https://api.mainnet-beta.solana.com HTTP 429; https://solana-rpc.publicnode.com HTTP 403",
+    "Holder concentration read from the RugCheck public report (source s4) because the free Solana RPC endpoints refused getTokenLargestAccounts. It is a third-party reading, labelled as such."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "coingecko",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/8GATLYv7SP62XXAPCdDxQZntfXEz45cWAfVjgtKEpump",
+      "fetched_at": "2026-12-02T18:36:21Z",
+      "status": 200,
+      "body_sha256": "6a1fd6ceb033df7f",
+      "note": "onchain token overview"
+    },
+    {
+      "id": "s2",
+      "kind": "coingecko",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/8GATLYv7SP62XXAPCdDxQZntfXEz45cWAfVjgtKEpump/pools?page=1&sort=h24_volume_usd_desc",
+      "fetched_at": "2026-12-02T18:36:22Z",
+      "status": 200,
+      "body_sha256": "d4c6abe517672d5b",
+      "note": "pools by 24h volume"
+    },
+    {
+      "id": "s3",
+      "kind": "solana-rpc",
+      "url": "https://api.mainnet-beta.solana.com",
+      "fetched_at": "2026-12-02T18:36:23Z",
+      "status": 200,
+      "body_sha256": "3396d7c4a91cd28f",
+      "note": "getAccountInfo"
+    }
+  ]
+}
