@@ -1,4 +1,12 @@
-# Affiliate applications — answers ready to paste
+# Affiliate applications — status
+
+| Program | Status |
+|---|---|
+| **Nansen** | **SUBMITTED 2026-12-02** (complete-submission HTTP 200). Vanity `a1scope`, followers ≤ 999, affiliations = MintScope, no prior contact. Terms accepted. Awaiting review (they run a $1 first-month probation). |
+| **Bybit** | **REJECTED — geography.** Their affiliate team does not accept Malaysia. Dropped; do not retry with a different profile. |
+| Next candidate | Kraken (USDC payouts, no Malaysia exclusion, 20% standard / 50% max) or Binance Referral Pro (20% spot self-serve, USDC inside Binance — but SC Malaysia has warned about Binance, so target non-MY audience only). |
+
+Answers below are the exact values used, kept for the next program's form.
 
 Both programs accept a zero-traffic affiliate. The Nansen form (Typeform) resisted
 automation at the followers dropdown and the terms step, so it needs a human
