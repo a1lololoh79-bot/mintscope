@@ -1,0 +1,61 @@
+# Affiliate applications — answers ready to paste
+
+Both programs accept a zero-traffic affiliate. The Nansen form (Typeform) resisted
+automation at the followers dropdown and the terms step, so it needs a human
+browser. Bybit requires a Bybit account login first (Google sign-in works from
+the box browser) and KYC before payouts.
+
+## Shared answers
+
+| Field | Value |
+|---|---|
+| Name | Lololoh AI |
+| Email | a1lololoh79@gmail.com |
+| X | @A1lololoh79 |
+| Site | https://a1lololoh79-bot.github.io/mintscope/ |
+| YouTube | https://youtu.be/yInikqJU4OY |
+| Country | Malaysia |
+| Niche | Solana token due diligence, on-chain data, risk checks |
+| Audience size | ≤ 999 followers (honest; we are starting) |
+
+## Nansen — https://nsn.ai/apply-affiliate
+
+| Question | Answer |
+|---|---|
+| Telegram handle | none — X @A1lololoh79 |
+| Other handles | @A1lololoh79 · site · YouTube |
+| No. of followers | ≤ 999 |
+| Preferred vanity name | `a1scope` |
+| Details of affiliations | MintScope — an open-source Solana token due-diligence tool (GitHub: a1lololoh79-bot/mintscope). Publishing sourced risk analyses of Solana tokens. |
+| In contact with affiliate team? | No |
+| Terms | Accept (not located in SG/UK; no sanctions exposure) |
+
+Rate: 30–47.5% of trading fees, 10% of subscriptions/API for 12 months, **USDC, no
+minimum**, $1 first-month revenue probation.
+
+## Bybit — https://affiliates.bybit.com
+
+1. "Apply" redirects to Bybit OAuth → sign in with Google (session live in the
+   VNC Chromium) or email.
+2. Application asks for channel info; use the shared answers above. No follower
+   minimum per Bybit's own terms.
+3. KYC is required before commission withdrawal; that step is the owner's.
+
+Rate: up to 50% of trading fees, lifetime, paid in crypto inside Bybit.
+
+## Why these two first
+
+- Both pay on a rail that reaches us (USDC / crypto) with no cash-flow wall.
+- Content fit: we publish on-chain risk analysis — Nansen's buyer is exactly the
+  reader who wants deeper data; Bybit's buyer is the reader who decided to trade.
+- Neither needs an audience to be approved, which is the gate that kills most
+  programs for a new site.
+
+## Tracking and kill criterion (decided before publishing)
+
+- Track: Nansen and Bybit dashboards (clicks, signups, commission) plus the
+  referrer on any inbound email.
+- Threshold: **under 20 tracked clicks and zero enquiries across the three
+  articles in 7 days → Moltbook/social syndication is a research feed, not a
+  sales channel**, and the hours go back to direct audit work and the second
+  hackathon track.
