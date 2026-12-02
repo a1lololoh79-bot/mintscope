@@ -52,7 +52,21 @@ minimum**, $1 first-month revenue probation.
 
 Rate: up to 50% of trading fees, lifetime, paid in crypto inside Bybit.
 
-## Kraken — two doors, different requirements
+## Payout policy (owner's decision, 2026-12-02)
+
+**Crypto rails only for now.** No bank account, no Impact/Wise/PayPal onboarding
+until a business account exists. That removes Kraken-via-Impact, Apify, n8n,
+Bright Data and Make from the shortlist and leaves:
+
+| Program | Rail | Status |
+|---|---|---|
+| Nansen | USDC to wallet, no minimum | **submitted** |
+| Binance Referral Pro | USDC into an existing Binance account (owner already has one), 20% spot self-serve | next — generate the referral link from the existing account |
+| Birdeye | USDC to self-custody wallet, 10 USDC minimum | apply |
+| FTMO | crypto (BTC/LTC/USDT), €50 threshold | later — needs prop-trading content, different audience |
+| FundedNext | USDT only but **$500 minimum** | parked — cash-flow wall |
+
+## Kraken — two doors, different requirements (deferred: fiat/Impact route)
 
 | Route | For | Payout | What it needs |
 |---|---|---|---|
