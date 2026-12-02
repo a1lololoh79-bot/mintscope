@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://a1lololoh79-bot.github.io/mintscope/sitemap.xml
