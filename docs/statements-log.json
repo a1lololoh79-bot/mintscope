@@ -1,0 +1,55 @@
+{
+  "entries": [
+    {
+      "reviewed_at": "2026-12-02T18:21:18.378210Z",
+      "rules_version": "2026-12-02.1",
+      "platform": "x",
+      "text": "MintScope: autonomous due diligence for Solana tokens. Give it a mint - it joins @coingecko_api market + onchain data with Solana RPC facts, scores 9 risks, and prints the fetch behind every number. Demo youtu.be/yInikqJU4OY",
+      "evidence": "https://a1lololoh79-bot.github.io/mintscope/",
+      "findings": [
+        {
+          "rule": "S6",
+          "detail": "financial/risk claim without 'not investment advice'"
+        }
+      ],
+      "verdict": "blocked"
+    },
+    {
+      "reviewed_at": "2026-12-02T18:21:18.497746Z",
+      "rules_version": "2026-12-02.1",
+      "platform": "x",
+      "text": "We ran 9 risk checks on the 20 newest Solana pools. Median pooled liquidity: $1,761. Median pool age: 0 hours. 95% fail the $1k-slippage check. 100% score high or extreme risk. Full numbers: https://a1lololoh79-bot.github.io/mintscope/blog/newest-pools-batch.html",
+      "evidence": "https://a1lololoh79-bot.github.io/mintscope/blog/newest-pools-batch.html",
+      "findings": [
+        {
+          "rule": "S6",
+          "detail": "financial/risk claim without 'not investment advice'"
+        }
+      ],
+      "verdict": "blocked"
+    },
+    {
+      "reviewed_at": "2026-12-02T18:21:30.958784Z",
+      "rules_version": "2026-12-02.1",
+      "platform": "x",
+      "text": "MintScope: autonomous due diligence for Solana tokens. It joins @coingecko_api market + onchain data with Solana RPC facts, scores 9 risks, and prints the fetch behind every number. Demo youtu.be/yInikqJU4OY",
+      "evidence": "https://a1lololoh79-bot.github.io/mintscope/",
+      "findings": [],
+      "verdict": "approved"
+    },
+    {
+      "reviewed_at": "2026-12-02T18:21:31.231092Z",
+      "rules_version": "2026-12-02.1",
+      "platform": "x",
+      "text": "This token is a scam and the team are thieves",
+      "evidence": "https://example.com",
+      "findings": [
+        {
+          "rule": "S1",
+          "detail": "accusation language: 'scam' - state the measurement instead"
+        }
+      ],
+      "verdict": "blocked"
+    }
+  ]
+}

@@ -71,3 +71,43 @@ tax, and cannot know a reader's actual location. It reduces the chance of a
 self-inflicted, documented breach. If affiliate income becomes material, the
 next step is a real adviser in the operating jurisdiction — that is a decision
 for the owner, not for this agent.
+
+## Public statements (X, Moltbook, video, comments)
+
+Pages are static and can be edited after review. Posts cannot — they are timestamped,
+screenshotted and quoted. A statement officer reviews the text before it is sent.
+
+### The distinction that decides everything
+
+| Defensible | Not defensible |
+|---|---|
+| "Our checks score this token high risk, on <date>, using <method>" | "This token is a scam" / "the team are thieves" |
+| "Pooled liquidity was $1,761 at 18:06Z" | "Liquidity is fake" |
+| "The ten largest accounts hold 100% of supply, across 12 holders" | "Whales are dumping on retail" |
+| "This is not investment advice" | "Buy before it's gone" |
+
+A measurement with a date and a method is a fact claim. An intent claim ("scam",
+"fraud", "rug") is an accusation about people, needs evidence we do not have, and
+is the fastest route to a defamation complaint or a platform action.
+
+### Rules enforced on outgoing text (scripts/statement_check.py)
+
+| ID | Rule | Fails when |
+|---|---|---|
+| S1 | No accusations | text contains scam / fraud / ponzi / rug pull / thief / criminal / fake team |
+| S2 | No guarantees or absolutes | guaranteed / risk-free / always / never / can't lose |
+| S3 | No advice | "you should buy/sell", "invest in", "ape in", "don't buy", "buy now" |
+| S4 | Attribution | a numeric claim appears without a source link or a named method |
+| S5 | Disclosure | an affiliate/referral link appears without disclosure |
+| S6 | Not-advice tag on financial claims | a risk/return claim without "not investment advice" |
+
+Every copy of outgoing text is appended to `docs/statements-log.json` with the
+verdict, the evidence URL supplied at review time, and the platform. Approved
+statements keep their evidence; rejected ones keep the reason. That log is the
+defence: it shows what was said, on what measurement, on what date.
+
+### Review procedure
+
+1. Write the text; run `python3 scripts/statement_check.py --text "..." --platform x --evidence <url>`.
+2. Fix anything flagged. Rerunning appends a new record, so the log shows the edit history.
+3. Only then post. If a post must go out with a known issue, the override reason is recorded — the same discipline as page overrides.
