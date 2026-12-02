@@ -1,0 +1,8 @@
+# MintScope watch archive basket - one mint per line.
+# Established benchmark:
+DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263   # BONK
+# Audited on 2026-12-02:
+8GATLYv7SP62XXAPCdDxQZntfXEz45cWAfVjgtKEpump   # MP
+DiqkpHF5vPeKkxNNX1tDeufzfRaiXRetJ12Y6KYVZ7L2   # CLAUDIA
+2RPGGbQ7ckTi7LbFJMuXewHXSNQFrnirFXNNkz9qpump   # MGOAT
+Dj8csEZQ1SgzFN75AS49PdRtZQJhSsCNdevUJJpspump   # (TM)

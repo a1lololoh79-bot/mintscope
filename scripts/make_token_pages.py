@@ -206,7 +206,9 @@ below is currently B - free Solana RPCs refuse the holder query, which is the si
 {rows}
 </table></div>
 {AFFILIATE}
-<p class="muted">Machine-readable: <a href="tokens.json">tokens.json</a>. Re-run any audit yourself with the
+<p class="muted">Machine-readable: <a href="tokens.json">tokens.json</a> &middot; the growing
+<a href="data/watch-archive.jsonl">watch archive</a> (one timestamped line per token per cycle,
+which is the thing a clone cannot copy). Re-run any audit yourself with the
 <a href="https://github.com/a1lololoh79-bot/mintscope">open-source CLI</a>. Not investment advice.</p>
 <script>
 const q=document.getElementById('q'),rows=[...document.querySelectorAll('#tbl tr[data-k]')];

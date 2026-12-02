@@ -12,11 +12,28 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 from typing import Any
 
 from .evidence import FetchError, Ledger
 
-DEFAULT_RPCS = [
+# A keyed endpoint, when configured, goes first: it is the only reliable way to
+# call getTokenLargestAccounts, which is what makes a report grade A (every check
+# from our own fetch) rather than grade B (holder data borrowed from a third party).
+# Install one with scripts/set_rpc.py.
+def _keyed_rpc() -> str | None:
+    conf = Path.home() / ".config" / "mintscope" / "rpc.env"
+    if not conf.exists():
+        return None
+    for line in conf.read_text().splitlines():
+        if line.startswith("SOLANA_RPC_URL="):
+            return line.split("=", 1)[1].strip() or None
+    return None
+
+
+_KEYED = _keyed_rpc()
+
+DEFAULT_RPCS = ([_KEYED] if _KEYED else []) + [
     # Alchemy demo key: allows getTokenLargestAccounts, which several "public"
     # endpoints 403 or 429. Rate-limited, hence the fallbacks below.
     "https://solana-mainnet.g.alchemy.com/v2/demo",

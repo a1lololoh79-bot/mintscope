@@ -23,6 +23,34 @@ places that don't talk to each other:
 
 MintScope joins them, scores a fixed set of rules, and prints its work.
 
+## Provenance: grade A and grade B
+
+Every report carries a provenance grade, because a score is only worth what its
+inputs are worth.
+
+| Grade | Meaning |
+|---|---|
+| **A** | Every check was derived from a fetch MintScope performed itself - the URL, HTTP status, fetch time and body hash are in the ledger. |
+| **B** | At least one check depends on a third-party reading. Reported, labelled, and **capped at `warn`** - it can never count as a pass. |
+
+The difference is almost always one method: `getTokenLargestAccounts`. Public
+Solana endpoints refuse it (403, 429, or method-disabled), so concentration falls
+back to a third-party report. At the time of writing **every audited token is
+grade B, and the index says so on its face.**
+
+Grade A requires a keyed RPC. Install one in a single command - it is probed before
+it is saved, so a key that cannot answer the holder query is rejected rather than
+silently producing grade B forever:
+
+```bash
+python3 scripts/set_rpc.py --url "https://mainnet.helius-rpc.com/?api-key=XXXX"
+python3 scripts/set_rpc.py --status     # probe whatever is configured
+```
+
+A free Helius or QuickNode tier is sufficient. This is the honest gap in the
+"every figure traceable to our own chain read" claim, and the only thing that closes
+it is that key - not more code.
+
 ## Design rules it holds itself to
 
 1. **No invented numbers.** If a source published nothing, the report says
@@ -126,8 +154,9 @@ python3 -m unittest discover -s tests -v
   freeze authority, and Token-2022 extensions.
 - `getTokenLargestAccounts` + `getTokenSupply`: top-10 concentration as a share
   of supply, which is the check CoinGecko cannot answer.
-- Two RPC endpoints with retry/backoff, because the public ones rate-limit;
-  every RPC call is in the ledger with its endpoint and response hash.
+- A keyed endpoint first when one is configured (`scripts/set_rpc.py`), then the
+  free endpoints, with retry/backoff because the public ones rate-limit; every RPC
+  call is in the ledger with its endpoint and response hash.
 
 ## Data flow
 

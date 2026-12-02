@@ -59,6 +59,15 @@
       "evidence": "https://a1lololoh79-bot.github.io/mintscope/blog/newest-pools-batch.html",
       "findings": [],
       "verdict": "approved"
+    },
+    {
+      "reviewed_at": "2026-12-02T19:25:39.305604Z",
+      "rules_version": "2026-12-02.1",
+      "platform": "x",
+      "text": "BONK's top-10 wallets hold 36.3% of supply, spread across 2.1M holders - broad. But top-10 share misleads when pool vaults count as holders. How to read it: https://a1lololoh79-bot.github.io/mintscope/blog/top10-holder-share.html Not investment advice.",
+      "evidence": "https://a1lololoh79-bot.github.io/mintscope/blog/top10-holder-share.html",
+      "findings": [],
+      "verdict": "approved"
     }
   ]
 }
