@@ -52,7 +52,21 @@ minimum**, $1 first-month revenue probation.
 
 Rate: up to 50% of trading fees, lifetime, paid in crypto inside Bybit.
 
-## Why these two first
+## Kraken — two doors, different requirements
+
+| Route | For | Payout | What it needs |
+|---|---|---|---|
+| Direct with Kraken (creator/KOL) | YouTubers, newsletter writers, trading communities | **USDC** | 1:1 terms, account manager; they ask about audience and content |
+| Impact.com network | "media, networks and traditional affiliates", content sites | Fiat to bank | Impact account + tax form (W-8BEN) + bank details |
+
+Signup: https://www.kraken.com/affiliate → "Apply now", or
+https://app.impact.com/campaign-promo-signup/Kraken.brand
+
+With a brand-new site, the honest expectation is either a decline or an approval
+that sits dormant until traffic exists. The Impact route is the one designed for a
+content site; it needs tax and bank details at signup, which is the owner's step.
+
+## Why Nansen first
 
 - Both pay on a rail that reaches us (USDC / crypto) with no cash-flow wall.
 - Content fit: we publish on-chain risk analysis — Nansen's buyer is exactly the
