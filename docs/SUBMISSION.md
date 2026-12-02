@@ -9,7 +9,7 @@ address; it joins CoinGecko market and onchain data with Solana RPC state, score
 eight deterministic rules, and writes a report where every figure carries the
 fetch that produced it.
 
-- Public repo: `TODO_REPO_URL`
+- Public repo: https://github.com/a1lololoh79-bot/mintscope
 - Demo video (under 3 minutes): `TODO_VIDEO_URL`
 - Built: 2026-12-02, inside the 1-15 Dec window
 

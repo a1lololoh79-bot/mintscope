@@ -38,7 +38,7 @@ MintScope joins them, scores a fixed set of rules, and prints its work.
 ## Quick start
 
 ```bash
-git clone <this repo> && cd mintscope
+git clone https://github.com/a1lololoh79-bot/mintscope && cd mintscope
 cp .env.example .env            # optional: add your CoinGecko key
 python3 -m mintscope audit DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 \
   --md report.md --html report.html --json evidence.json

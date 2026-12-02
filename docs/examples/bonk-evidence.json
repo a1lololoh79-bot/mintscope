@@ -1,0 +1,321 @@
+{
+  "software": "MintScope 1.0",
+  "generated_at": "2026-12-02T15:23:37Z",
+  "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "subject": {
+    "symbol": "BONK",
+    "name": "Bonk",
+    "price_usd": 2.16e-06,
+    "market_cap_usd": 190169829.0,
+    "fdv_usd": 190169829.0,
+    "volume_24h_usd": 25611262.0,
+    "change_24h_pct": -0.3188
+  },
+  "chain_facts": {
+    "decimals": 5,
+    "supply_ui": 87994264001194.81,
+    "mint_authority": null,
+    "freeze_authority": null,
+    "token_program": "spl-token",
+    "extensions": [],
+    "top10_share_pct": 36.26,
+    "holder_count": 2126225,
+    "concentration_source": "rugcheck-fallback",
+    "largest_accounts": [
+      {
+        "address": "2vPvEovB1gw8bAUqasThEv6YMAdJ77AU3RxiUNqknEiw",
+        "pct": 10.395,
+        "owner": "51yZyDSnec4xnUv7XLRVYcDyV4x3wUtzrDcRaYbmQU5j",
+        "insider": false
+      },
+      {
+        "address": "5hpfC9VBxVcoW9opCnM2PqR6YWRLBzrBpabJTZnwwNiw",
+        "pct": 9.486,
+        "owner": "9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM",
+        "insider": false
+      },
+      {
+        "address": "6jFRDDFQDCasLcWVMtixuu1eQCDnMhCttXktVeL7cEYM",
+        "pct": 2.943,
+        "owner": "8Mm46CsqxiyAputDUp2cXHg41HE3BfynTeMBDwzrMZQH",
+        "insider": false
+      },
+      {
+        "address": "EHQPpncJDsLdpskV7EfrR6pCZRkCqJJNcvgPRsBQzq8E",
+        "pct": 2.923,
+        "owner": "3B7XAQrLoEMDEGvX8569F9GRb9PcXXocJmj5wvhhei9z",
+        "insider": false
+      },
+      {
+        "address": "EkJbghrin4HbD2Bx8sGQ4LWyY8DDksTnxJDsq2Tj8Hqb",
+        "pct": 2.511,
+        "owner": "DDrxSAP14UxBJ9Xz2EaqM9WSTuavX6SuBNtsDpiVhGr6",
+        "insider": false
+      },
+      {
+        "address": "3bYqu63xiF13prJMhwoxozTHGeRoLdkhWXyaJEfbsdCs",
+        "pct": 2.449,
+        "owner": "1tjoQzWg21ceMAhyLVs4s2Zc1Pm27mLTcJ9EfEFu7km",
+        "insider": false
+      },
+      {
+        "address": "CDV3tvd7XwNez9crbEmJpPjdNXceM1Ro5iHqTiaUKt2w",
+        "pct": 1.76,
+        "owner": "2Ejnns2Fd5gsZdFJbnkZmQEwbrgoiMc2ikKcS2z2Ps3e",
+        "insider": false
+      },
+      {
+        "address": "3G5o7G4EZFV6ayPHMMkigGRP51SgANqEUmCgu97X42x4",
+        "pct": 1.424,
+        "owner": "AVPKzX2QZ8E23SWR728yhMTnnqr9UjAZdgemfaE3qHg5",
+        "insider": false
+      },
+      {
+        "address": "Ds3YuzGS7RVMJ85ddaGk6H1BZJZFAxAMxgcYe3JwPGHe",
+        "pct": 1.233,
+        "owner": "Am8MAEorCMAKxphqjAz3Ff59NEwPm4W2eS3DQLi2B4hg",
+        "insider": false
+      },
+      {
+        "address": "2kv9s3szXrRLMPWqthsftNDcKoFHqg47MJYNTbPd1H4J",
+        "pct": 1.136,
+        "owner": "5oNhn2ESFHgg52xiEKBt93cEEnbsoUoekcxXsWpLbHUJ",
+        "insider": false
+      }
+    ]
+  },
+  "liquidity": {
+    "primary_pool": {
+      "id": "solana_5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+      "name": "Bonk / SOL",
+      "address": "5zpyutJu9ee6jFymDGoK7F6S5Kczqtc9FomP3ueKuyA9",
+      "dex": "orca",
+      "reserve_usd": 215558.3924,
+      "volume_24h_usd": 2064491.3137979,
+      "volume_1h_usd": 8590.2220998752,
+      "price_usd": 2.158085883e-06,
+      "fdv_usd": 189899178.925954,
+      "market_cap_usd": 189899178.925954,
+      "price_change_24h_pct": -0.7,
+      "buys_24h": 30793.0,
+      "sells_24h": 27072.0,
+      "buyers_24h": 6877.0,
+      "sellers_24h": 6539.0,
+      "pool_created_at": "2026-05-01T00:00:04Z"
+    },
+    "pools_considered": 5,
+    "reserve_usd": 215558.3924,
+    "volume_24h_usd": 2064491.3137979,
+    "pool_age_hours": 5175.4
+  },
+  "findings": [
+    {
+      "id": "liquidity",
+      "title": "Trading liquidity",
+      "weight": 0.2,
+      "status": "pass",
+      "score": 1.0,
+      "detail": "$215,558 pooled, which clears the $25,000 floor.",
+      "inputs": {
+        "liquidity_usd": 215558.3924,
+        "floor_usd": 25000.0
+      },
+      "sources": [
+        "s3"
+      ],
+      "critical": true
+    },
+    {
+      "id": "depth_vs_mcap",
+      "title": "Liquidity against market cap",
+      "weight": 0.14,
+      "status": "fail",
+      "score": 0.0,
+      "detail": "Pooled liquidity is 0.113% of market cap: the paper value is 882x the depth behind it.",
+      "inputs": {
+        "liquidity_usd": 215558.3924,
+        "market_cap_usd": 190169829.0,
+        "liquidity_pct_of_mcap": 0.113
+      },
+      "sources": [
+        "s3"
+      ],
+      "critical": true
+    },
+    {
+      "id": "turnover",
+      "title": "Volume against liquidity",
+      "weight": 0.1,
+      "status": "pass",
+      "score": 1.0,
+      "detail": "24h volume is 9.58x the pooled liquidity, inside the 0.01x-20x band.",
+      "inputs": {
+        "volume_24h_usd": 2064491.3137979,
+        "liquidity_usd": 215558.3924,
+        "volume_to_liquidity": 9.577
+      },
+      "sources": [
+        "s3"
+      ],
+      "critical": false
+    },
+    {
+      "id": "concentration",
+      "title": "Holder concentration",
+      "weight": 0.16,
+      "status": "pass",
+      "score": 0.6373779444180283,
+      "detail": "The ten largest accounts hold 36.3% of supply, under the 60% ceiling.",
+      "inputs": {
+        "top10_share_pct": 36.26,
+        "ceiling_pct": 60.0
+      },
+      "sources": [
+        "s5"
+      ],
+      "critical": true
+    },
+    {
+      "id": "authorities",
+      "title": "Mint and freeze authority",
+      "weight": 0.13,
+      "status": "pass",
+      "score": 1.0,
+      "detail": "Mint and freeze authorities are both revoked.",
+      "inputs": {
+        "mint_authority": null,
+        "freeze_authority": null
+      },
+      "sources": [
+        "s4"
+      ],
+      "critical": true
+    },
+    {
+      "id": "pool_age",
+      "title": "Pool age",
+      "weight": 0.08,
+      "status": "pass",
+      "score": 1.0,
+      "detail": "The main pool is 215.6 days old.",
+      "inputs": {
+        "pool_created_at": "2026-05-01T00:00:04Z",
+        "age_hours": 5175.4,
+        "floor_hours": 72.0
+      },
+      "sources": [
+        "s3"
+      ],
+      "critical": false
+    },
+    {
+      "id": "price_impact",
+      "title": "Price impact on a probe trade",
+      "weight": 0.08,
+      "status": "pass",
+      "score": 1.0,
+      "detail": "A $1,000 sell would move the price about 0.46% (estimate).",
+      "inputs": {
+        "trade_usd": 1000.0,
+        "liquidity_usd": 215558.3924,
+        "estimated_impact_pct": 0.46,
+        "method": "constant product, x*y=k, one-sided trade against half the pool reserve"
+      },
+      "sources": [
+        "s3"
+      ],
+      "critical": false
+    },
+    {
+      "id": "extensions",
+      "title": "Token program extensions",
+      "weight": 0.05,
+      "status": "pass",
+      "score": 1.0,
+      "detail": "No Token-2022 extensions that change transfer behaviour were found.",
+      "inputs": {
+        "program": "spl-token",
+        "extensions": []
+      },
+      "sources": [
+        "s4"
+      ],
+      "critical": false
+    },
+    {
+      "id": "supply",
+      "title": "Circulating supply against FDV",
+      "weight": 0.06,
+      "status": "pass",
+      "score": 1.0,
+      "detail": "100.0% of FDV is circulating.",
+      "inputs": {
+        "market_cap_usd": 190169829.0,
+        "fdv_usd": 190169829.0,
+        "circulating_share_of_fdv": 1.0
+      },
+      "sources": [
+        "s1"
+      ],
+      "critical": false
+    }
+  ],
+  "summary": {
+    "critical_weak": [
+      "depth_vs_mcap"
+    ],
+    "score": 80.2,
+    "raw_score": 80.2,
+    "verdict": "moderate risk",
+    "advice": "Most checks pass, but depth_vs_mcap is weak. Size any position accordingly.",
+    "cap_note": null,
+    "counts": {
+      "pass": 8,
+      "warn": 0,
+      "fail": 1,
+      "unknown": 0
+    }
+  },
+  "notes": [
+    "Solana RPC note: https://solana-mainnet.g.alchemy.com/v2/demo HTTP 429; https://api.mainnet-beta.solana.com HTTP 429; https://solana-rpc.publicnode.com HTTP 403",
+    "Holder concentration read from the RugCheck public report (source s5) because the free Solana RPC endpoints refused getTokenLargestAccounts. It is a third-party reading, labelled as such."
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "coingecko",
+      "url": "https://pro-api.coingecko.com/api/v3/coins/solana/contract/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "fetched_at": "2026-12-02T15:23:26Z",
+      "status": 200,
+      "body_sha256": "b695812919f49cfb",
+      "note": "market data by contract (pro plane)"
+    },
+    {
+      "id": "s2",
+      "kind": "coingecko",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "fetched_at": "2026-12-02T15:23:26Z",
+      "status": 200,
+      "body_sha256": "999d0244ca4ba9ab",
+      "note": "onchain token overview"
+    },
+    {
+      "id": "s3",
+      "kind": "coingecko",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263/pools?page=1&sort=h24_volume_usd_desc",
+      "fetched_at": "2026-12-02T15:23:27Z",
+      "status": 200,
+      "body_sha256": "4873d7adf6efebdf",
+      "note": "pools by 24h volume"
+    },
+    {
+      "id": "s4",
+      "kind": "solana-rpc",
+      "url": "https://api.mainnet-beta.solana.com",
+      "fetched_at": "2026-12-02T15:23:28Z",
+      "status": 200,
+      "body_sha256": "d23f70e363d14e03",
+      "note": "getAccountInfo"
+    }
+  ]
+}
