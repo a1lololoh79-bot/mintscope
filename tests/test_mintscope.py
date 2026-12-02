@@ -45,6 +45,22 @@ class ConcentrationRuleTests(unittest.TestCase):
         self.assertEqual(R.rule_concentration(28, ["s1"]).status, "pass")
 
 
+class DepthRuleTests(unittest.TestCase):
+    def test_paper_valuation_over_thin_pool_fails(self):
+        # $192M cap behind a $216k pool: the case that fooled the first scoring pass
+        f = R.rule_depth_vs_mcap(215_708, 191_860_000, ["s1"])
+        self.assertEqual(f.status, "fail")
+        self.assertLess(f.inputs["liquidity_pct_of_mcap"], 0.2)
+
+    def test_deep_relative_pool_passes(self):
+        self.assertEqual(R.rule_depth_vs_mcap(5_000_000, 50_000_000, ["s1"]).status, "pass")
+
+    def test_missing_market_cap_is_unknown_critical(self):
+        f = R.rule_depth_vs_mcap(200_000, None, [])
+        self.assertEqual(f.status, "unknown")
+        self.assertTrue(f.critical)
+
+
 class ScoringTests(unittest.TestCase):
     def test_unknown_critical_caps_score(self):
         findings = [R.rule_liquidity(None, []), R.rule_authorities(None, None, True, [])]
@@ -106,5 +122,16 @@ class RenderTests(unittest.TestCase):
         self.assertIn("BONK", html)
 
 
+
 if __name__ == "__main__":
     unittest.main()
+
+class VerdictTests(unittest.TestCase):
+    def test_critical_warning_blocks_low_risk_label(self):
+        findings = [R.rule_liquidity(900_000, ["s1"]),
+                    R.rule_depth_vs_mcap(215_000, 190_000_000, ["s1"]),
+                    R.rule_concentration(20, ["s1"]),
+                    R.rule_authorities(None, None, True, ["s1"])]
+        out = R.score_findings(findings)
+        self.assertNotEqual(out["verdict"], "low risk")
+        self.assertIn("depth_vs_mcap", out["critical_weak"])

@@ -20,8 +20,19 @@ from typing import Any
 from .evidence import FetchError, Ledger, fetch_json
 
 PUBLIC_BASE = "https://api.coingecko.com/api/v3"
+PRO_BASE = "https://pro-api.coingecko.com/api/v3"
 KEY_FILE = Path(os.environ.get("COINGECKO_KEY_FILE",
                                Path.home() / ".config" / "mintscope" / "coingecko.key"))
+
+# Plans differ in both host and header name. Demo/Analyst keys answer on
+# api.coingecko.com with x-cg-demo-api-key; Pro keys only answer on
+# pro-api.coingecko.com with x-cg-pro-api-key. A Pro key sent to the public
+# host returns error_code 10010 ("please change your root URL"), so the client
+# detects the plane on the first call and remembers it.
+PLANES = {
+    "demo": (PUBLIC_BASE, "x-cg-demo-api-key"),
+    "pro": (PRO_BASE, "x-cg-pro-api-key"),
+}
 
 
 def _key_from_file() -> str:
@@ -39,31 +50,51 @@ class CoinGecko:
     def __init__(self, api_key: str | None = None, ledger: Ledger | None = None,
                  base: str | None = None):
         self.api_key = api_key or os.environ.get("COINGECKO_API_KEY", "").strip() or _key_from_file()
-        self.base = (base or os.environ.get("COINGECKO_BASE_URL") or PUBLIC_BASE).rstrip("/")
         self.ledger = ledger or Ledger()
-        self._header_name: str | None = None
+        self.plane: str | None = None          # "demo" | "pro", detected lazily
         self.onchain_status = "not attempted"
+        # An explicit base URL pins the plane and skips detection.
+        self._pinned_base = (base or os.environ.get("COINGECKO_BASE_URL") or "").rstrip("/") or None
+        if self._pinned_base:
+            self.plane = "pro" if "pro-api" in self._pinned_base else "demo"
 
     # ---------------------------------------------------------------- auth --
+    @property
+    def base(self) -> str:
+        if self._pinned_base:
+            return self._pinned_base
+        return PLANES[self.plane or "demo"][0]
+
     def _headers(self) -> dict[str, str]:
         if not self.api_key:
             return {}
-        if self._header_name:
-            return {self._header_name: self.api_key}
-        return {"x-cg-demo-api-key": self.api_key}
+        _, header = PLANES[self.plane or "demo"]
+        return {header: self.api_key}
 
-    def _note_key_failure(self, err: FetchError) -> None:
-        if "HTTP 401" in err.detail or "HTTP 403" in err.detail:
-            self.onchain_status = (
-                "onchain endpoints rejected the key (401/403). Set COINGECKO_API_KEY to a "
-                "Demo/Analyst/Pro key to enable liquidity and pool data."
-            )
+    def get_json(self, path: str, note: str) -> tuple[Any, Any]:
+        """Fetch a CoinGecko path, detecting the Pro/Demo plane on first use.
+
+        Paths are given relative to /api/v3 (e.g. "/coins/solana/contract/...").
+        A Pro key on the public host answers 400/error_code 10010, so the client
+        retries once against pro-api.coingecko.com and remembers the choice.
+        """
+        path = path if path.startswith("/") else "/" + path
+        try:
+            return fetch_json(self.base + path, self._headers(), ledger=self.ledger,
+                              kind="coingecko", note=note)
+        except FetchError as err:
+            detail = err.detail.lower()
+            wants_pro = ("pro api key" in detail or "error_code\":10010" in detail
+                         or (self.plane is None and "http 401" in detail))
+            if self.plane is None and wants_pro:
+                self.plane = "pro"
+                return fetch_json(self.base + path, self._headers(), ledger=self.ledger,
+                                  kind="coingecko", note=note + " (pro plane)")
+            raise
 
     # ------------------------------------------------------------ endpoints --
     def coin_by_contract(self, mint: str) -> dict[str, Any]:
-        url = f"{self.base}/coins/solana/contract/{mint}"
-        data, _ = fetch_json(url, self._headers(), ledger=self.ledger,
-                             kind="coingecko", note="market data by contract")
+        data, _ = self.get_json(f"/coins/solana/contract/{mint}", "market data by contract")
         return data
 
     def onchain_token(self, mint: str) -> dict[str, Any] | None:
@@ -73,31 +104,42 @@ class CoinGecko:
                 "no COINGECKO_API_KEY set: onchain liquidity/pool data unavailable"
             )
             return None
-        url = f"{self.base}/onchain/networks/solana/tokens/{mint}"
         try:
-            data, _ = fetch_json(url, self._headers(), ledger=self.ledger,
-                                 kind="coingecko", note="onchain token overview")
+            data, _ = self.get_json(f"/onchain/networks/solana/tokens/{mint}",
+                                    "onchain token overview")
             return data
         except FetchError as err:
-            self._note_key_failure(err)
-            if self.onchain_status == "not attempted":
-                self.onchain_status = f"onchain token read failed: {err.detail[:160]}"
+            detail = err.detail
+            if "HTTP 401" in detail or "HTTP 403" in detail:
+                self.onchain_status = ("onchain endpoints rejected the key (401/403); "
+                                       "check COINGECKO_API_KEY and its plan.")
+            elif self.onchain_status == "not attempted":
+                self.onchain_status = f"onchain token read failed: {detail[:160]}"
             return None
 
     def onchain_pools(self, mint: str, limit: int = 10) -> list[dict[str, Any]]:
         if not self.api_key:
             return []
-        url = (f"{self.base}/onchain/networks/solana/tokens/{mint}/pools"
-               f"?page=1&sort=h24_volume_usd_desc")
         try:
-            data, _ = fetch_json(url, self._headers(), ledger=self.ledger,
-                                 kind="coingecko", note="pools by 24h volume")
+            data, _ = self.get_json(
+                f"/onchain/networks/solana/tokens/{mint}/pools?page=1&sort=h24_volume_usd_desc",
+                "pools by 24h volume")
             return (data.get("data") or [])[:limit]
         except FetchError:
             return []
 
 
 # ---------------------------------------------------------------- shaping ---
+def num(value: Any) -> float | None:
+    """Coerce API numbers to float. CoinGecko returns several as strings."""
+    if value is None or value == "":
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
 def shape_market(coin: dict[str, Any]) -> dict[str, Any]:
     """Pull the fields we use out of /coins/... , keeping None for absent ones."""
     md = coin.get("market_data") or {}
@@ -109,16 +151,16 @@ def shape_market(coin: dict[str, Any]) -> dict[str, Any]:
         "id": coin.get("id"),
         "symbol": (coin.get("symbol") or "").upper() or None,
         "name": coin.get("name"),
-        "price_usd": g("current_price", "usd"),
-        "market_cap_usd": g("market_cap", "usd"),
-        "fdv_usd": g("fully_diluted_valuation", "usd"),
-        "volume_24h_usd": g("total_volume", "usd"),
-        "change_24h_pct": md.get("price_change_percentage_24h"),
-        "circulating_supply": md.get("circulating_supply"),
-        "total_supply": md.get("total_supply"),
-        "max_supply": md.get("max_supply"),
-        "ath_usd": g("ath", "usd"),
-        "ath_change_pct": g("ath_change_percentage", "usd"),
+        "price_usd": num(g("current_price", "usd")),
+        "market_cap_usd": num(g("market_cap", "usd")),
+        "fdv_usd": num(g("fully_diluted_valuation", "usd")),
+        "volume_24h_usd": num(g("total_volume", "usd")),
+        "change_24h_pct": num(md.get("price_change_percentage_24h")),
+        "circulating_supply": num(md.get("circulating_supply")),
+        "total_supply": num(md.get("total_supply")),
+        "max_supply": num(md.get("max_supply")),
+        "ath_usd": num(g("ath", "usd")),
+        "ath_change_pct": num(g("ath_change_percentage", "usd")),
         "last_updated": coin.get("last_updated"),
         "genesis_date": coin.get("genesis_date"),
         "platforms": coin.get("platforms") or {},
@@ -138,12 +180,12 @@ def shape_onchain(token_payload: dict[str, Any] | None) -> dict[str, Any] | None
         "name": attrs.get("name"),
         "symbol": attrs.get("symbol"),
         "decimals": attrs.get("decimals"),
-        "total_supply": attrs.get("total_supply"),
-        "price_usd": attrs.get("price_usd"),
-        "fdv_usd": attrs.get("fdv_usd"),
-        "market_cap_usd": attrs.get("market_cap_usd"),
-        "reserve_usd": attrs.get("total_reserve_in_usd"),
-        "volume_24h_usd": vol.get("h24"),
+        "total_supply": num(attrs.get("total_supply")),
+        "price_usd": num(attrs.get("price_usd")),
+        "fdv_usd": num(attrs.get("fdv_usd")),
+        "market_cap_usd": num(attrs.get("market_cap_usd")),
+        "reserve_usd": num(attrs.get("total_reserve_in_usd")),
+        "volume_24h_usd": num(vol.get("h24")),
         "top_pool_ids": [p.get("id") for p in top_pools if isinstance(p, dict)],
     }
 
@@ -158,16 +200,16 @@ def shape_pool(pool: dict[str, Any]) -> dict[str, Any]:
         "name": a.get("name"),
         "address": a.get("address"),
         "dex": (pool.get("relationships") or {}).get("dex", {}).get("data", {}).get("id"),
-        "reserve_usd": a.get("reserve_in_usd"),
-        "volume_24h_usd": vol.get("h24"),
-        "volume_1h_usd": vol.get("h1"),
-        "price_usd": a.get("base_token_price_usd"),
-        "fdv_usd": a.get("fdv_usd"),
-        "market_cap_usd": a.get("market_cap_usd"),
-        "price_change_24h_pct": chg.get("h24"),
-        "buys_24h": tx.get("buys"),
-        "sells_24h": tx.get("sells"),
-        "buyers_24h": tx.get("buyers"),
-        "sellers_24h": tx.get("sellers"),
+        "reserve_usd": num(a.get("reserve_in_usd")),
+        "volume_24h_usd": num(vol.get("h24")),
+        "volume_1h_usd": num(vol.get("h1")),
+        "price_usd": num(a.get("base_token_price_usd")),
+        "fdv_usd": num(a.get("fdv_usd")),
+        "market_cap_usd": num(a.get("market_cap_usd")),
+        "price_change_24h_pct": num(chg.get("h24")),
+        "buys_24h": num(tx.get("buys")),
+        "sells_24h": num(tx.get("sells")),
+        "buyers_24h": num(tx.get("buyers")),
+        "sellers_24h": num(tx.get("sellers")),
         "pool_created_at": a.get("pool_created_at"),
     }

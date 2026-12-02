@@ -116,8 +116,12 @@ def audit(mint: str, with_onchain: bool = True) -> dict[str, Any]:
     concentration_src = rpc_src if largest else (
         [holder_fallback["source_id"]] if holder_fallback and holder_fallback.get("source_id") else [])
 
+    market_cap = ((market or {}).get("market_cap_usd")
+                  or (onchain or {}).get("market_cap_usd"))
+
     findings = [
         R.rule_liquidity(liquidity, pool_src or onchain_src),
+        R.rule_depth_vs_mcap(liquidity, market_cap, pool_src or onchain_src),
         R.rule_turnover(volume, liquidity, pool_src or onchain_src),
         R.rule_concentration(top10_pct, concentration_src),
         R.rule_authorities(
@@ -179,10 +183,11 @@ def audit(mint: str, with_onchain: bool = True) -> dict[str, Any]:
 
 
 def cg_fetch_market(client: cg.CoinGecko, mint: str, ledger: Ledger):
-    url = f"{client.base}/coins/solana/contract/{mint}"
-    from .evidence import fetch_json
-    return fetch_json(url, client._headers(), ledger=ledger, kind="coingecko",
-                      note="market data by contract")
+    """Market data, with the ledger source that produced it."""
+    data = client.coin_by_contract(mint)
+    src = next((s for s in reversed(ledger.sources)
+                if "/coins/solana/contract/" in s.url), None)
+    return data, src
 
 
 # --------------------------------------------------------------------------- #

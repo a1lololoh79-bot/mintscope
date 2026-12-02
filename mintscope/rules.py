@@ -50,7 +50,7 @@ def _fail(fid, title, weight, detail, inputs, sources, critical=False) -> Findin
 # Individual rules
 # --------------------------------------------------------------------------- #
 def rule_liquidity(liquidity_usd: float | None, sources: list[str]) -> Finding:
-    fid, title, weight = "liquidity", "Trading liquidity", 0.22
+    fid, title, weight = "liquidity", "Trading liquidity", 0.20
     if liquidity_usd is None:
         return Finding(fid, title, weight, "unknown", None,
                        "No pool reserve figure was published for this token, so depth cannot be measured.",
@@ -73,7 +73,7 @@ def rule_liquidity(liquidity_usd: float | None, sources: list[str]) -> Finding:
 
 def rule_turnover(volume_24h: float | None, liquidity_usd: float | None,
                   sources: list[str]) -> Finding:
-    fid, title, weight = "turnover", "Volume against liquidity", 0.12
+    fid, title, weight = "turnover", "Volume against liquidity", 0.10
     if not volume_24h or not liquidity_usd:
         return Finding(fid, title, weight, "unknown", None,
                        "24h volume or reserves missing; turnover cannot be computed.",
@@ -96,7 +96,7 @@ def rule_turnover(volume_24h: float | None, liquidity_usd: float | None,
 
 
 def rule_concentration(top10_pct: float | None, sources: list[str]) -> Finding:
-    fid, title, weight = "concentration", "Holder concentration", 0.18
+    fid, title, weight = "concentration", "Holder concentration", 0.16
     if top10_pct is None:
         return Finding(fid, title, weight, "unknown", None,
                        "Largest-account balances could not be read from the chain, so concentration is unverified.",
@@ -118,7 +118,7 @@ def rule_concentration(top10_pct: float | None, sources: list[str]) -> Finding:
 
 def rule_authorities(mint_authority: str | None, freeze_authority: str | None,
                      checked: bool, sources: list[str]) -> Finding:
-    fid, title, weight = "authorities", "Mint and freeze authority", 0.15
+    fid, title, weight = "authorities", "Mint and freeze authority", 0.13
     if not checked:
         return Finding(fid, title, weight, "unknown", None,
                        "The mint account could not be read, so authority status is unverified.",
@@ -141,7 +141,7 @@ def rule_authorities(mint_authority: str | None, freeze_authority: str | None,
 
 
 def rule_pool_age(created_at: str | None, age_hours: float | None, sources: list[str]) -> Finding:
-    fid, title, weight = "pool_age", "Pool age", 0.10
+    fid, title, weight = "pool_age", "Pool age", 0.08
     if age_hours is None:
         return Finding(fid, title, weight, "unknown", None,
                        "The pool creation time was not published, so age is unverified.",
@@ -163,7 +163,7 @@ def rule_pool_age(created_at: str | None, age_hours: float | None, sources: list
 def rule_price_impact(liquidity_usd: float | None, trade_usd: float = PROBE_TRADE_USD,
                       sources: list[str] | None = None) -> Finding:
     """Constant-product estimate for a probe trade, stated as an estimate."""
-    fid, title, weight = "price_impact", "Price impact on a probe trade", 0.10
+    fid, title, weight = "price_impact", "Price impact on a probe trade", 0.08
     sources = sources or []
     if not liquidity_usd:
         return Finding(fid, title, weight, "unknown", None,
@@ -187,7 +187,7 @@ def rule_price_impact(liquidity_usd: float | None, trade_usd: float = PROBE_TRAD
 
 def rule_token2022(extensions: list[str] | None, program: str | None,
                    sources: list[str]) -> Finding:
-    fid, title, weight = "extensions", "Token program extensions", 0.06
+    fid, title, weight = "extensions", "Token program extensions", 0.05
     risky = [e for e in (extensions or [])
              if any(k in e.lower() for k in ("transferfee", "transferhook", "permanentdelegate", "confidential"))]
     inputs = {"program": program, "extensions": extensions or []}
@@ -206,7 +206,7 @@ def rule_token2022(extensions: list[str] | None, program: str | None,
 
 def rule_supply_consistency(market_cap: float | None, fdv: float | None,
                             sources: list[str]) -> Finding:
-    fid, title, weight = "supply", "Circulating supply against FDV", 0.07
+    fid, title, weight = "supply", "Circulating supply against FDV", 0.06
     if not market_cap or not fdv:
         return Finding(fid, title, weight, "unknown", None,
                        "Market cap or FDV missing, so the unlocked share cannot be computed.",
@@ -221,6 +221,39 @@ def rule_supply_consistency(market_cap: float | None, fdv: float | None,
     return _pass(fid, title, weight,
                  f"{ratio * 100:.1f}% of FDV is circulating." if ratio else "Supply figures agree.",
                  inputs, sources)
+
+
+def rule_depth_vs_mcap(liquidity_usd: float | None, market_cap_usd: float | None,
+                       sources: list[str]) -> Finding:
+    """Pooled depth relative to market cap.
+
+    An absolute liquidity floor is not enough: a token with a $200M valuation and
+    $200k of pooled liquidity is thin, even though $200k sounds like a lot. The
+    ratio is the honest measure of how much of the paper value can actually exit.
+    """
+    fid, title, weight = "depth_vs_mcap", "Liquidity against market cap", 0.14
+    if not liquidity_usd or not market_cap_usd:
+        return Finding(fid, title, weight, "unknown", None,
+                       "Liquidity or market cap missing, so relative depth cannot be computed.",
+                       {"liquidity_usd": liquidity_usd, "market_cap_usd": market_cap_usd},
+                       sources, critical=True)
+    ratio_pct = 100.0 * liquidity_usd / market_cap_usd
+    inputs = {"liquidity_usd": liquidity_usd, "market_cap_usd": market_cap_usd,
+              "liquidity_pct_of_mcap": round(ratio_pct, 3)}
+    if ratio_pct < 0.2:
+        return _fail(fid, title, weight,
+                     f"Pooled liquidity is {ratio_pct:.3f}% of market cap: the paper value is "
+                     f"{int(100 / max(ratio_pct, 0.001)):,}x the depth behind it.", inputs, sources,
+                     critical=True)
+    if ratio_pct < 1.0:
+        return _warn(fid, title, weight,
+                     f"Pooled liquidity is {ratio_pct:.3f}% of market cap, under the 1% floor; "
+                     "exits larger than a small trade move the price.", inputs, sources,
+                     score=0.35, critical=True)
+    score = min(1.0, 0.6 + 0.4 * min(ratio_pct / 5.0, 1.0))
+    return _pass(fid, title, weight,
+                 f"Pooled liquidity is {ratio_pct:.2f}% of market cap.", inputs, sources,
+                 critical=True, score=score)
 
 
 # --------------------------------------------------------------------------- #
@@ -253,7 +286,18 @@ def score_findings(findings: list[Finding]) -> dict[str, Any]:
             verdict_label, advice = label, text
             break
 
+    # A high weighted average must not hide a weak critical check: if liquidity,
+    # depth, concentration or authorities warn or fail, the best this can be is
+    # "moderate risk" regardless of the score.
+    critical_weak = [f.id for f in findings
+                     if f.critical and f.status in ("warn", "fail")]
+    if critical_weak and verdict_label == "low risk":
+        verdict_label = "moderate risk"
+        advice = ("Most checks pass, but " + ", ".join(critical_weak) +
+                  " is weak. Size any position accordingly.")
+
     return {
+        "critical_weak": critical_weak,
         "score": round(capped, 1),
         "raw_score": round(raw, 1),
         "verdict": verdict_label,
