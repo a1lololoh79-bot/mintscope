@@ -6,12 +6,13 @@ Everything the listing asks for, in the order the judge will look for it.
 
 **MintScope** - autonomous due diligence for Solana tokens. Give it a mint
 address; it joins CoinGecko market and onchain data with Solana RPC state, scores
-eight deterministic rules, and writes a report where every figure carries the
+nine deterministic rules, and writes a report where every figure carries the
 fetch that produced it.
 
 - Public repo: https://github.com/a1lololoh79-bot/mintscope
-- Demo video (under 3 minutes): `TODO_VIDEO_URL`
-- Built: 2026-12-02, inside the 1-15 Dec window
+- Demo video (2:48, under the 3-minute cap): https://github.com/a1lololoh79-bot/mintscope/releases/download/v1.0.0/mintscope-demo.mp4
+- Built: 2026-12-02 (first commit inside the 1-15 Dec window)
+- Track: AI Agents · deadline 2026-12-15 23:59 UTC · 27 submissions when last checked
 
 ## The problem it picks
 

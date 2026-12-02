@@ -5,3 +5,7 @@ reports/*.json
 reports/*.md
 reports/*.html
 !reports/.gitkeep
+
+# Video build artifacts and local narration audio
+/docs/build/
+/docs/narration/*.mp3

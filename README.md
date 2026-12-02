@@ -56,21 +56,22 @@ Python 3.10+. No third-party packages: standard library only.
    for liquidity, volume and age.
 4. `getAccountInfo`, `getTokenSupply`, `getTokenLargestAccounts` — Solana RPC,
    for authorities, supply, concentration and Token-2022 extensions.
-5. Eight rules score the facts; the weighted score, the verdict, and any cap are
+5. Nine rules score the facts; the weighted score, the verdict, and any cap are
    printed with the inputs each rule used.
 
-## The eight checks
+## The nine checks
 
 | Check | Weight | Fails when |
 |---|---|---|
-| Trading liquidity | 0.22 | pooled reserves < $25k floor (configurable) |
-| Volume against liquidity | 0.12 | turnover < 0.01x (dormant) or > 20x (churn/wash) |
-| Holder concentration | 0.18 | top-10 > 80%; warns above 60% |
-| Mint and freeze authority | 0.15 | either authority still live |
-| Pool age | 0.10 | main pool younger than 72h |
-| Probe price impact | 0.10 | a $1,000 trade moves price > 15% (estimate) |
-| Token-2022 extensions | 0.06 | transfer fee / transfer hook / permanent delegate present |
-| Circulating vs FDV | 0.07 | under 25% of FDV is circulating |
+| Trading liquidity | 0.20 | pooled reserves < $25k floor (configurable) |
+| Liquidity against market cap | 0.14 | pooled depth < 0.2% of market cap |
+| Volume against liquidity | 0.10 | turnover < 0.01x (dormant) or > 20x (churn/wash) |
+| Holder concentration | 0.16 | top-10 > 80%; warns above 60% |
+| Mint and freeze authority | 0.13 | either authority still live |
+| Pool age | 0.08 | main pool younger than 72h |
+| Probe price impact | 0.08 | a $1,000 trade moves price > 15% (estimate) |
+| Token-2022 extensions | 0.05 | transfer fee / transfer hook / permanent delegate present |
+| Circulating vs FDV | 0.06 | under 25% of FDV is circulating |
 
 Thresholds live in `mintscope/rules.py` and can be overridden with environment
 variables (`MINSCOPE_MIN_LIQUIDITY_USD`, `MINSCOPE_MAX_TOP10_PCT`,
@@ -143,7 +144,7 @@ python3 -m unittest discover -s tests -v
       +--> RugCheck (fallback only, labelled) ............... concentration when free RPC refuses
       |
       v
-  8 deterministic rules  ->  weighted score + cap on unverified criticals
+  9 deterministic rules  ->  weighted score + cap on unverified criticals
       |
       +--> evidence.json   (every fetch: url, status, time, sha256)
       +--> report.md       (human readable, per-check inputs and source ids)
@@ -159,6 +160,10 @@ Nothing is filled in by guesswork at any step.
 
 ## Limits, stated plainly
 
+- **Not for stablecoins or wrapped assets.** A fiat-backed stablecoin scores badly
+  here because it has a live mint authority by design and its market cap dwarfs its
+  pool depth. The rules measure tradeability of a long-tail token, not the solvency
+  of a stablecoin; the verdict says "risk" where this audit cannot tell the two apart.
 - The price-impact figure is a constant-product *estimate*, labelled as such.
 - Top-10 concentration counts pool vaults as holders when the issuer holds them;
   it is a conservative signal, not a perfect one.

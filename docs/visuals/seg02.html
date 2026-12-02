@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#0f1216;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
+.term{width:1200px;height:640px;background:#12161b;color:#d6deeb;font-size:21px;line-height:1.7;box-sizing:border-box;}
+.bar{height:46px;background:#1b2027;display:flex;align-items:center;padding:0 16px;gap:8px;border-bottom:1px solid #232a33;}
+.dot{width:12px;height:12px;border-radius:50%;}
+.t{margin-left:12px;color:#7d8799;font-size:14px;font-family:-apple-system,sans-serif;}
+pre{margin:0;padding:28px 32px;white-space:pre-wrap;}
+</style></head><body><div class="term">
+<div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span class="t">mintscope - audit</span></div>
+<pre>$ python3 -m mintscope audit DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 --md reports/bonk.md --html reports/bonk.html
+BONK: moderate risk (80.2/100) - 8 pass / 0 warn / 1 fail / 0 unverified
+
+$ python3 -m mintscope audit BBmi1yUqvg7YApesazaGWQMeUJGuQa7uBCZeuP63pump --md reports/thin.md --html reports/thin.html
+Lone: high risk (45.0/100) - 4 pass / 0 warn / 3 fail / 2 unverified
+</pre></div></body></html>

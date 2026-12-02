@@ -14,7 +14,7 @@ MintScope measures the difference.
 ## 02 - what it does  (visual: terminal.png)
 
 Give it a mint address. It reads CoinGecko market data, CoinGecko onchain pool
-data, and Solana chain state, scores eight rules, and writes a report.
+data, and Solana chain state, scores nine rules, and writes a report.
 Every figure is printed with the fetch that produced it: the URL, the status
 code, the time it was read, and a hash of the response body. If a source
 published nothing, the report says not published. It never fills the gap with a
@@ -42,7 +42,7 @@ unknown, and that costs the score.
 
 ## 05 - verdict  (visual: 01-verdict.png)
 
-Eight weighted checks roll into one score. Unknown critical inputs cap it at
+Nine weighted checks roll into one score. Unknown critical inputs cap it at fifty five, and if liquidity, depth, concentration or authorities warn, the verdict cannot read low risk, whatever the average says. Unknown critical inputs cap it at
 fifty five, so a blind spot can never look like a clean bill of health. Bonk
 scores REPLACE_SCORE. and the report shows which inputs produced each check.
 

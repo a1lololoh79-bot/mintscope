@@ -1,0 +1,5 @@
+$ python3 -m mintscope audit DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 --md reports/bonk.md --html reports/bonk.html
+BONK: moderate risk (80.2/100) - 8 pass / 0 warn / 1 fail / 0 unverified
+
+$ python3 -m mintscope audit BBmi1yUqvg7YApesazaGWQMeUJGuQa7uBCZeuP63pump --md reports/thin.md --html reports/thin.html
+Lone: high risk (45.0/100) - 4 pass / 0 warn / 3 fail / 2 unverified

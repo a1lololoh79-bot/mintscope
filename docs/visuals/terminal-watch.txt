@@ -1,0 +1,7 @@
+$ python3 -m mintscope watch --file watchlist.txt --cycles 1
+BONK: moderate risk 80.2/100
+Lone: high risk 45.0/100
+
+$ cat reports/watch.jsonl | python3 -m json.tool --json-lines | head -5
+{"at": "2026-12-02T15:41:25Z", "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", "symbol": "BONK", "score": 80.2, "verdict": "moderate risk", "fails": ["depth_vs_mcap"], "unknowns": [], "alert": false}
+{"at": "2026-12-02T15:41:34Z", "mint": "BBmi1yUqvg7YApesazaGWQMeUJGuQa7uBCZeuP63pump", "symbol": "Lone", "score": 45.0, "verdict": "high risk", "fails": ["liquidity", "pool_age", "price_impact"], "unknowns": ["depth_vs_mcap", "supply"], "alert": false}
