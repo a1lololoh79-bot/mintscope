@@ -61,7 +61,7 @@ Bright Data and Make from the shortlist and leaves:
 | Program | Rail | Status |
 |---|---|---|
 | Nansen | USDC to wallet, no minimum | **submitted** |
-| Binance Referral Pro | USDC into an existing Binance account (owner already has one), 20% spot self-serve | next — generate the referral link from the existing account |
+| Binance Referral Pro | USDC into the existing Binance account, 20% spot self-serve | **LIVE** — code `95350655`, `https://www.binance.com/register?ref=95350655`, wired into all four content pages with disclosure; verified by fetching the deployed HTML |
 | Birdeye | USDC to self-custody wallet, 10 USDC minimum | apply |
 | FTMO | crypto (BTC/LTC/USDT), €50 threshold | later — needs prop-trading content, different audience |
 | FundedNext | USDT only but **$500 minimum** | parked — cash-flow wall |
