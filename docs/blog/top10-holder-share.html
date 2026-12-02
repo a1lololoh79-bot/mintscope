@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to read a Solana token's top-10 holder number</title>
+<meta name="description" content="Top-10 holder concentration is the most quoted and least understood Solana metric. Here is how to compute it, why pool vaults inflate it, and when it actually predicts a dump.">
+<link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/top10-holder-share.html">
+<style>
+  :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:760px; margin:0 auto; padding:46px 24px 80px; }
+  h1 { font-size:34px; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em; }
+  h2 { font-size:22px; margin:32px 0 10px; }
+  .lede { font-size:19px; color:var(--muted); margin:0 0 26px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:18px 0; }
+  code, pre { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; }
+  pre { background:#12161b; color:#d6deeb; padding:14px 16px; border-radius:10px; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  a { color:#0b6bcb; }
+  .muted { color:var(--muted); font-size:14px; }
+  blockquote { margin:18px 0; padding:12px 18px; border-left:4px solid #0f9d58; background:#fff; }
+  footer { margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted"><a href="https://a1lololoh79-bot.github.io/mintscope/">MintScope</a> · explainer</p>
+  <h1>How to read a Solana token's top-10 holder number</h1>
+  <p class="lede">"Top 10 wallets hold 62% of supply" is the most repeated line in token analysis and one of the least useful without two pieces of context: what counts as a holder, and what the accounts are.</p>
+
+  <h2>How the number is computed</h2>
+  <p>On Solana it comes from two RPC calls. <code>getTokenLargestAccounts</code> returns the twenty largest token accounts for a mint, each with a raw amount and an owner. <code>getTokenSupply</code> returns total supply. Divide the sum of the top ten amounts by supply:</p>
+  <pre>top10_share = sum(largest[0:10].amount) / supply</pre>
+  <p>That is the whole calculation. The interpretation is where it goes wrong.</p>
+
+  <h2>Trap one: pool vaults are holders</h2>
+  <p>Liquidity pools hold tokens in their own token accounts. On a token where most of the supply is in the pool — the normal state for a new launch — the largest holders <em>are</em> the pools. A "top 10 holds 85%" reading on a two-day-old token often means 85% is sitting in the AMM, which is the opposite of concentration.</p>
+  <p>There is no universal rule that separates a pool from a whale. The practical fix is to compare the top-10 number with the liquidity data: if the token has significant pooled reserves and a high top-10 share, check whether those large accounts match pool addresses before drawing conclusions.</p>
+
+  <h2>Trap two: a holder count is not a distribution</h2>
+  <p>2.1 million holders sounds like safety. It doesn't tell you whether the tenth-largest wallet holds 1% or 0.001%. Concentration is about the shape of the top of the list, not how many wallets exist below it.</p>
+
+  <h2>Trap three: the call often fails, and tools lie about it</h2>
+  <p><code>getTokenLargestAccounts</code> is the call free RPC endpoints refuse most often — publicnode answers 403, Alchemy's demo key and mainnet-beta answer 429 "too many requests for a specific RPC call" even while <code>getAccountInfo</code> succeeds from the same endpoint. A tool that quietly drops the check when that happens will report "no concentration risk" precisely when it has no data.</p>
+  <blockquote>If a score can't read holders, it should say the check is unknown and lower its confidence — not skip the check and keep the score.</blockquote>
+  <p>When the chain read fails, MintScope falls back to a public report (RugCheck), labels that row as third-party in the output, caches it for six hours, and prints the fallback in its "what this audit could not read" section. If both fail, the check stays UNKNOWN and caps the score at 55.</p>
+
+  <h2>When concentration does predict a dump</h2>
+  <div class="card">
+    <table>
+      <tr><th>Reading</th><th>What it usually means</th></tr>
+      <tr><td>Top-10 &gt; 80%, pool holds little</td><td>Real concentration; a handful of wallets can clear the book</td></tr>
+      <tr><td>Top-10 60-80%, insiders flagged</td><td>Worth checking unlock schedules and wallet ages before assuming it is safe</td></tr>
+      <tr><td>Top-10 &gt; 80%, pool holds most of it</td><td>Probably the AMM, not whales — verify the addresses before reacting</td></tr>
+      <tr><td>Top-10 under 40%</td><td>No single seller can dominate; depth is a separate question</td></tr>
+    </table>
+  </div>
+  <p>BONK, for reference, reads 36.3% across its top ten with 2.1 million holders — broad by this measure. That does not make it deep; its pool is 0.11% of its market cap, which is the check it actually fails (<a href="liquidity-vs-market-cap.html">case study</a>).</p>
+
+  <h2>Do it yourself in three calls</h2>
+  <div class="card">
+    <pre>getAccountInfo(mint)        # decimals, supply, mint/freeze authority
+getTokenSupply(mint)        # cross-check total supply
+getTokenLargestAccounts(mint)</pre>
+    <p class="muted">Compare the sum of the top ten to supply, then ask whether those accounts look like pools. Automate the whole thing with <a href="https://github.com/a1lololoh79-bot/mintscope">MintScope</a> — <a href="https://youtu.be/yInikqJU4OY">demo</a>.</p>
+  </div>
+
+  <footer>
+    <p>Figures read live on 2026-12-02; token data changes every block. Not investment advice.</p>
+  </footer>
+</div>
+</body>
+</html>
