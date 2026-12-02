@@ -40,9 +40,24 @@ Longer notes if the form allows:
 - [x] Coingecko Analyst/Pro key claimed and verified (pro-api.coingecko.com, x-cg-pro-api-key)
 - [x] Repo created, described, topics set, main pushed
 - [x] Live screenshots at 2x from the keyed run
-- [x] Demo video rendered (168s) and published as a release asset
-- [ ] Submitted from the owner's Earn account (needs a login)
+- [x] Demo video rendered (168s)
+- [x] Video hosted on the owner's channel (unlisted): https://youtu.be/yInikqJU4OY
+- [x] **SUBMITTED 2026-12-02** from the owner's Earn account ("Submission Received!",
+      listing now shows "Edit Submission"). No credits spent (hackathon track).
 - [ ] Winner announcement checked on 2026-12-22
+- [ ] Optional: X progress post tagging @coingecko_api and @superteam
+      (X API returned 402 "credits depleted"; needs a web post from the account)
+
+## What was submitted
+
+| Field | Value |
+|---|---|
+| Link to Your Submission | https://github.com/a1lololoh79-bot/mintscope |
+| Public GitHub repository | https://github.com/a1lololoh79-bot/mintscope |
+| Demo video | https://youtu.be/yInikqJU4OY |
+| Project name / pitch | MintScope - autonomous due diligence for Solana tokens |
+| Team X handles | @A1lololoh79 |
+
 
 ## Reminder
 
