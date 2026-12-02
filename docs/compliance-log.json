@@ -1,0 +1,137 @@
+{
+  "entries": [
+    {
+      "reviewed_at": "2026-12-02T18:19:03.758461Z",
+      "rules_version": "2026-12-02.1",
+      "pages": [
+        {
+          "page": "docs/index.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [
+            [
+              "C6",
+              "exchange link without restricted-jurisdiction notice"
+            ]
+          ],
+          "verdict": "fail"
+        },
+        {
+          "page": "docs/blog/check-solana-token-before-buying.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [
+            [
+              "C6",
+              "exchange link without restricted-jurisdiction notice"
+            ]
+          ],
+          "verdict": "fail"
+        },
+        {
+          "page": "docs/blog/liquidity-vs-market-cap.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [
+            [
+              "C6",
+              "exchange link without restricted-jurisdiction notice"
+            ]
+          ],
+          "verdict": "fail"
+        },
+        {
+          "page": "docs/blog/newest-pools-batch.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [
+            [
+              "C6",
+              "exchange link without restricted-jurisdiction notice"
+            ]
+          ],
+          "verdict": "fail"
+        },
+        {
+          "page": "docs/blog/top10-holder-share.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [
+            [
+              "C6",
+              "exchange link without restricted-jurisdiction notice"
+            ],
+            [
+              "C7",
+              "figures present without a source/dataset link"
+            ]
+          ],
+          "verdict": "fail"
+        }
+      ],
+      "verdict": "fail"
+    },
+    {
+      "reviewed_at": "2026-12-02T18:19:11.847406Z",
+      "rules_version": "2026-12-02.1",
+      "pages": [
+        {
+          "page": "docs/index.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/blog/check-solana-token-before-buying.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/blog/liquidity-vs-market-cap.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/blog/newest-pools-batch.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/blog/top10-holder-share.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        }
+      ],
+      "verdict": "pass"
+    }
+  ]
+}
