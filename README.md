@@ -128,6 +128,35 @@ python3 -m unittest discover -s tests -v
 - Two RPC endpoints with retry/backoff, because the public ones rate-limit;
   every RPC call is in the ledger with its endpoint and response hash.
 
+## Data flow
+
+```
+ mint address
+      |
+      +--> CoinGecko  /coins/solana/contract/{mint} ......... price, mcap, FDV, 24h vol
+      +--> CoinGecko  /onchain/networks/solana/tokens/{mint} . reserves, FDV, top pools
+      |                /tokens/{mint}/pools .................. deepest pool, age, buyers/sellers
+      +--> Solana RPC getAccountInfo ....................... authorities, decimals, T-2022 extensions
+      |                getTokenSupply ...................... supply
+      |                getTokenLargestAccounts ............. top-10 concentration
+      |
+      +--> RugCheck (fallback only, labelled) ............... concentration when free RPC refuses
+      |
+      v
+  8 deterministic rules  ->  weighted score + cap on unverified criticals
+      |
+      +--> evidence.json   (every fetch: url, status, time, sha256)
+      +--> report.md       (human readable, per-check inputs and source ids)
+      +--> report.html     (standalone, no assets, printable)
+```
+
+The fallback matters: the free RPC endpoints 403 or 429 on
+`getTokenLargestAccounts`, so the chain read often fails. MintScope then reads
+the public RugCheck report, caches the shaped numbers for 6 hours, records the
+RugCheck URL in the ledger, and prints `rugcheck-fallback` as the source of that
+row. If RugCheck also fails, the check stays `UNKNOWN` and the score is capped.
+Nothing is filled in by guesswork at any step.
+
 ## Limits, stated plainly
 
 - The price-impact figure is a constant-product *estimate*, labelled as such.

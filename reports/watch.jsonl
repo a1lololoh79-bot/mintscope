@@ -1,0 +1,2 @@
+{"at": "2026-12-02T15:01:01Z", "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", "symbol": "BONK", "score": 55.0, "verdict": "high risk", "fails": [], "unknowns": ["liquidity", "turnover", "pool_age", "price_impact"], "alert": false}
+{"at": "2026-12-02T15:01:12Z", "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "symbol": "USDC", "score": 46.4, "verdict": "high risk", "fails": ["authorities"], "unknowns": ["liquidity", "turnover", "concentration", "pool_age", "price_impact"], "alert": false}

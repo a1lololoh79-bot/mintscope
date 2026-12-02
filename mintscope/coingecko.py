@@ -14,17 +14,31 @@ The key header differs by plan; we detect once and remember.
 from __future__ import annotations
 
 import os
+from pathlib import Path
 from typing import Any
 
 from .evidence import FetchError, Ledger, fetch_json
 
 PUBLIC_BASE = "https://api.coingecko.com/api/v3"
+KEY_FILE = Path(os.environ.get("COINGECKO_KEY_FILE",
+                               Path.home() / ".config" / "mintscope" / "coingecko.key"))
+
+
+def _key_from_file() -> str:
+    """Read a key saved at ~/.config/mintscope/coingecko.key (mode 600).
+
+    Keeps the key out of shell history and out of .env files that get committed.
+    """
+    try:
+        return KEY_FILE.read_text().strip()
+    except OSError:
+        return ""
 
 
 class CoinGecko:
     def __init__(self, api_key: str | None = None, ledger: Ledger | None = None,
                  base: str | None = None):
-        self.api_key = api_key or os.environ.get("COINGECKO_API_KEY", "").strip()
+        self.api_key = api_key or os.environ.get("COINGECKO_API_KEY", "").strip() or _key_from_file()
         self.base = (base or os.environ.get("COINGECKO_BASE_URL") or PUBLIC_BASE).rstrip("/")
         self.ledger = ledger or Ledger()
         self._header_name: str | None = None

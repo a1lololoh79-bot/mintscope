@@ -1,0 +1,9 @@
+$ python3 -m mintscope audit DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 --md reports/bonk.md --html reports/bonk.html
+BONK: high risk (55.0/100) - 4 pass / 0 warn / 0 fail / 4 unverified
+
+$ python3 -m mintscope watch --file watchlist.txt --cycles 1 --interval 1
+BONK: high risk 55.0/100
+USDC: high risk 46.4/100
+
+$ wc -l reports/watch.jsonl
+2

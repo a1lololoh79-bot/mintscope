@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#0f1216;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;}
+.term{width:1200px;height:640px;background:#12161b;color:#d6deeb;font-size:19px;line-height:1.65;padding:0;box-sizing:border-box;border-radius:0;}
+.bar{height:44px;background:#1b2027;display:flex;align-items:center;padding:0 16px;gap:8px;border-bottom:1px solid #232a33;}
+.dot{width:12px;height:12px;border-radius:50%;}
+.t{margin-left:12px;color:#7d8799;font-size:14px;}
+pre{margin:0;padding:26px 30px;white-space:pre-wrap;}
+.cmd{color:#82aaff;} .ok{color:#c3e88d;}
+</style></head><body><div class="term">
+<div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span class="t">mintscope - audit and watch</span></div>
+<pre>$ python3 -m mintscope audit DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 --md reports/bonk.md --html reports/bonk.html
+BONK: high risk (55.0/100) - 4 pass / 0 warn / 0 fail / 4 unverified
+
+$ python3 -m mintscope watch --file watchlist.txt --cycles 1 --interval 1
+BONK: high risk 55.0/100
+USDC: high risk 46.4/100
+
+$ wc -l reports/watch.jsonl
+2</pre></div></body></html>
