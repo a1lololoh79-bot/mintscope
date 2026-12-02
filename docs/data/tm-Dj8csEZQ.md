@@ -1,7 +1,7 @@
 # Trade Memes (™) - MintScope audit
 
 Mint `Dj8csEZQ1SgzFN75AS49PdRtZQJhSsCNdevUJJpspump`  
-Generated 2026-12-02T18:39:50Z by MintScope 1.0
+Generated 2026-12-02T19:18:33Z by MintScope 1.0
 
 ## Verdict: EXTREME RISK - 35.0/100
 
@@ -19,8 +19,8 @@ Checks: 3 pass, 0 warn, 4 fail, 2 unverified.
 | Market cap | not published | CoinGecko market data |
 | FDV | not published | CoinGecko market data |
 | 24h volume | $709.3673 | CoinGecko onchain pools |
-| Pooled liquidity | $1,970 | CoinGecko onchain pools |
-| Pool age | 0.6 h | CoinGecko onchain pools |
+| Pooled liquidity | $1,981 | CoinGecko onchain pools |
+| Pool age | 1.3 h | CoinGecko onchain pools |
 | Top-10 holder share | 100.00% | rugcheck-fallback |
 | Holder accounts | 6 | rugcheck-fallback |
 | Mint authority | revoked | Solana RPC |
@@ -30,9 +30,9 @@ Checks: 3 pass, 0 warn, 4 fail, 2 unverified.
 
 ### [FAIL] Trading liquidity (weight 0.20)
 
-$1,970 of pooled liquidity is far below the $25,000 floor; ordinary sells will move the price.
+$1,981 of pooled liquidity is far below the $25,000 floor; ordinary sells will move the price.
 
-Inputs used: `liquidity_usd=1969.8608`, `floor_usd=25000.0`
+Inputs used: `liquidity_usd=1981.3336`, `floor_usd=25000.0`
 
 Sources: s2
 
@@ -40,7 +40,7 @@ Sources: s2
 
 Liquidity or market cap missing, so relative depth cannot be computed.
 
-Inputs used: `liquidity_usd=1969.8608`, `market_cap_usd=None`
+Inputs used: `liquidity_usd=1981.3336`, `market_cap_usd=None`
 
 Sources: s2
 
@@ -48,7 +48,7 @@ Sources: s2
 
 24h volume is 0.36x the pooled liquidity, inside the 0.01x-20x band.
 
-Inputs used: `volume_24h_usd=709.3673119668`, `liquidity_usd=1969.8608`, `volume_to_liquidity=0.36`
+Inputs used: `volume_24h_usd=709.3673119668`, `liquidity_usd=1981.3336`, `volume_to_liquidity=0.358`
 
 Sources: s2
 
@@ -70,17 +70,17 @@ Sources: s3
 
 ### [FAIL] Pool age (weight 0.08)
 
-The main pool is 0.6h old, well inside the 72h floor; there is no history to judge.
+The main pool is 1.3h old, well inside the 72h floor; there is no history to judge.
 
-Inputs used: `pool_created_at=2026-12-02T18:02:45Z`, `age_hours=0.6`, `floor_hours=72.0`
+Inputs used: `pool_created_at=2026-12-02T18:02:45Z`, `age_hours=1.3`, `floor_hours=72.0`
 
 Sources: s2
 
 ### [FAIL] Price impact on a probe trade (weight 0.08)
 
-A $1,000 sell would move the price about 33.7% (estimate).
+A $1,000 sell would move the price about 33.5% (estimate).
 
-Inputs used: `trade_usd=1000.0`, `liquidity_usd=1969.8608`, `estimated_impact_pct=33.67`, `method=constant product, x*y=k, one-sided trade against half the pool reserve`
+Inputs used: `trade_usd=1000.0`, `liquidity_usd=1981.3336`, `estimated_impact_pct=33.54`, `method=constant product, x*y=k, one-sided trade against half the pool reserve`
 
 Sources: s2
 
@@ -110,8 +110,8 @@ Sources: s1
 
 | id | kind | url | status | fetched_at | body sha256 (16) |
 |---|---|---|---|---|---|
-| s1 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/Dj8csEZQ1SgzFN75AS49PdRtZQJhSsCNdevUJJpspump | 200 | 2026-12-02T18:39:43Z | `f36a6bb083977813` |
-| s2 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/Dj8csEZQ1SgzFN75AS49PdRtZQJhSsCNdevUJJpspump/pools?page=1&sort=h24_volume_usd_desc | 200 | 2026-12-02T18:39:43Z | `3372a62e47c01425` |
-| s3 | solana-rpc | https://api.mainnet-beta.solana.com | 200 | 2026-12-02T18:39:44Z | `c6f9b245f52f9e66` |
+| s1 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/Dj8csEZQ1SgzFN75AS49PdRtZQJhSsCNdevUJJpspump | 200 | 2026-12-02T19:18:26Z | `f36a6bb083977813` |
+| s2 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/Dj8csEZQ1SgzFN75AS49PdRtZQJhSsCNdevUJJpspump/pools?page=1&sort=h24_volume_usd_desc | 200 | 2026-12-02T19:18:27Z | `5a5e26bc718a2377` |
+| s3 | solana-rpc | https://api.mainnet-beta.solana.com | 200 | 2026-12-02T19:18:28Z | `320dfd498c594ddb` |
 
 _Every figure above comes from the fetches in this table. Where a source published nothing, the report says "not published" instead of estimating. This is a data verdict, not investment advice._

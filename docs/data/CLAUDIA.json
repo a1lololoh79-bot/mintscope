@@ -1,6 +1,6 @@
 {
   "software": "MintScope 1.0",
-  "generated_at": "2026-12-02T18:36:39Z",
+  "generated_at": "2026-12-02T19:18:25Z",
   "mint": "DiqkpHF5vPeKkxNNX1tDeufzfRaiXRetJ12Y6KYVZ7L2",
   "subject": {
     "symbol": "CLAUDIA",
@@ -39,9 +39,9 @@
       "name": "CLAUDIA / SOL",
       "address": "3rKCuV9EwRcJP5uooJxuidujuHmbtwThJtKWhJUiivqJ",
       "dex": "pump-fun",
-      "reserve_usd": 1598.6255,
+      "reserve_usd": 1605.0524,
       "volume_24h_usd": 7.1221621773,
-      "volume_1h_usd": 7.1221621773,
+      "volume_1h_usd": 0.0,
       "price_usd": 2.019494831e-06,
       "fdv_usd": null,
       "market_cap_usd": null,
@@ -53,9 +53,9 @@
       "pool_created_at": "2026-12-02T18:02:47Z"
     },
     "pools_considered": 1,
-    "reserve_usd": 1598.6255,
+    "reserve_usd": 1605.0524,
     "volume_24h_usd": 7.1221621773,
-    "pool_age_hours": 0.6
+    "pool_age_hours": 1.3
   },
   "findings": [
     {
@@ -64,9 +64,9 @@
       "weight": 0.2,
       "status": "fail",
       "score": 0.0,
-      "detail": "$1,599 of pooled liquidity is far below the $25,000 floor; ordinary sells will move the price.",
+      "detail": "$1,605 of pooled liquidity is far below the $25,000 floor; ordinary sells will move the price.",
       "inputs": {
-        "liquidity_usd": 1598.6255,
+        "liquidity_usd": 1605.0524,
         "floor_usd": 25000.0
       },
       "sources": [
@@ -82,7 +82,7 @@
       "score": null,
       "detail": "Liquidity or market cap missing, so relative depth cannot be computed.",
       "inputs": {
-        "liquidity_usd": 1598.6255,
+        "liquidity_usd": 1605.0524,
         "market_cap_usd": null
       },
       "sources": [
@@ -99,7 +99,7 @@
       "detail": "24h volume is 0.004x the pooled liquidity: the market is effectively dormant.",
       "inputs": {
         "volume_24h_usd": 7.1221621773,
-        "liquidity_usd": 1598.6255,
+        "liquidity_usd": 1605.0524,
         "volume_to_liquidity": 0.004
       },
       "sources": [
@@ -145,10 +145,10 @@
       "weight": 0.08,
       "status": "fail",
       "score": 0.0,
-      "detail": "The main pool is 0.6h old, well inside the 72h floor; there is no history to judge.",
+      "detail": "The main pool is 1.3h old, well inside the 72h floor; there is no history to judge.",
       "inputs": {
         "pool_created_at": "2026-12-02T18:02:47Z",
-        "age_hours": 0.6,
+        "age_hours": 1.3,
         "floor_hours": 72.0
       },
       "sources": [
@@ -162,11 +162,11 @@
       "weight": 0.08,
       "status": "fail",
       "score": 0.0,
-      "detail": "A $1,000 sell would move the price about 38.5% (estimate).",
+      "detail": "A $1,000 sell would move the price about 38.4% (estimate).",
       "inputs": {
         "trade_usd": 1000.0,
-        "liquidity_usd": 1598.6255,
-        "estimated_impact_pct": 38.48,
+        "liquidity_usd": 1605.0524,
+        "estimated_impact_pct": 38.39,
         "method": "constant product, x*y=k, one-sided trade against half the pool reserve"
       },
       "sources": [
@@ -225,11 +225,18 @@
       "warn": 0,
       "fail": 5,
       "unknown": 2
+    },
+    "provenance": {
+      "grade": "B",
+      "third_party": [
+        "rugcheck"
+      ],
+      "meaning": "At least one check depends on a third-party reading rather than a fetch MintScope performed itself."
     }
   },
   "notes": [
     "CoinGecko market data unavailable: HTTP 404: {\"error\":\"coin not found\"}",
-    "Solana RPC note: https://solana-mainnet.g.alchemy.com/v2/demo HTTP 429; https://api.mainnet-beta.solana.com HTTP 429; https://solana-rpc.publicnode.com HTTP 403",
+    "Solana RPC note: https://solana-mainnet.g.alchemy.com/v2/demo HTTP 429; https://api.mainnet-beta.solana.com HTTP 429; https://solana-rpc.publicnode.com HTTP 429",
     "Holder concentration read from the RugCheck public report (source s4) because the free Solana RPC endpoints refused getTokenLargestAccounts. It is a third-party reading, labelled as such."
   ],
   "sources": [
@@ -237,7 +244,7 @@
       "id": "s1",
       "kind": "coingecko",
       "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DiqkpHF5vPeKkxNNX1tDeufzfRaiXRetJ12Y6KYVZ7L2",
-      "fetched_at": "2026-12-02T18:36:32Z",
+      "fetched_at": "2026-12-02T19:18:15Z",
       "status": 200,
       "body_sha256": "a6bba244869020c3",
       "note": "onchain token overview"
@@ -246,18 +253,18 @@
       "id": "s2",
       "kind": "coingecko",
       "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DiqkpHF5vPeKkxNNX1tDeufzfRaiXRetJ12Y6KYVZ7L2/pools?page=1&sort=h24_volume_usd_desc",
-      "fetched_at": "2026-12-02T18:36:32Z",
+      "fetched_at": "2026-12-02T19:18:15Z",
       "status": 200,
-      "body_sha256": "5d647ae0010525e9",
+      "body_sha256": "36f766076a9800ee",
       "note": "pools by 24h volume"
     },
     {
       "id": "s3",
       "kind": "solana-rpc",
       "url": "https://api.mainnet-beta.solana.com",
-      "fetched_at": "2026-12-02T18:36:33Z",
+      "fetched_at": "2026-12-02T19:18:17Z",
       "status": 200,
-      "body_sha256": "a8171b20f722b6b9",
+      "body_sha256": "848543b8a97556d4",
       "note": "getAccountInfo"
     }
   ]

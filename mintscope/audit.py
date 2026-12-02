@@ -138,7 +138,25 @@ def audit(mint: str, with_onchain: bool = True) -> dict[str, Any]:
             (market or {}).get("fdv_usd") or (onchain or {}).get("fdv_usd"),
             market_src or onchain_src),
     ]
+    # A third-party reading must never produce a clean pass of our own. When the
+    # concentration number came from the RugCheck fallback, the check is capped at
+    # "warn": we can report what they published, we cannot stand behind it.
+    if holder_fallback:
+        for f in findings:
+            if f.id == "concentration" and f.status == "pass":
+                f.status = "warn"
+                f.score = min(float(f.score or 0.5), 0.5)
+                f.detail = (f"{f.detail} Note: this reading is third-party (RugCheck), not "
+                            "MintScope's own chain read, so it is capped at warn rather than pass.")
+
     summary = R.score_findings(findings)
+    summary["provenance"] = {
+        "grade": "B" if holder_fallback else "A",
+        "third_party": ["rugcheck"] if holder_fallback else [],
+        "meaning": ("At least one check depends on a third-party reading rather than a fetch "
+                    "MintScope performed itself." if holder_fallback else
+                    "Every check below is derived from fetches MintScope performed itself."),
+    }
 
     return {
         "software": SOFTWARE,

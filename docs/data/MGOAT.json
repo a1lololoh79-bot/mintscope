@@ -1,6 +1,6 @@
 {
   "software": "MintScope 1.0",
-  "generated_at": "2026-12-02T18:36:51Z",
+  "generated_at": "2026-12-02T19:17:40Z",
   "mint": "2RPGGbQ7ckTi7LbFJMuXewHXSNQFrnirFXNNkz9qpump",
   "subject": {
     "symbol": "MGOAT",
@@ -51,9 +51,9 @@
       "name": "MGOAT / SOL",
       "address": "BdHScJ2PDVafK5krU3gZdwr6Ck4hdxYoh4CZ56TUymrW",
       "dex": "pump-fun",
-      "reserve_usd": 304.8164,
+      "reserve_usd": 307.7252,
       "volume_24h_usd": 1128.6562163142,
-      "volume_1h_usd": 1128.6562163142,
+      "volume_1h_usd": 0.0,
       "price_usd": 3.666538141e-07,
       "fdv_usd": null,
       "market_cap_usd": null,
@@ -65,9 +65,9 @@
       "pool_created_at": "2026-12-02T18:02:46Z"
     },
     "pools_considered": 1,
-    "reserve_usd": 304.8164,
+    "reserve_usd": 307.7252,
     "volume_24h_usd": 1128.6562163142,
-    "pool_age_hours": 0.6
+    "pool_age_hours": 1.2
   },
   "findings": [
     {
@@ -76,9 +76,9 @@
       "weight": 0.2,
       "status": "fail",
       "score": 0.0,
-      "detail": "$305 of pooled liquidity is far below the $25,000 floor; ordinary sells will move the price.",
+      "detail": "$308 of pooled liquidity is far below the $25,000 floor; ordinary sells will move the price.",
       "inputs": {
-        "liquidity_usd": 304.8164,
+        "liquidity_usd": 307.7252,
         "floor_usd": 25000.0
       },
       "sources": [
@@ -94,7 +94,7 @@
       "score": null,
       "detail": "Liquidity or market cap missing, so relative depth cannot be computed.",
       "inputs": {
-        "liquidity_usd": 304.8164,
+        "liquidity_usd": 307.7252,
         "market_cap_usd": null
       },
       "sources": [
@@ -108,11 +108,11 @@
       "weight": 0.1,
       "status": "pass",
       "score": 1.0,
-      "detail": "24h volume is 3.70x the pooled liquidity, inside the 0.01x-20x band.",
+      "detail": "24h volume is 3.67x the pooled liquidity, inside the 0.01x-20x band.",
       "inputs": {
         "volume_24h_usd": 1128.6562163142,
-        "liquidity_usd": 304.8164,
-        "volume_to_liquidity": 3.703
+        "liquidity_usd": 307.7252,
+        "volume_to_liquidity": 3.668
       },
       "sources": [
         "s2"
@@ -123,9 +123,9 @@
       "id": "concentration",
       "title": "Holder concentration",
       "weight": 0.16,
-      "status": "pass",
+      "status": "warn",
       "score": 0.4795673010714051,
-      "detail": "The ten largest accounts hold 52.0% of supply, under the 60% ceiling.",
+      "detail": "The ten largest accounts hold 52.0% of supply, under the 60% ceiling. Note: this reading is third-party (RugCheck), not MintScope's own chain read, so it is capped at warn rather than pass.",
       "inputs": {
         "top10_share_pct": 52.04,
         "ceiling_pct": 60.0
@@ -157,10 +157,10 @@
       "weight": 0.08,
       "status": "fail",
       "score": 0.0,
-      "detail": "The main pool is 0.6h old, well inside the 72h floor; there is no history to judge.",
+      "detail": "The main pool is 1.2h old, well inside the 72h floor; there is no history to judge.",
       "inputs": {
         "pool_created_at": "2026-12-02T18:02:46Z",
-        "age_hours": 0.6,
+        "age_hours": 1.2,
         "floor_hours": 72.0
       },
       "sources": [
@@ -174,11 +174,11 @@
       "weight": 0.08,
       "status": "fail",
       "score": 0.0,
-      "detail": "A $1,000 sell would move the price about 76.6% (estimate).",
+      "detail": "A $1,000 sell would move the price about 76.5% (estimate).",
       "inputs": {
         "trade_usd": 1000.0,
-        "liquidity_usd": 304.8164,
-        "estimated_impact_pct": 76.64,
+        "liquidity_usd": 307.7252,
+        "estimated_impact_pct": 76.47,
         "method": "constant product, x*y=k, one-sided trade against half the pool reserve"
       },
       "sources": [
@@ -224,7 +224,8 @@
   ],
   "summary": {
     "critical_weak": [
-      "liquidity"
+      "liquidity",
+      "concentration"
     ],
     "score": 44.6,
     "raw_score": 44.6,
@@ -232,15 +233,22 @@
     "advice": "Multiple factors are weak or unverifiable. Treat the token as speculative.",
     "cap_note": "Score capped at 55 because critical inputs are unverified: depth_vs_mcap",
     "counts": {
-      "pass": 4,
-      "warn": 0,
+      "pass": 3,
+      "warn": 1,
       "fail": 3,
       "unknown": 2
+    },
+    "provenance": {
+      "grade": "B",
+      "third_party": [
+        "rugcheck"
+      ],
+      "meaning": "At least one check depends on a third-party reading rather than a fetch MintScope performed itself."
     }
   },
   "notes": [
     "CoinGecko market data unavailable: HTTP 404: {\"error\":\"coin not found\"}",
-    "Solana RPC note: https://solana-mainnet.g.alchemy.com/v2/demo HTTP 429; https://api.mainnet-beta.solana.com HTTP 429; https://solana-rpc.publicnode.com HTTP 429",
+    "Solana RPC note: https://solana-mainnet.g.alchemy.com/v2/demo HTTP 429; https://api.mainnet-beta.solana.com HTTP 429; https://solana-rpc.publicnode.com HTTP 403",
     "Holder concentration read from the RugCheck public report (source s4) because the free Solana RPC endpoints refused getTokenLargestAccounts. It is a third-party reading, labelled as such."
   ],
   "sources": [
@@ -248,7 +256,7 @@
       "id": "s1",
       "kind": "coingecko",
       "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/2RPGGbQ7ckTi7LbFJMuXewHXSNQFrnirFXNNkz9qpump",
-      "fetched_at": "2026-12-02T18:36:40Z",
+      "fetched_at": "2026-12-02T19:17:34Z",
       "status": 200,
       "body_sha256": "d44109cf495df8fa",
       "note": "onchain token overview"
@@ -257,28 +265,19 @@
       "id": "s2",
       "kind": "coingecko",
       "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/2RPGGbQ7ckTi7LbFJMuXewHXSNQFrnirFXNNkz9qpump/pools?page=1&sort=h24_volume_usd_desc",
-      "fetched_at": "2026-12-02T18:36:41Z",
+      "fetched_at": "2026-12-02T19:17:34Z",
       "status": 200,
-      "body_sha256": "7b21eba13270307a",
+      "body_sha256": "1fac99359d77aaad",
       "note": "pools by 24h volume"
     },
     {
       "id": "s3",
       "kind": "solana-rpc",
       "url": "https://api.mainnet-beta.solana.com",
-      "fetched_at": "2026-12-02T18:36:42Z",
+      "fetched_at": "2026-12-02T19:17:35Z",
       "status": 200,
-      "body_sha256": "611af5ba6b3b5525",
+      "body_sha256": "3917ebfd672e2a63",
       "note": "getAccountInfo"
-    },
-    {
-      "id": "s4",
-      "kind": "rugcheck",
-      "url": "https://api.rugcheck.xyz/v1/tokens/2RPGGbQ7ckTi7LbFJMuXewHXSNQFrnirFXNNkz9qpump/report",
-      "fetched_at": "2026-12-02T18:36:51Z",
-      "status": 200,
-      "body_sha256": "03c68b43efded5a9",
-      "note": "holder fallback report (cached 6h)"
     }
   ]
 }

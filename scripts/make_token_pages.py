@@ -111,6 +111,9 @@ def page(report_path: Path) -> dict | None:
                     f"<td>{src.get('status','')}</td><td class='muted'>{src.get('fetched_at','')}</td>"
                     f"<td class='muted'><code>{src.get('body_sha256','')}</code></td></tr>")
 
+    prov = s.get("provenance") or {}
+    prov_grade = prov.get("grade", "?")
+    prov_meaning = prov.get("meaning", "")
     holders = cf.get("holder_count")
     top10 = cf.get("top10_share_pct")
     doc = f"""<!doctype html>
@@ -124,6 +127,7 @@ def page(report_path: Path) -> dict | None:
 <div class="card"><div class="hero">
   <div class="score {cls}">{s.get('score')}</div><div class="muted">out of 100</div>
   <div class="verdict {cls}">{html.escape(verdict)}</div>
+  <div class="verdict" title="{html.escape(prov_meaning)}">provenance {prov_grade}</div>
   <div class="muted">{counts.get('pass',0)} pass &middot; {counts.get('warn',0)} warn &middot;
      {counts.get('fail',0)} fail &middot; {counts.get('unknown',0)} unverified</div>
 </div>
@@ -150,6 +154,10 @@ def page(report_path: Path) -> dict | None:
 <tr><th>id</th><th>source</th><th>url</th><th>status</th><th>fetched</th><th>sha256 (prefix)</th></tr>
 {''.join(prov)}
 </table>
+<p class="muted"><strong>Provenance grade {prov_grade}</strong> &middot; {html.escape(prov_meaning)}
+Grade A means every check came from a fetch MintScope made itself; grade B means at least one check
+(hover the badge to see which) depends on a third-party reading that we report but cannot verify
+ourselves, and such a check is capped at "warn" rather than "pass".</p>
 <p class="muted">Raw bundle: <a href="{REPO}/{report_path.name}" rel="noopener">{report_path.name}</a>.
 This is the difference between a score and a claim: you can re-fetch any row and compare the hash.</p></div>
 {AFFILIATE}
@@ -159,6 +167,7 @@ Not investment advice.</p>
 </div></body></html>"""
     (OUT / f"{mint}.html").write_text(doc)
     return {"mint": mint, "symbol": sym, "name": subj.get("name"), "score": s.get("score"),
+            "provenance_grade": prov_grade, "third_party": prov.get("third_party", []),
             "verdict": verdict, "counts": counts, "price_usd": subj.get("price_usd"),
             "liquidity_usd": lq.get("reserve_usd"), "pool_age_hours": lq.get("pool_age_hours"),
             "holder_count": holders, "top10_share_pct": top10,
@@ -176,7 +185,8 @@ def index(entries: list[dict]) -> None:
         f"<td>{html.escape(e.get('verdict') or '')}</td>"
         f"<td>{fmt_usd(e.get('liquidity_usd'))}</td>"
         f"<td>{('%.1f h' % e['pool_age_hours']) if e.get('pool_age_hours') is not None else '-'}</td>"
-        f"<td>{e.get('holder_count','-')}</td></tr>" for e in entries)
+        f"<td>{e.get('holder_count','-')}</td>"
+        f"<td><span title='provenance grade'>{e.get('provenance_grade','?')}</span></td></tr>" for e in entries)
 
     (OUT.parent / "tokens.html").write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -186,10 +196,13 @@ def index(entries: list[dict]) -> None:
 <p class="muted"><a href="{BASE}/">MintScope</a></p>
 <h1>Audited tokens</h1>
 <p class="muted">{len(entries)} tokens. Each page names the endpoint that produced every figure, when it was
-fetched, and a hash of the response. Anything unmeasurable is listed as unverified, never guessed.</p>
+fetched, and a hash of the response. Anything unmeasurable is listed as unverified, never guessed.
+<strong>The prov column is the honest one:</strong> A means every check came from our own fetch, B means at
+least one check relies on a third-party reading (and is capped at "warn" rather than "pass"). Every token
+below is currently B - free Solana RPCs refuse the holder query, which is the single biggest gap to close.</p>
 <input id="q" placeholder="search symbol, name or mint" autocomplete="off">
 <div class="card"><table id="tbl">
-<tr><th>token</th><th>score</th><th>verdict</th><th>liquidity</th><th>pool age</th><th>holders</th></tr>
+<tr><th>token</th><th>score</th><th>verdict</th><th>liquidity</th><th>pool age</th><th>holders</th><th title="A = every figure from our own fetch; B = at least one third-party reading">prov</th></tr>
 {rows}
 </table></div>
 {AFFILIATE}
