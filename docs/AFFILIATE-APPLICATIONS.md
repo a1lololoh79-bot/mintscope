@@ -8,10 +8,11 @@
 
 Answers below are the exact values used, kept for the next program's form.
 
-Both programs accept a zero-traffic affiliate. The Nansen form (Typeform) resisted
-automation at the followers dropdown and the terms step, so it needs a human
-browser. Bybit requires a Bybit account login first (Google sign-in works from
-the box browser) and KYC before payouts.
+Notes learned doing this: Typeform only accepts synthetic input when the answer is
+typed into a focused field (Q1, Q2, vanity, affiliations) — dropdowns and option
+chips need a real mouse click at their coordinates, and the final Submit re-renders
+the intro page after a successful `complete-submission`. Verify submission by that
+endpoint returning 200, not by a thank-you screen that may not appear.
 
 ## Shared answers
 
