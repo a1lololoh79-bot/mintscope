@@ -1,0 +1,414 @@
+{
+  "audited_at": "2026-12-02T18:06:29.806238Z",
+  "n": 20,
+  "median_reserve_usd": 1761.0,
+  "median_pool_age_hours": 0.0,
+  "fail_rate_by_check": {
+    "liquidity": 95.0,
+    "depth_vs_mcap": 0.0,
+    "pool_age": 100.0,
+    "price_impact": 95.0,
+    "concentration": 80.0,
+    "authorities": 0.0,
+    "turnover": 5.0
+  },
+  "share_with_any_fail": 100.0,
+  "share_high_or_worse": 100.0,
+  "rows": [
+    {
+      "mint": "8GATLYv7SP62XXAPCdDxQZntfXEz45cWAfVjgtKEpump",
+      "symbol": "MP",
+      "pool": "MP / SOL",
+      "score": 35.0,
+      "verdict": "extreme risk",
+      "reserve_usd": 267.2499,
+      "pool_age_hours": 0.0,
+      "top10_pct": 100.0,
+      "fails": [
+        "liquidity",
+        "concentration",
+        "pool_age",
+        "price_impact"
+      ],
+      "unknowns": [
+        "depth_vs_mcap",
+        "supply"
+      ]
+    },
+    {
+      "mint": "DiqkpHF5vPeKkxNNX1tDeufzfRaiXRetJ12Y6KYVZ7L2",
+      "symbol": "CLAUDIA",
+      "pool": "CLAUDIA / SOL",
+      "score": 22.5,
+      "verdict": "extreme risk",
+      "reserve_usd": 1601.66131848445,
+      "pool_age_hours": 0.0,
+      "top10_pct": 100.0,
+      "fails": [
+        "liquidity",
+        "turnover",
+        "concentration",
+        "pool_age",
+        "price_impact"
+      ],
+      "unknowns": [
+        "depth_vs_mcap",
+        "supply"
+      ]
+    },
+    {
+      "mint": "2RPGGbQ7ckTi7LbFJMuXewHXSNQFrnirFXNNkz9qpump",
+      "symbol": "MGOAT",
+      "pool": "MGOAT / SOL",
+      "score": 35.0,
+      "verdict": "extreme risk",
+      "reserve_usd": 3483.8784,
+      "pool_age_hours": 0.0,
+      "top10_pct": 100.0,
+      "fails": [
+        "liquidity",
+        "concentration",
+        "pool_age",
+        "price_impact"
+      ],
+      "unknowns": [
+        "depth_vs_mcap",
+        "supply"
+      ]
+    },
+    {
+      "mint": "Dj8csEZQ1SgzFN75AS49PdRtZQJhSsCNdevUJJpspump",
+      "symbol": "\u2122",
+      "pool": "\u2122 / SOL",
+      "score": 35.0,
+      "verdict": "extreme risk",
+      "reserve_usd": 1977.387,
+      "pool_age_hours": 0.0,
+      "top10_pct": 100.0,
+      "fails": [
+        "liquidity",
+        "concentration",
+        "pool_age",
+        "price_impact"
+      ],
+      "unknowns": [
+        "depth_vs_mcap",
+        "supply"
+      ]
+    },
+    {
+      "mint": "8LYG1MYQ7knG3ULborS3gy8Yn3kXHmvo9vPxfmWvpump",
+      "symbol": "BPCATE",
+      "pool": "BPCATE / SOL",
+      "score": 35.0,
+      "verdict": "extreme risk",
+      "reserve_usd": 1085.0538,
+      "pool_age_hours": 0.0,
+      "top10_pct": 100.0,
+      "fails": [
+        "liquidity",
+        "concentration",
+        "pool_age",
+        "price_impact"
+      ],
+      "unknowns": [
+        "depth_vs_mcap",
+        "supply"
+      ]
+    },
+    {
+      "mint": "aVueXf6ckdZo3e1B6eh2kuHriBQYaS7hS8z8SbHpump",
+      "symbol": "LCKD",
+      "pool": "LCKD / SOL",
+      "score": 35.0,
+      "verdict": "extreme risk",
+      "reserve_usd": 1686.54676199733,
+      "pool_age_hours": 0.0,
+      "top10_pct": 100.0,
+      "fails": [
+        "liquidity",
+        "concentration",
+        "pool_age",
+        "price_impact"
+      ],
+      "unknowns": [
+        "depth_vs_mcap",
+        "supply"
+      ]
+    },
+    {
+      "mint": "9hiDkj75U4JikgsNPsZt1UXQvnui6QzqkaeZL5XCEX1u",
+      "symbol": "Miyo",
+      "pool": "Miyo / SOL",
+      "score": 35.0,
+      "verdict": "extreme risk",
+      "reserve_usd": 2576.1471,
+      "pool_age_hours": 0.0,
+      "top10_pct": 98.46,
+      "fails": [
+        "liquidity",
+        "concentration",
+        "pool_age",
+        "price_impact"
+      ],
+      "unknowns": [
+        "depth_vs_mcap",
+        "supply"
+      ]
+    },
+    {
+      "mint": "DUz2QVpUdrRpr1di4Rp4CkKmuVtqn99Z9zGrQkReDPFP",
+      "symbol": "MEMERPFP",
+      "pool": "MEMERPFP / SOL",
+      "score": 35.0,
+      "verdict": "extreme risk",
+      "reserve_usd": 1675.122,
+      "pool_age_hours": 0.0,
+      "top10_pct": 100.0,
+      "fails": [
+        "liquidity",
+        "concentration",
+        "pool_age",
+        "price_impact"
+      ],
+      "unknowns": [
+        "depth_vs_mcap",
+        "supply"
+      ]
+    },
+    {
+      "mint": "5ixK9qy5t8wtTJkJ6jrtngkyizaL7H6zsEXAHEBQDNKH",
+      "symbol": "PORNHUB",
+      "pool": "PORNHUB / SOL",
+      "score": 35.0,
+      "verdict": "extreme risk",
+      "reserve_usd": 9.7213,
+      "pool_age_hours": 0.0,
+      "top10_pct": 98.01,
+      "fails": [
+        "liquidity",
+        "concentration",
+        "pool_age",
+        "price_impact"
+      ],
+      "unknowns": [
+        "depth_vs_mcap",
+        "supply"
+      ]
+    },
+    {
+      "mint": "AELXXujjoHqedyFkUURwPec37VJYZqpWGn6uycqmpump",
+      "symbol": "GrenCAT",
+      "pool": "GrenCAT / SOL",
+      "score": 35.0,
+      "verdict": "extreme risk",
+      "reserve_usd": 1776.5237,
+      "pool_age_hours": 0.0,
+      "top10_pct": 100.0,
+      "fails": [
+        "liquidity",
+        "concentration",
+        "pool_age",
+        "price_impact"
+      ],
+      "unknowns": [
+        "depth_vs_mcap",
+        "supply"
+      ]
+    },
+    {
+      "mint": "5sGd45qJh9WETszjJEPBcoFvBvhQVXPBwV9zkbkspump",
+      "symbol": "SXSN",
+      "pool": "SXSN / SOL",
+      "score": 35.0,
+      "verdict": "extreme risk",
+      "reserve_usd": 523.9801,
+      "pool_age_hours": 0.0,
+      "top10_pct": 100.0,
+      "fails": [
+        "liquidity",
+        "concentration",
+        "pool_age",
+        "price_impact"
+      ],
+      "unknowns": [
+        "depth_vs_mcap",
+        "supply"
+      ]
+    },
+    {
+      "mint": "8h36ZG9APR8kqtZ5Jo3Qmwm6fiCtA9R6ea1jZX9RAvZJ",
+      "symbol": "INUMAS",
+      "pool": "INUMAS / SOL",
+      "score": 35.0,
+      "verdict": "extreme risk",
+      "reserve_usd": 1660.7723,
+      "pool_age_hours": 0.0,
+      "top10_pct": 100.0,
+      "fails": [
+        "liquidity",
+        "concentration",
+        "pool_age",
+        "price_impact"
+      ],
+      "unknowns": [
+        "depth_vs_mcap",
+        "supply"
+      ]
+    },
+    {
+      "mint": "3prM23f87yB8dBVNpi4ju2ZhdnzxArdsmnjUdC6oFn8z",
+      "symbol": "Jellykit",
+      "pool": "Jellykit / SOL",
+      "score": 50.7,
+      "verdict": "high risk",
+      "reserve_usd": 10184.7486,
+      "pool_age_hours": 0.0,
+      "top10_pct": 92.84,
+      "fails": [
+        "concentration",
+        "pool_age"
+      ],
+      "unknowns": [
+        "depth_vs_mcap",
+        "supply"
+      ]
+    },
+    {
+      "mint": "GqBjqGbQEvZb8PpVSvJ4JdM7ejS7iQJSBk9T3QNkpump",
+      "symbol": "LETS GO",
+      "pool": "LETS GO / ABR",
+      "score": 35.0,
+      "verdict": "extreme risk",
+      "reserve_usd": 1673.8824,
+      "pool_age_hours": 0.0,
+      "top10_pct": 99.5,
+      "fails": [
+        "liquidity",
+        "concentration",
+        "pool_age",
+        "price_impact"
+      ],
+      "unknowns": [
+        "depth_vs_mcap",
+        "supply"
+      ]
+    },
+    {
+      "mint": "AcjFDYxFsLWn2BsuqhuHTquZmeC4wGJHQmBFtK54pump",
+      "symbol": "PUMP",
+      "pool": "PUMP / SOL",
+      "score": 35.0,
+      "verdict": "extreme risk",
+      "reserve_usd": 2568.3959,
+      "pool_age_hours": 0.1,
+      "top10_pct": 100.0,
+      "fails": [
+        "liquidity",
+        "concentration",
+        "pool_age",
+        "price_impact"
+      ],
+      "unknowns": [
+        "depth_vs_mcap",
+        "supply"
+      ]
+    },
+    {
+      "mint": "CpMbG5p4sgeUB4NXRY2teDZ8ABpNRPMWkYESEhoZpump",
+      "symbol": "s5",
+      "pool": "s5 / SOL",
+      "score": 44.8,
+      "verdict": "high risk",
+      "reserve_usd": 1744.6138,
+      "pool_age_hours": 0.1,
+      "top10_pct": 51.02,
+      "fails": [
+        "liquidity",
+        "pool_age",
+        "price_impact"
+      ],
+      "unknowns": [
+        "depth_vs_mcap",
+        "supply"
+      ]
+    },
+    {
+      "mint": "CTgrCnGYNb6RqsrjGG7d9Kpq4pcZETQa1eLDsj4rYFYX",
+      "symbol": "Trader",
+      "pool": "Trader / MSFTx",
+      "score": 55.0,
+      "verdict": "high risk",
+      "reserve_usd": 2468.3465,
+      "pool_age_hours": 0.1,
+      "top10_pct": 0.0,
+      "fails": [
+        "liquidity",
+        "pool_age",
+        "price_impact"
+      ],
+      "unknowns": [
+        "depth_vs_mcap",
+        "supply"
+      ]
+    },
+    {
+      "mint": "4XewmFbPrGC4sHcrohv42UP65AoE4g8fSduA7WAQpump",
+      "symbol": "guy",
+      "pool": "guy / PUMP",
+      "score": 35.0,
+      "verdict": "extreme risk",
+      "reserve_usd": 2724.7135,
+      "pool_age_hours": 0.1,
+      "top10_pct": 94.48,
+      "fails": [
+        "liquidity",
+        "concentration",
+        "pool_age",
+        "price_impact"
+      ],
+      "unknowns": [
+        "depth_vs_mcap",
+        "supply"
+      ]
+    },
+    {
+      "mint": "71aXRdm9Zo6YuLCWJVpXSt1CerfS4mL9SumhGk9koegk",
+      "symbol": "TRASH",
+      "pool": "TRASH / SOL",
+      "score": 55.0,
+      "verdict": "high risk",
+      "reserve_usd": 2090.2701,
+      "pool_age_hours": 0.1,
+      "top10_pct": 0.0,
+      "fails": [
+        "liquidity",
+        "pool_age",
+        "price_impact"
+      ],
+      "unknowns": [
+        "depth_vs_mcap",
+        "supply"
+      ]
+    },
+    {
+      "mint": "7DaW2Rbe72DcYPzkyUTo48AStLrDakAW5pm4pn6bpump",
+      "symbol": "Trip",
+      "pool": "Trip / SOL",
+      "score": 48.4,
+      "verdict": "high risk",
+      "reserve_usd": 2802.38,
+      "pool_age_hours": 0.1,
+      "top10_pct": 33.0,
+      "fails": [
+        "liquidity",
+        "pool_age",
+        "price_impact"
+      ],
+      "unknowns": [
+        "depth_vs_mcap",
+        "supply"
+      ]
+    }
+  ]
+}
