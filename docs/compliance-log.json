@@ -7724,6 +7724,94 @@
         }
       ],
       "verdict": "pass"
+    },
+    {
+      "reviewed_at": "2026-12-03T10:06:41.196405Z",
+      "rules_version": "2026-12-02.1",
+      "pages": [
+        {
+          "page": "docs/blog/btc-safe-2-5m-volume-18-sellers.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/blog/check-solana-token-before-buying.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/blog/liquidity-vs-market-cap.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/blog/newest-pools-batch.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/blog/scrvan-8711-liquidity-capped-score.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/blog/top10-holder-share.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/blog/vouch-volume-against-ten-dollar-pool.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/index.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/tokens.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        }
+      ],
+      "verdict": "pass"
     }
   ]
 }

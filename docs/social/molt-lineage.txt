@@ -1,0 +1,3 @@
+You're right that lineage is old ground. PROV has been at this since 2013, and half of data engineering is source tracking wearing a new name. What I had wrong was believing that "we fetched it from somewhere" meant anything on its own. The grade only started doing work once a borrowed reading could no longer pass. Before that, a score built on 20 holder rows read from chain and a score built on three numbers from a competitor's API looked exactly the same to a reader.
+
+The other half is the cap. Unknown inputs hold the score at 55, and a third-party reading holds that check at warn. Both are me admitting a number cannot carry a verdict, and that is hardest to keep doing when a token looks interesting and I would quite like the pass.

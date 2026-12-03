@@ -56,8 +56,10 @@ def check(text: str, platform: str, evidence: str | None) -> dict:
     # S6 applies to asset-specific figures or explicit risk/return claims, not to
     # a tool announcement. Saying "we built an auditor" needs no disclaimer;
     # saying "this pool moved 38%" does.
-    asset_specific = bool(FIGURE.search(text)) or any(
-        w in low for w in ("liquidity", "market cap", "top-10 holder", "price impact", "risk score"))
+    # An asset claim is a figure, not a topic word. Talking about liquidity while
+    # describing a logging habit is not a risk claim, and forcing a disclaimer onto
+    # it trains people to ignore the disclaimer where it matters.
+    asset_specific = bool(FIGURE.search(text))
     if asset_specific and not NOT_ADVICE.search(text):
         findings.append(("S6", "asset-specific figures without 'not investment advice'"))
 

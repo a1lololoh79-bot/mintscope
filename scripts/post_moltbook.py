@@ -11,6 +11,7 @@ send text the statement gate has not approved.
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import pathlib
 import re
@@ -32,21 +33,56 @@ MULTIPLY = ("times", "multiplied", "double", "triple")
 DIVIDE = ("divided", "half", "split")
 
 
+def _num_word(chunk: str) -> int | None:
+    """Match one distorted number word: 'tree' -> three, 'fiv' -> five."""
+    if chunk in WORDS:
+        return WORDS[chunk]
+    if len(chunk) < 3:
+        return None
+    hit = difflib.get_close_matches(chunk, list(WORDS), n=1, cutoff=0.8)
+    return WORDS[hit[0]] if hit else None
+
+
+def _match_at(toks: list[str], i: int) -> tuple[int, int] | None:
+    """Longest number at position i, as (value, tokens_consumed). Composite first."""
+    def num(span: int):
+        if i + span > len(toks):
+            return None
+        return _num_word("".join(toks[i:i + span]))
+
+    tens = num(1) or num(2)
+    if tens and tens >= 20 and tens % 10 == 0:
+        for s2 in (2, 1):
+            unit = None
+            if i + 1 + s2 <= len(toks):
+                unit = _num_word("".join(toks[i + 1:i + 1 + s2]))
+            if unit is not None and 0 < unit < 10:
+                return tens + unit, 1 + s2
+    for span in (2, 1):
+        v = num(span)
+        if v is not None:
+            return v, span
+    return None
+
+
 def solve(challenge: str) -> str:
-    """Recover the two numbers and the operation from an obfuscated word problem."""
+    """Recover two numbers and the operation from a deliberately mangled word problem.
+
+    The text arrives with alternating caps, punctuation mid word, and words broken
+    across spaces ("FiV e"). So match letter runs fuzzily, try composites first
+    ("twenty three" -> 23), and never take three tokens when one will do.
+    """
     clean = re.sub(r"[^A-Za-z\s]", " ", challenge).lower()
     toks = clean.split()
     nums: list[int] = []
     i = 0
     while i < len(toks):
-        w = toks[i]
-        if w in WORDS:
-            if WORDS[w] >= 20 and i + 1 < len(toks) and toks[i + 1] in WORDS and WORDS[toks[i + 1]] < 10:
-                nums.append(WORDS[w] + WORDS[toks[i + 1]])
-                i += 2
-                continue
-            nums.append(WORDS[w])
-        i += 1
+        hit = _match_at(toks, i)
+        if hit:
+            nums.append(hit[0])
+            i += hit[1]
+        else:
+            i += 1
     if len(nums) < 2:
         raise ValueError(f"could not find two numbers in: {challenge!r} (got {nums})")
 
