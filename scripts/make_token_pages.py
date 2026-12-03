@@ -198,8 +198,9 @@ def index(entries: list[dict]) -> None:
 <p class="muted">{len(entries)} tokens. Each page names the endpoint that produced every figure, when it was
 fetched, and a hash of the response. Anything unmeasurable is listed as unverified, never guessed.
 <strong>The prov column is the honest one:</strong> A means every check came from our own fetch, B means at
-least one check relies on a third-party reading (and is capped at "warn" rather than "pass"). Every token
-below is currently B - free Solana RPCs refuse the holder query, which is the single biggest gap to close.</p>
+least one check relies on a third-party reading, capped at "warn" rather than "pass". Grade A requires a keyed
+RPC because free endpoints refuse the holder query; this index is all-A as of the last re-audit, and any token
+that regresses to B will say so instead of hiding it.</p>
 <input id="q" placeholder="search symbol, name or mint" autocomplete="off">
 <div class="card"><table id="tbl">
 <tr><th>token</th><th>score</th><th>verdict</th><th>liquidity</th><th>pool age</th><th>holders</th><th title="A = every figure from our own fetch; B = at least one third-party reading">prov</th></tr>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCRVAN: $8,711 of pooled liquidity, 49.7% in one account, 1.6 hours of history</title>
+<meta name="description" content="A single-token audit of SCRVAN on 3 December 2026: $8,711.29 pooled, 131 swaps, a $1,000 sell estimated to move the price 10.3%, 49.72% of supply attributed to the largest account, and a published score of 55.0 that is a cap on a raw 60.8.">
+<link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/scrvan-8711-liquidity-capped-score.html">
+<style>
+  :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:780px; margin:0 auto; padding:46px 24px 80px; }
+  h1 { font-size:34px; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em; }
+  h2 { font-size:22px; margin:32px 0 10px; }
+  .lede { font-size:19px; color:var(--muted); margin:0 0 26px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:18px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; background:#eef1f4; padding:1px 5px; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  a { color:#0b6bcb; }
+  .muted { color:var(--muted); font-size:14px; }
+  blockquote { margin:18px 0; padding:12px 18px; border-left:4px solid #e8710a; background:#fff; }
+  .big { font-size:28px; font-weight:700; }
+  footer { margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted"><a href="https://a1lololoh79-bot.github.io/mintscope/">MintScope</a> · single-token audit</p>
+  <h1>SCRVAN: $8,711 of pooled liquidity, 49.7% in one account, 1.6 hours of history.</h1>
+  <p class="lede">One token, audited at 2026-12-03T00:59:42Z, with every figure below read from the report at <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/SCRVAN.json">docs/data/SCRVAN.json</a>. Its primary pool was created at 2026-12-02T23:21:39Z, which made it 1.6 hours old when the audit ran. Of the tokens audited in the last 24 hours, this one carries the highest published score: 55.0 of 100.</p>
+
+  <h2>The headline numbers</h2>
+  <div class="card">
+    <table>
+      <tr><th>Measure</th><th>Result</th></tr>
+      <tr><td>Pooled liquidity</td><td><span class="big">$8,711.29</span></td></tr>
+      <tr><td>Reported volume (24h window)</td><td>$325.45</td></tr>
+      <tr><td>Reported volume (1h window)</td><td>$0.00</td></tr>
+      <tr><td>Volume against liquidity</td><td>0.037x</td></tr>
+      <tr><td>Swaps recorded</td><td>131 (69 buys, 62 sells)</td></tr>
+      <tr><td>Distinct buyers / sellers</td><td>10 / 9</td></tr>
+      <tr><td>Pool age at audit</td><td>1.6 h, created 23:21:39Z</td></tr>
+      <tr><td>Estimated price impact, $1,000 sell</td><td>10.3%</td></tr>
+      <tr><td>Top-10 holder share</td><td>49.72% across 4 holder accounts</td></tr>
+      <tr><td>Mint and freeze authority</td><td>both revoked</td></tr>
+      <tr><td>Score, published</td><td><span class="big">55.0</span> / 100 under a cap of 55</td></tr>
+      <tr><td>Score, raw weighted sum</td><td>60.8 / 100</td></tr>
+      <tr><td>Checks</td><td>3 pass, 3 warn, 1 fail, 2 unknown</td></tr>
+    </table>
+  </div>
+
+  <h2>The 55.0 is a ceiling, not a measurement</h2>
+  <p>This is the highest score in the batch, and it is also the score that moves most when you read the fields behind it. The report's weighted sum is <strong>60.8</strong>. The published score is <strong>55.0</strong>, because two checks returned <code>unknown</code> and one of them — liquidity against market cap — is marked critical. The report states the rule in <code>cap_note</code>: <em>"Score capped at 55 because critical inputs are unverified: depth_vs_mcap."</em> The cap removed 5.8 points from the arithmetic.</p>
+  <p>That cap is not a penalty for bad behaviour; it is a refusal to score a comparison that was never made. Without a market cap there is no denominator for depth, so the tool cannot say whether $8,711 is thin for this token or thin for any token. Only the absolute $25,000 floor applies, and $8,711.29 is 34.85% of that floor.</p>
+  <p>The same caution runs through the other warnings. Liquidity scored 0.45 of 1, price impact 0.45, concentration 0.50. The single outright failure is pool age: 1.6 hours against a 72-hour floor, which is a statement about available history, not about conduct.</p>
+
+  <h2>Where the 49.7% actually sits</h2>
+  <p>A 49.72% top-ten share across four holder accounts reads like a large wallet with half the supply. The account list in the same report is more specific than that:</p>
+  <div class="card">
+    <table>
+      <tr><th>Account share</th><th>Owner address</th><th>What the report shows</th></tr>
+      <tr><td>49.679%</td><td><code>GZZ6hTYJ…xgcy</code></td><td>Identical to the primary pool address in the same report</td></tr>
+      <tr><td>0.038%</td><td><code>CsZSYV2j…kNy2</code></td><td>One small non-pool account</td></tr>
+      <tr><td>0.0%</td><td>two further accounts</td><td>Empty, which is why four holder accounts produce a two-way split</td></tr>
+    </table>
+  </div>
+  <p>The largest account's <code>owner</code> field, <code>GZZ6hTYJsyBCN43QvTk9bQktU2AshiCkSNXqCKzvxgcy</code>, is character-for-character the pool address given in <code>liquidity.primary_pool.address</code>. So the largest holder is the pool itself, or an account the pool controls — it is not a separate wallet sitting on half the supply. The one genuinely separate account listed holds 0.038%, or about 760,000 of the 2,000,000,000 tokens.</p>
+  <p>That leaves an arithmetic gap the report does not resolve. The four listed accounts sum to 49.717%, and <code>holder_count</code> is 4, so 50.28% of supply is not attributed to any account in the list. Whether that portion is burned, locked, held by accounts RugCheck did not return, or simply outside the set the pool record counts cannot be answered from this report. It is a reason to treat the 49.72% as a partial reading rather than a complete map of ownership.</p>
+
+  <h2>131 swaps, then nothing in the last hour</h2>
+  <p>The pool recorded 131 swaps — 69 buys and 62 sells — from 10 distinct buyers and 9 distinct sellers in its first 1.6 hours. Volume over that window was $325.45, which is 0.037x the pooled depth, inside the report's 0.01x–20x band.</p>
+  <p>The 24h and 1h volume fields disagree in a way worth writing down: <code>volume_24h_usd</code> is $325.45 and <code>volume_1h_usd</code> is $0.00. A pool 1.6 hours old has no 24-hour history to draw on, so its 24h figure is effectively its lifetime figure — which means all 131 swaps and all $325.45 were recorded more than an hour before the audit, and the last hour was quiet.</p>
+  <p>The pool also carries <code>price_change_24h_pct: 457.06</code>. A 24-hour change on a pool that is 1.6 hours old is a comparison against a window in which the pool did not exist, so it cannot be read as a day's performance. What it supports is narrower: the quoted price is 457.06% above whatever reference the feed carried into that field.</p>
+  <blockquote>The largest holder is the pool; the pool is 1.6 hours old; the volume that exists is 0.037x its depth and all of it predates the last hour. Those three facts describe a launch that has stopped moving, not a market that has been measured.</blockquote>
+
+  <h2>What $8,711 does to a $1,000 sell</h2>
+  <div class="card">
+    <p>The report estimates a $1,000 sell would move the price about <strong>10.3%</strong>, using constant product x*y=k against half the pool reserve. Set that against the $2.48 average swap in this pool — $325.45 across 131 swaps — and the ordinary trade here is roughly 0.03% of depth. A $1,000 order is 11.5% of the pool's total reserve and about 400 times the size of the average trade recorded.</p>
+    <p>Supply times price gives a rough scale, though not a market cap: 2,000,000,000 tokens at the quoted price of $0.00001103 is about <strong>$22,067</strong>, so the pool holds roughly 39.5% of that implied value. No published market cap exists to confirm the number, which is exactly why the depth check stayed <code>unknown</code>.</p>
+  </div>
+  <p class="muted">Both derived figures use the report's own <code>price_usd</code>, <code>supply_ui</code>, <code>volume_24h_usd</code>, <code>buys_24h</code> and <code>sells_24h</code>; they are arithmetic, not additional measurements.</p>
+
+  <h2>All nine checks, as recorded</h2>
+  <div class="card">
+    <table>
+      <tr><th>Check</th><th>Status</th><th>Measurement</th></tr>
+      <tr><td>Trading liquidity</td><td>warn</td><td>$8,711.29 against a $25,000 floor</td></tr>
+      <tr><td>Liquidity against market cap</td><td>unknown</td><td>no market cap published</td></tr>
+      <tr><td>Volume against liquidity</td><td>pass</td><td>0.037x, inside the 0.01x–20x band</td></tr>
+      <tr><td>Holder concentration</td><td>warn</td><td>49.72% top-10, third-party reading</td></tr>
+      <tr><td>Mint and freeze authority</td><td>pass</td><td>both revoked</td></tr>
+      <tr><td>Pool age</td><td>fail</td><td>1.6 h against a 72 h floor</td></tr>
+      <tr><td>Price impact, $1,000 sell</td><td>warn</td><td>10.3% estimated, constant product x*y=k</td></tr>
+      <tr><td>Token program extensions</td><td>pass</td><td>metadataPointer, tokenMetadata only</td></tr>
+      <tr><td>Circulating supply against FDV</td><td>unknown</td><td>no market cap or FDV published</td></tr>
+    </table>
+  </div>
+  <p>The token is an <code>spl-token-2022</code> mint with 6 decimals, and the report lists no transfer-altering extensions beyond <code>metadataPointer</code> and <code>tokenMetadata</code>. That matters here: the program permits hooks and fee controls, and none appear on this mint.</p>
+
+  <h2>What could not be measured</h2>
+  <p>Four things, and each one limits what the score above can mean.</p>
+  <ul>
+    <li><strong>Liquidity against market cap — unknown.</strong> CoinGecko returned HTTP 404 <code>coin not found</code> for this mint, so there is no market cap to divide $8,711.29 by. Without it, relative depth is not measurable and the check stays critical-unverified.</li>
+    <li><strong>Circulating supply against FDV — unknown.</strong> Same 404, same missing inputs. How much of the 2,000,000,000 supply is circulating, locked, or scheduled to unlock is not answered anywhere in the report.</li>
+    <li><strong>Holder concentration was not read by us.</strong> The free Solana RPC endpoints refused <code>getTokenLargestAccounts</code> during the audit — Alchemy's demo key, mainnet-beta and publicnode all returned HTTP 429. The concentration row is a cached RugCheck reading, which is why the report's provenance grade is <strong>B</strong> rather than A, and why the check is capped at <code>warn</code> even at 49.72%, below the 60% ceiling.</li>
+    <li><strong>The 50.28% of supply outside the account list.</strong> The four listed accounts hold 49.717% in total and the holder count is 4. Where the remaining half of supply sits is not stated, so the ownership picture is incomplete at the account level.</li>
+  </ul>
+  <p>Two unknowns are critical inputs, which is what triggers the 55 cap. The observed 55.0 equals that cap exactly — this is the one token in the batch whose published score is bound by the ceiling rather than by its weighted sum.</p>
+
+  <h2>What this audit does not say</h2>
+  <p>It does not make a claim about the intent of anyone involved, and the report contains no data that would support one. It does not say the 131 swaps were artificial; the report has no per-wallet trade breakdown and says only that the turnover sits inside its band. It does not say the price will fall from here.</p>
+  <p>What it does say is fully measured: at 00:59:42Z on 3 December 2026, this token's only pool held $8,711.29, was 1.6 hours old, had recorded $325.45 of volume and none in the preceding hour, put 49.72% of supply in accounts whose largest member is the pool address itself, and was estimated to give up 10.3% of its price on a $1,000 sell. Those are the conditions a buyer is pricing against, and the 55.0 is a ceiling applied to them, not a grade earned.</p>
+
+  <h2>The practical line</h2>
+  <div class="card">
+    <p>Four checks need no interpretation and this token meets one of them: <strong>72 hours of pool age</strong> (1.6 h), <strong>$25,000 of pooled depth</strong> ($8,711.29), <strong>a published market cap so depth can be measured relatively</strong> (none), and <strong>authorities revoked</strong> (met). Until the first three clear, the score is measuring a launch, not a market.</p>
+    <p class="muted">Per-token page: <a href="https://a1lololoh79-bot.github.io/mintscope/t/8CJnhnyCxMA2js9eyCVBA29UAVC7GJPsH1udHdSRpump.html">SCRVAN audit</a>. Full report with source hashes: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/SCRVAN.json">docs/data/SCRVAN.json</a>. Method: <a href="https://github.com/a1lololoh79-bot/mintscope">MintScope</a>, nine checks, every figure tied to a ledger entry. <a href="https://youtu.be/yInikqJU4OY">Demo</a>.</p>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
+    If the audit passes and you still want in, this is the exchange we have an account on —
+    <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    It costs you nothing extra, and it supports the work behind these pages.</p>
+    <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
+    if you sign up through them. That has no effect on the numbers in any audit — each figure still comes from the public
+    endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
+  </div>
+
+  <footer>
+    <p>Audit run 2026-12-03T00:59:42Z; pool created 2026-12-02T23:21:39Z. Figures are a snapshot and change every block — re-run before acting. Not investment advice.</p>
+  </footer>
+</div>
+</body>
+</html>

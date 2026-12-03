@@ -45,6 +45,35 @@ class PoolShapingTests(unittest.TestCase):
         self.assertEqual(S.symbol_from(None, "ABCDEFGH"), "ABCDEF")
 
 
+class ReserveFillTests(unittest.TestCase):
+    def test_pool_endpoint_fills_null_reserve_and_failure_is_kept(self):
+        calls = []
+
+        def fake(url, **kw):
+            calls.append(url)
+            if "BAD" in url:
+                raise S.FetchError(url, "429 rate limited")
+            return {"data": {"attributes": {"reserve_in_usd": "123.45"}}}, None
+
+        orig, orig_fail = S.fetch_json, list(S.failures)
+        S.fetch_json = fake
+        try:
+            rows = [{"pool": "GOOD1", "reserve_usd": None},
+                    {"pool": "BAD1", "reserve_usd": None},
+                    {"pool": None, "reserve_usd": None},
+                    {"pool": "SKIP1", "reserve_usd": 9.0}]
+            filled = S.fill_reserves(rows, pause=0)
+            failures = list(S.failures)
+        finally:
+            S.fetch_json = orig
+            S.failures[:] = orig_fail
+        self.assertEqual(filled, 1)
+        self.assertEqual(rows[0]["reserve_usd"], 123.45)
+        self.assertIsNone(rows[1]["reserve_usd"])
+        self.assertEqual(len(calls), 2)            # SKIP1 already has a reserve
+        self.assertTrue(any("429" in f for f in failures))
+
+
 class QueueMutationTests(unittest.TestCase):
     def test_dedupe_against_existing_and_cap(self):
         items = [{"type": "token", "mint": "A" * 40, "symbol": "A", "reserve_usd": 1,

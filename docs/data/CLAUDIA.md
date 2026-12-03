@@ -1,7 +1,7 @@
 # the coin (CLAUDIA) - MintScope audit
 
 Mint `DiqkpHF5vPeKkxNNX1tDeufzfRaiXRetJ12Y6KYVZ7L2`  
-Generated 2026-12-02T19:18:25Z by MintScope 1.0
+Generated 2026-12-03T07:22:36Z by MintScope 1.0
 
 ## Verdict: EXTREME RISK - 22.5/100
 
@@ -17,12 +17,12 @@ Checks: 2 pass, 0 warn, 5 fail, 2 unverified.
 |---|---|---|
 | Price | $0.0000020195 | CoinGecko market data |
 | Market cap | not published | CoinGecko market data |
-| FDV | not published | CoinGecko market data |
+| FDV | $2,019 | CoinGecko market data |
 | 24h volume | $7.1222 | CoinGecko onchain pools |
-| Pooled liquidity | $1,605 | CoinGecko onchain pools |
-| Pool age | 1.3 h | CoinGecko onchain pools |
-| Top-10 holder share | 100.00% | rugcheck-fallback |
-| Holder accounts | 1 | rugcheck-fallback |
+| Pooled liquidity | $1,504 | CoinGecko onchain pools |
+| Pool age | 13.3 h | CoinGecko onchain pools |
+| Top-10 holder share | 100.00% | solana-rpc |
+| Holder accounts | not published | solana-rpc |
 | Mint authority | revoked | Solana RPC |
 | Freeze authority | revoked | Solana RPC |
 
@@ -30,9 +30,9 @@ Checks: 2 pass, 0 warn, 5 fail, 2 unverified.
 
 ### [FAIL] Trading liquidity (weight 0.20)
 
-$1,605 of pooled liquidity is far below the $25,000 floor; ordinary sells will move the price.
+$1,504 of pooled liquidity is far below the $25,000 floor; ordinary sells will move the price.
 
-Inputs used: `liquidity_usd=1605.0524`, `floor_usd=25000.0`
+Inputs used: `liquidity_usd=1503.9088`, `floor_usd=25000.0`
 
 Sources: s2
 
@@ -40,15 +40,15 @@ Sources: s2
 
 Liquidity or market cap missing, so relative depth cannot be computed.
 
-Inputs used: `liquidity_usd=1605.0524`, `market_cap_usd=None`
+Inputs used: `liquidity_usd=1503.9088`, `market_cap_usd=None`
 
 Sources: s2
 
 ### [FAIL] Volume against liquidity (weight 0.10)
 
-24h volume is 0.004x the pooled liquidity: the market is effectively dormant.
+24h volume is 0.005x the pooled liquidity: the market is effectively dormant.
 
-Inputs used: `volume_24h_usd=7.1221621773`, `liquidity_usd=1605.0524`, `volume_to_liquidity=0.004`
+Inputs used: `volume_24h_usd=7.1221621773`, `liquidity_usd=1503.9088`, `volume_to_liquidity=0.005`
 
 Sources: s2
 
@@ -58,7 +58,7 @@ The ten largest accounts hold 100.0% of supply; a single seller can clear the bo
 
 Inputs used: `top10_share_pct=100.0`, `ceiling_pct=60.0`
 
-Sources: s4
+Sources: s3, s4
 
 ### [PASS] Mint and freeze authority (weight 0.13)
 
@@ -66,21 +66,21 @@ Mint and freeze authorities are both revoked.
 
 Inputs used: `mint_authority=None`, `freeze_authority=None`
 
-Sources: s3
+Sources: s3, s4
 
 ### [FAIL] Pool age (weight 0.08)
 
-The main pool is 1.3h old, well inside the 72h floor; there is no history to judge.
+The main pool is 13.3h old, well inside the 72h floor; there is no history to judge.
 
-Inputs used: `pool_created_at=2026-12-02T18:02:47Z`, `age_hours=1.3`, `floor_hours=72.0`
+Inputs used: `pool_created_at=2026-12-02T18:02:47Z`, `age_hours=13.3`, `floor_hours=72.0`
 
 Sources: s2
 
 ### [FAIL] Price impact on a probe trade (weight 0.08)
 
-A $1,000 sell would move the price about 38.4% (estimate).
+A $1,000 sell would move the price about 39.9% (estimate).
 
-Inputs used: `trade_usd=1000.0`, `liquidity_usd=1605.0524`, `estimated_impact_pct=38.39`, `method=constant product, x*y=k, one-sided trade against half the pool reserve`
+Inputs used: `trade_usd=1000.0`, `liquidity_usd=1503.9088`, `estimated_impact_pct=39.94`, `method=constant product, x*y=k, one-sided trade against half the pool reserve`
 
 Sources: s2
 
@@ -90,28 +90,27 @@ Token-2022 extensions present but none of the transfer-altering kinds: metadataP
 
 Inputs used: `program=spl-token-2022`, `extensions=['metadataPointer', 'tokenMetadata']`
 
-Sources: s3
+Sources: s3, s4
 
 ### [UNKNOWN] Circulating supply against FDV (weight 0.06)
 
 Market cap or FDV missing, so the unlocked share cannot be computed.
 
-Inputs used: `market_cap_usd=None`, `fdv_usd=None`
+Inputs used: `market_cap_usd=None`, `fdv_usd=2019.494831`
 
 Sources: s1
 
 ## What this audit could not read
 
 - CoinGecko market data unavailable: HTTP 404: {"error":"coin not found"}
-- Solana RPC note: https://solana-mainnet.g.alchemy.com/v2/demo HTTP 429; https://api.mainnet-beta.solana.com HTTP 429; https://solana-rpc.publicnode.com HTTP 429
-- Holder concentration read from the RugCheck public report (source s4) because the free Solana RPC endpoints refused getTokenLargestAccounts. It is a third-party reading, labelled as such.
 
 ## Source ledger
 
 | id | kind | url | status | fetched_at | body sha256 (16) |
 |---|---|---|---|---|---|
-| s1 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DiqkpHF5vPeKkxNNX1tDeufzfRaiXRetJ12Y6KYVZ7L2 | 200 | 2026-12-02T19:18:15Z | `a6bba244869020c3` |
-| s2 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DiqkpHF5vPeKkxNNX1tDeufzfRaiXRetJ12Y6KYVZ7L2/pools?page=1&sort=h24_volume_usd_desc | 200 | 2026-12-02T19:18:15Z | `36f766076a9800ee` |
-| s3 | solana-rpc | https://api.mainnet-beta.solana.com | 200 | 2026-12-02T19:18:17Z | `848543b8a97556d4` |
+| s1 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DiqkpHF5vPeKkxNNX1tDeufzfRaiXRetJ12Y6KYVZ7L2 | 200 | 2026-12-03T07:22:36Z | `7ad014207eeb466c` |
+| s2 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DiqkpHF5vPeKkxNNX1tDeufzfRaiXRetJ12Y6KYVZ7L2/pools?page=1&sort=h24_volume_usd_desc | 200 | 2026-12-03T07:22:36Z | `a02667d5604916a3` |
+| s3 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T07:22:36Z | `dc7592944956ff56` |
+| s4 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T07:22:36Z | `f74c03da512a5f67` |
 
 _Every figure above comes from the fetches in this table. Where a source published nothing, the report says "not published" instead of estimating. This is a data verdict, not investment advice._

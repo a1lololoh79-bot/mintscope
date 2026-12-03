@@ -18,6 +18,7 @@ import json
 import os
 import sys
 import tempfile
+import time
 from pathlib import Path
 from typing import Any
 
@@ -31,6 +32,7 @@ QUEUE = ROOT / "workforce" / "queue.json"
 LOCK = ROOT / "workforce" / ".queue.lock"
 
 GT_POOLS = "https://api.geckoterminal.com/api/v2/networks/solana/new_pools"
+GT_POOL = "https://api.geckoterminal.com/api/v2/networks/solana/pools/{pool}"
 CG_POOLS = "/onchain/networks/solana/new_pools?page=1"
 EARN = "https://earn.superteam.fun/api/listings"
 EARN_LISTING = "https://earn.superteam.fun/listing/{slug}/"
@@ -112,11 +114,37 @@ def pools_to_tokens(pools: list[dict], limit: int) -> list[dict]:
         rows.append({
             "mint": mint,
             "name": a.get("name"),
+            "pool": a.get("address"),
             "reserve_usd": reserve,
         })
         if len(rows) >= limit:
             break
     return rows
+
+
+def fill_reserves(rows: list[dict], pause: float = 0.4) -> int:
+    """GT's new_pools feed omits reserve_in_usd; read it from each pool record.
+
+    The list endpoint is a cheap firehose and returns null reserves, while the
+    per-pool endpoint carries the number. Only rows that are about to enter the
+    queue are fetched (<= TOKEN_TARGET calls), and a rate-limit failure leaves
+    the reserve as None rather than dropping the token.
+    """
+    filled = 0
+    for row in rows:
+        if row.get("reserve_usd") is not None or not row.get("pool"):
+            continue
+        try:
+            data, _ = fetch_json(GT_POOL.format(pool=row["pool"]), timeout=25, attempts=2)
+            raw = (((data or {}).get("data") or {}).get("attributes") or {}).get("reserve_in_usd")
+            if raw is not None:
+                row["reserve_usd"] = float(raw)
+                filled += 1
+        except (FetchError, AttributeError, TypeError, ValueError) as err:
+            failures.append(f"geckoterminal reserve {row['pool'][:8]}: "
+                            f"{str(getattr(err, 'detail', err))[:80]}")
+        time.sleep(pause)
+    return filled
 
 
 def symbol_from(name: Any, mint: str) -> str:
@@ -212,8 +240,11 @@ def main() -> int:
         try:
             data, _ = fetch_json(GT_POOLS)
             pools = data.get("data") or []
-            added["token"] += add_tokens(items, pools_to_tokens(pools, TOKEN_TARGET),
-                                         TOKEN_TARGET, now)
+            have = known(items, "mint")
+            rows = [r for r in pools_to_tokens(pools, len(pools)) if r["mint"] not in have]
+            rows = rows[:TOKEN_TARGET]
+            fill_reserves(rows)                  # list feed has null reserves
+            added["token"] += add_tokens(items, rows, TOKEN_TARGET, now)
         except (FetchError, AttributeError) as err:
             failures.append(f"geckoterminal: {str(getattr(err, 'detail', err))[:120]}")
 
@@ -227,7 +258,11 @@ def main() -> int:
                 else:
                     data, _ = client.get_json(CG_POOLS, "new pools (queue top-up)")
                     pools = data.get("data") or []
-                    added["token"] += add_tokens(items, pools_to_tokens(pools, short), short, now)
+                    have = known(items, "mint")
+                    rows = [r for r in pools_to_tokens(pools, len(pools)) if r["mint"] not in have]
+                    rows = rows[:short]
+                    fill_reserves(rows)
+                    added["token"] += add_tokens(items, rows, short, now)
             except (FetchError, AttributeError) as err:
                 failures.append(f"coingecko: {str(getattr(err, 'detail', err))[:120]}")
 

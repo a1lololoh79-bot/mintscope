@@ -1,7 +1,7 @@
 # Mayhem PUMP (MP) - MintScope audit
 
 Mint `8GATLYv7SP62XXAPCdDxQZntfXEz45cWAfVjgtKEpump`  
-Generated 2026-12-02T19:18:13Z by MintScope 1.0
+Generated 2026-12-03T07:23:06Z by MintScope 1.0
 
 ## Verdict: EXTREME RISK - 28.1/100
 
@@ -17,12 +17,12 @@ Checks: 2 pass, 1 warn, 4 fail, 2 unverified.
 |---|---|---|
 | Price | $0.0000000018 | CoinGecko market data |
 | Market cap | not published | CoinGecko market data |
-| FDV | not published | CoinGecko market data |
+| FDV | $3.6592 | CoinGecko market data |
 | 24h volume | $270.3655 | CoinGecko onchain pools |
-| Pooled liquidity | $2.7207 | CoinGecko onchain pools |
-| Pool age | 1.3 h | CoinGecko onchain pools |
-| Top-10 holder share | 100.00% | rugcheck-fallback |
-| Holder accounts | 12 | rugcheck-fallback |
+| Pooled liquidity | $2.5392 | CoinGecko onchain pools |
+| Pool age | 13.3 h | CoinGecko onchain pools |
+| Top-10 holder share | 100.00% | solana-rpc |
+| Holder accounts | not published | solana-rpc |
 | Mint authority | revoked | Solana RPC |
 | Freeze authority | revoked | Solana RPC |
 
@@ -32,7 +32,7 @@ Checks: 2 pass, 1 warn, 4 fail, 2 unverified.
 
 $3 of pooled liquidity is far below the $25,000 floor; ordinary sells will move the price.
 
-Inputs used: `liquidity_usd=2.7207`, `floor_usd=25000.0`
+Inputs used: `liquidity_usd=2.5392`, `floor_usd=25000.0`
 
 Sources: s2
 
@@ -40,15 +40,15 @@ Sources: s2
 
 Liquidity or market cap missing, so relative depth cannot be computed.
 
-Inputs used: `liquidity_usd=2.7207`, `market_cap_usd=None`
+Inputs used: `liquidity_usd=2.5392`, `market_cap_usd=None`
 
 Sources: s2
 
 ### [WARN] Volume against liquidity (weight 0.10)
 
-24h volume is 99.4x the pooled liquidity, a level that often means wash or incentive-driven churn rather than steady demand.
+24h volume is 106.5x the pooled liquidity, a level that often means wash or incentive-driven churn rather than steady demand.
 
-Inputs used: `volume_24h_usd=270.3654758068`, `liquidity_usd=2.7207`, `volume_to_liquidity=99.373`
+Inputs used: `volume_24h_usd=270.3654758068`, `liquidity_usd=2.5392`, `volume_to_liquidity=106.477`
 
 Sources: s2
 
@@ -58,7 +58,7 @@ The ten largest accounts hold 100.0% of supply; a single seller can clear the bo
 
 Inputs used: `top10_share_pct=100.0`, `ceiling_pct=60.0`
 
-Sources: s4
+Sources: s3, s4
 
 ### [PASS] Mint and freeze authority (weight 0.13)
 
@@ -66,13 +66,13 @@ Mint and freeze authorities are both revoked.
 
 Inputs used: `mint_authority=None`, `freeze_authority=None`
 
-Sources: s3
+Sources: s3, s4
 
 ### [FAIL] Pool age (weight 0.08)
 
-The main pool is 1.3h old, well inside the 72h floor; there is no history to judge.
+The main pool is 13.3h old, well inside the 72h floor; there is no history to judge.
 
-Inputs used: `pool_created_at=2026-12-02T18:02:50Z`, `age_hours=1.3`, `floor_hours=72.0`
+Inputs used: `pool_created_at=2026-12-02T18:02:50Z`, `age_hours=13.3`, `floor_hours=72.0`
 
 Sources: s2
 
@@ -80,7 +80,7 @@ Sources: s2
 
 A $1,000 sell would move the price about 99.7% (estimate).
 
-Inputs used: `trade_usd=1000.0`, `liquidity_usd=2.7207`, `estimated_impact_pct=99.73`, `method=constant product, x*y=k, one-sided trade against half the pool reserve`
+Inputs used: `trade_usd=1000.0`, `liquidity_usd=2.5392`, `estimated_impact_pct=99.75`, `method=constant product, x*y=k, one-sided trade against half the pool reserve`
 
 Sources: s2
 
@@ -90,28 +90,27 @@ Token-2022 extensions present but none of the transfer-altering kinds: metadataP
 
 Inputs used: `program=spl-token-2022`, `extensions=['metadataPointer', 'tokenMetadata']`
 
-Sources: s3
+Sources: s3, s4
 
 ### [UNKNOWN] Circulating supply against FDV (weight 0.06)
 
 Market cap or FDV missing, so the unlocked share cannot be computed.
 
-Inputs used: `market_cap_usd=None`, `fdv_usd=None`
+Inputs used: `market_cap_usd=None`, `fdv_usd=3.6591685314`
 
 Sources: s1
 
 ## What this audit could not read
 
 - CoinGecko market data unavailable: HTTP 404: {"error":"coin not found"}
-- Solana RPC note: https://solana-mainnet.g.alchemy.com/v2/demo HTTP 429; https://api.mainnet-beta.solana.com HTTP 429; https://solana-rpc.publicnode.com HTTP 429
-- Holder concentration read from the RugCheck public report (source s4) because the free Solana RPC endpoints refused getTokenLargestAccounts. It is a third-party reading, labelled as such.
 
 ## Source ledger
 
 | id | kind | url | status | fetched_at | body sha256 (16) |
 |---|---|---|---|---|---|
-| s1 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/8GATLYv7SP62XXAPCdDxQZntfXEz45cWAfVjgtKEpump | 200 | 2026-12-02T19:18:03Z | `6a1fd6ceb033df7f` |
-| s2 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/8GATLYv7SP62XXAPCdDxQZntfXEz45cWAfVjgtKEpump/pools?page=1&sort=h24_volume_usd_desc | 200 | 2026-12-02T19:18:04Z | `22fa17897ea072ad` |
-| s3 | solana-rpc | https://api.mainnet-beta.solana.com | 200 | 2026-12-02T19:18:05Z | `56cb456a31fc5709` |
+| s1 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/8GATLYv7SP62XXAPCdDxQZntfXEz45cWAfVjgtKEpump | 200 | 2026-12-03T07:23:05Z | `bdc920deabbe19b7` |
+| s2 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/8GATLYv7SP62XXAPCdDxQZntfXEz45cWAfVjgtKEpump/pools?page=1&sort=h24_volume_usd_desc | 200 | 2026-12-03T07:23:06Z | `d99325b32a31318a` |
+| s3 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T07:23:06Z | `eae58fb76eb9a828` |
+| s4 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T07:23:06Z | `866b5c3cca85a527` |
 
 _Every figure above comes from the fetches in this table. Where a source published nothing, the report says "not published" instead of estimating. This is a data verdict, not investment advice._

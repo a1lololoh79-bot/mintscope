@@ -1,0 +1,303 @@
+{
+  "software": "MintScope 1.0",
+  "generated_at": "2026-12-03T07:22:34Z",
+  "mint": "G6kbWT3CGLRFFyxvPKf5tELfkfHtufXacgjTiLdfpump",
+  "subject": {
+    "symbol": "BOO",
+    "name": "Mayhem Boost",
+    "price_usd": 1.811145117e-09,
+    "market_cap_usd": null,
+    "fdv_usd": 3.6222902335,
+    "volume_24h_usd": 379.1982433117,
+    "change_24h_pct": null
+  },
+  "chain_facts": {
+    "decimals": 6,
+    "supply_ui": 2000000000.0,
+    "mint_authority": null,
+    "freeze_authority": null,
+    "token_program": "spl-token-2022",
+    "extensions": [
+      "metadataPointer",
+      "tokenMetadata"
+    ],
+    "top10_share_pct": 100.0,
+    "holder_count": null,
+    "concentration_source": "solana-rpc",
+    "largest_accounts": [
+      {
+        "address": "5RaGbtCpBNjZDWEZ1YBMSKHmxw8WR9AGkWpjW9gbJF9s",
+        "amount": "1719986897312931",
+        "ui_amount": 1719986897.312931
+      },
+      {
+        "address": "5rfpSBzMh8PkwmsN6thxhvnQn1vPcwDP1YmEn22evRcn",
+        "amount": "150427228436000",
+        "ui_amount": 150427228.436
+      },
+      {
+        "address": "Hu57BMKw7JVHbb5W2Ra2KWaSCZ64astGGpnBa3aKzDHF",
+        "amount": "128813492037330",
+        "ui_amount": 128813492.03733
+      },
+      {
+        "address": "83Agasr5ba91KMoiFRLXVhLBNwmPkRGpmAgjxkyWccTs",
+        "amount": "772382213739",
+        "ui_amount": 772382.213739
+      },
+      {
+        "address": "HfNtnWnudMKe8v3VWM24fBDY4BcuJKYfW9DvPRzzTieR",
+        "amount": "0",
+        "ui_amount": 0.0
+      },
+      {
+        "address": "E2BPsiEaXWjaczFwLWPQUzTbd3xuM24drUxC1Aw41Zk9",
+        "amount": "0",
+        "ui_amount": 0.0
+      }
+    ]
+  },
+  "liquidity": {
+    "primary_pool": {
+      "id": "solana_EatPjqp9bok1YrWvtgpqVUUUTVcCqf3Hetj4nnJg1dgT",
+      "name": "BOO / SOL",
+      "address": "EatPjqp9bok1YrWvtgpqVUUUTVcCqf3Hetj4nnJg1dgT",
+      "dex": "pump-fun",
+      "reserve_usd": 2.7626,
+      "volume_24h_usd": 379.1982433117,
+      "volume_1h_usd": 0.0,
+      "price_usd": 1.811145117e-09,
+      "fdv_usd": 3.622290234,
+      "market_cap_usd": null,
+      "price_change_24h_pct": -99.91,
+      "buys_24h": 86.0,
+      "sells_24h": 91.0,
+      "buyers_24h": 23.0,
+      "sellers_24h": 22.0,
+      "pool_created_at": "2026-12-02T21:15:14Z"
+    },
+    "pools_considered": 1,
+    "reserve_usd": 2.7626,
+    "volume_24h_usd": 379.1982433117,
+    "pool_age_hours": 10.1
+  },
+  "findings": [
+    {
+      "id": "liquidity",
+      "title": "Trading liquidity",
+      "weight": 0.2,
+      "status": "fail",
+      "score": 0.0,
+      "detail": "$3 of pooled liquidity is far below the $25,000 floor; ordinary sells will move the price.",
+      "inputs": {
+        "liquidity_usd": 2.7626,
+        "floor_usd": 25000.0
+      },
+      "sources": [
+        "s2"
+      ],
+      "critical": true
+    },
+    {
+      "id": "depth_vs_mcap",
+      "title": "Liquidity against market cap",
+      "weight": 0.14,
+      "status": "unknown",
+      "score": null,
+      "detail": "Liquidity or market cap missing, so relative depth cannot be computed.",
+      "inputs": {
+        "liquidity_usd": 2.7626,
+        "market_cap_usd": null
+      },
+      "sources": [
+        "s2"
+      ],
+      "critical": true
+    },
+    {
+      "id": "turnover",
+      "title": "Volume against liquidity",
+      "weight": 0.1,
+      "status": "warn",
+      "score": 0.45,
+      "detail": "24h volume is 137.3x the pooled liquidity, a level that often means wash or incentive-driven churn rather than steady demand.",
+      "inputs": {
+        "volume_24h_usd": 379.1982433117,
+        "liquidity_usd": 2.7626,
+        "volume_to_liquidity": 137.261
+      },
+      "sources": [
+        "s2"
+      ],
+      "critical": false
+    },
+    {
+      "id": "concentration",
+      "title": "Holder concentration",
+      "weight": 0.16,
+      "status": "fail",
+      "score": 0.0,
+      "detail": "The ten largest accounts hold 100.0% of supply; a single seller can clear the book.",
+      "inputs": {
+        "top10_share_pct": 100.0,
+        "ceiling_pct": 60.0
+      },
+      "sources": [
+        "s3",
+        "s4"
+      ],
+      "critical": true
+    },
+    {
+      "id": "authorities",
+      "title": "Mint and freeze authority",
+      "weight": 0.13,
+      "status": "pass",
+      "score": 1.0,
+      "detail": "Mint and freeze authorities are both revoked.",
+      "inputs": {
+        "mint_authority": null,
+        "freeze_authority": null
+      },
+      "sources": [
+        "s3",
+        "s4"
+      ],
+      "critical": true
+    },
+    {
+      "id": "pool_age",
+      "title": "Pool age",
+      "weight": 0.08,
+      "status": "fail",
+      "score": 0.0,
+      "detail": "The main pool is 10.1h old, well inside the 72h floor; there is no history to judge.",
+      "inputs": {
+        "pool_created_at": "2026-12-02T21:15:14Z",
+        "age_hours": 10.1,
+        "floor_hours": 72.0
+      },
+      "sources": [
+        "s2"
+      ],
+      "critical": false
+    },
+    {
+      "id": "price_impact",
+      "title": "Price impact on a probe trade",
+      "weight": 0.08,
+      "status": "fail",
+      "score": 0.0,
+      "detail": "A $1,000 sell would move the price about 99.7% (estimate).",
+      "inputs": {
+        "trade_usd": 1000.0,
+        "liquidity_usd": 2.7626,
+        "estimated_impact_pct": 99.72,
+        "method": "constant product, x*y=k, one-sided trade against half the pool reserve"
+      },
+      "sources": [
+        "s2"
+      ],
+      "critical": false
+    },
+    {
+      "id": "extensions",
+      "title": "Token program extensions",
+      "weight": 0.05,
+      "status": "pass",
+      "score": 1.0,
+      "detail": "Token-2022 extensions present but none of the transfer-altering kinds: metadataPointer, tokenMetadata",
+      "inputs": {
+        "program": "spl-token-2022",
+        "extensions": [
+          "metadataPointer",
+          "tokenMetadata"
+        ]
+      },
+      "sources": [
+        "s3",
+        "s4"
+      ],
+      "critical": false
+    },
+    {
+      "id": "supply",
+      "title": "Circulating supply against FDV",
+      "weight": 0.06,
+      "status": "unknown",
+      "score": null,
+      "detail": "Market cap or FDV missing, so the unlocked share cannot be computed.",
+      "inputs": {
+        "market_cap_usd": null,
+        "fdv_usd": 3.6222902335
+      },
+      "sources": [
+        "s1"
+      ],
+      "critical": false
+    }
+  ],
+  "summary": {
+    "critical_weak": [
+      "liquidity",
+      "concentration"
+    ],
+    "score": 28.1,
+    "raw_score": 28.1,
+    "verdict": "extreme risk",
+    "advice": "The measurable factors are bad or unknown. There is no evidence here that supports trading it.",
+    "cap_note": "Score capped at 55 because critical inputs are unverified: depth_vs_mcap",
+    "counts": {
+      "pass": 2,
+      "warn": 1,
+      "fail": 4,
+      "unknown": 2
+    },
+    "provenance": {
+      "grade": "A",
+      "third_party": [],
+      "meaning": "Every check below is derived from fetches MintScope performed itself."
+    }
+  },
+  "notes": [
+    "CoinGecko market data unavailable: HTTP 404: {\"error\":\"coin not found\"}"
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "coingecko",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/G6kbWT3CGLRFFyxvPKf5tELfkfHtufXacgjTiLdfpump",
+      "fetched_at": "2026-12-03T07:22:33Z",
+      "status": 200,
+      "body_sha256": "b807237baad8d6a5",
+      "note": "onchain token overview"
+    },
+    {
+      "id": "s2",
+      "kind": "coingecko",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/G6kbWT3CGLRFFyxvPKf5tELfkfHtufXacgjTiLdfpump/pools?page=1&sort=h24_volume_usd_desc",
+      "fetched_at": "2026-12-03T07:22:34Z",
+      "status": 200,
+      "body_sha256": "9c9ccf8810cb855a",
+      "note": "pools by 24h volume"
+    },
+    {
+      "id": "s3",
+      "kind": "solana-rpc",
+      "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
+      "fetched_at": "2026-12-03T07:22:34Z",
+      "status": 200,
+      "body_sha256": "5aa4e63f6b16f78e",
+      "note": "getAccountInfo"
+    },
+    {
+      "id": "s4",
+      "kind": "solana-rpc",
+      "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
+      "fetched_at": "2026-12-03T07:22:34Z",
+      "status": 200,
+      "body_sha256": "221a0d24519db286",
+      "note": "getTokenLargestAccounts"
+    }
+  ]
+}
