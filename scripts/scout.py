@@ -122,6 +122,26 @@ def pools_to_tokens(pools: list[dict], limit: int) -> list[dict]:
     return rows
 
 
+_KEYED: cg.CoinGecko | None = None
+
+
+def keyed_reserve(pool_addr: str) -> float | None:
+    """Reserve for a pool on the keyed CoinGecko onchain host.
+
+    Separate from fill_reserves so tests can inject it: the public host is
+    reachable without a key, but the fallback is not.
+    """
+    global _KEYED
+    if _KEYED is None:
+        _KEYED = cg.CoinGecko(ledger=Ledger())
+    if not _KEYED.api_key:
+        raise FetchError(GT_POOL.format(pool=pool_addr),
+                         "no coingecko key at ~/.config/mintscope/coingecko.key")
+    data, _ = _KEYED.get_json(f"/onchain/networks/solana/pools/{pool_addr}", "reserve backfill")
+    raw = (((data or {}).get("data") or {}).get("attributes") or {}).get("reserve_in_usd")
+    return float(raw) if raw is not None else None
+
+
 def fill_reserves(rows: list[dict], pause: float = 0.4) -> int:
     """GT's new_pools feed omits reserve_in_usd; read it from each pool record.
 
@@ -129,6 +149,10 @@ def fill_reserves(rows: list[dict], pause: float = 0.4) -> int:
     per-pool endpoint carries the number. Only rows that are about to enter the
     queue are fetched (<= TOKEN_TARGET calls), and a rate-limit failure leaves
     the reserve as None rather than dropping the token.
+
+    The public host 429s after a handful of calls, so a null (or a failed public
+    read) is retried once on the keyed CoinGecko onchain host. A null reserve on
+    both hosts means the pair genuinely has no locked liquidity yet.
     """
     filled = 0
     for row in rows:
@@ -140,9 +164,22 @@ def fill_reserves(rows: list[dict], pause: float = 0.4) -> int:
             if raw is not None:
                 row["reserve_usd"] = float(raw)
                 filled += 1
+                time.sleep(pause)
+                continue
+        except (FetchError, AttributeError, TypeError, ValueError) as err:
+            public_err = str(getattr(err, "detail", err))[:80]
+        else:
+            public_err = "reserve_in_usd null"
+        try:
+            reserve = keyed_reserve(row["pool"])
+            if reserve is None:
+                failures.append(f"reserve {row['pool'][:8]}: null on both hosts")
+            else:
+                row["reserve_usd"] = reserve
+                filled += 1
         except (FetchError, AttributeError, TypeError, ValueError) as err:
             failures.append(f"geckoterminal reserve {row['pool'][:8]}: "
-                            f"{str(getattr(err, 'detail', err))[:80]}")
+                            f"{public_err} / keyed: {str(getattr(err, 'detail', err))[:60]}")
         time.sleep(pause)
     return filled
 

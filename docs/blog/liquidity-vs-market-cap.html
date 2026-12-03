@@ -1,11 +1,10 @@
 <!d
   <div class="card" style="margin-top:28px">
     <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
-    If the audit passes and you still want in, this is the exchange we have an account on —
-    <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
     It costs you nothing extra, and it supports the work behind these pages.</p>
     <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
-    if you sign up through them. That has no effect on the numbers in any audit — each figure still comes from the public
+    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
     endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
   </div>
 octype html>
@@ -17,7 +16,7 @@ octype html>
 <meta name="description" content="BONK holds $215,558 in its deepest pool against a $190M market cap. That is 0.11% depth. Here is why the raw liquidity number misleads and what to compare it against.">
 <link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/liquidity-vs-market-cap.html">
 <style>
-  :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+ :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
   * { box-sizing:border-box; }
   body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
   .wrap { max-width:760px; margin:0 auto; padding:46px 24px 80px; }
@@ -56,19 +55,19 @@ octype html>
   </div>
 
   <h2>Why the ratio, not the number</h2>
-  <p>Liquidity is only meaningful against the thing it has to absorb. A $200,000 pool under a $2M token is 10% depth — genuinely deep. The same $200,000 under a $190M token is 0.1% — a rounding error against the paper value.</p>
+  <p>Liquidity is only meaningful against the thing it has to absorb. A $200,000 pool under a $2M token is 10% depth, genuinely deep. The same $200,000 under a $190M token is 0.1%, a rounding error against the paper value.</p>
   <p>The ratio answers a concrete question: if holders wanted to sell a small fraction of the supply, where does the money come from? At 0.11%, it comes from the same few hundred thousand dollars in the pool, and every seller after that gets a worse price than the one before.</p>
   <blockquote>A token can have $2M of daily volume and still be untradeable in size. Volume is how much changes hands; depth is how much can exit at once. They are not the same measurement and they are not interchangeable.</blockquote>
 
   <h2>Turnover: the check that catches the other failure</h2>
-  <p>Volume divided by liquidity was 9.57x here. That is inside the band we treat as normal — under 20x — but at the high end. Above that, the usual explanation is airdrop farming or wash trading rather than demand: the same money cycling through the pool to manufacture activity.</p>
+  <p>Volume divided by liquidity was 9.57x here. That is inside the band we treat as normal, under 20x, but at the high end. Above that, the usual explanation is airdrop farming or wash trading rather than demand: the same money cycling through the pool to manufacture activity.</p>
   <p>Below 0.01x is the opposite failure: a pool nobody trades, where the price on the chart is a number that no one has tested with real money for weeks.</p>
 
   <h2>What a $1,000 sell does</h2>
-  <p>Using constant-product pricing against the pool, a $1,000 sell moves the price about 0.46% here. That is survivable. On a $1,585 pool — the fresh token we looked at in the <a href="check-solana-token-before-buying.html">checklist</a> — the same trade moved the estimate past 38%, which is a different instrument entirely.</p>
+  <p>Using constant-product pricing against the pool, a $1,000 sell moves the price about 0.46% here. That is survivable. On a $1,585 pool, the fresh token we looked at in the <a href="check-solana-token-before-buying.html">checklist</a>: the same trade moved the estimate past 38%, which is a different instrument entirely.</p>
 
   <h2>So is BONK a trap?</h2>
-  <p>No — and this is where a scoring tool has to be honest rather than dramatic. BONK's mint and freeze authorities are revoked, its pool is 215 days old, its holder base is broad, and its turnover is real. It passes most checks.</p>
+  <p>No, and this is where a scoring tool has to be honest rather than dramatic. BONK's mint and freeze authorities are revoked, its pool is 215 days old, its holder base is broad, and its turnover is real. It passes most checks.</p>
   <p>It fails one: depth relative to valuation. That is why the audit scores it <strong>moderate risk, 80.2/100</strong> and names the failing check, rather than stamping it "safe" or declaring it a scam. Both of those would be a lie in a different direction.</p>
 
   <h2>The takeaway for your own checks</h2>
@@ -76,7 +75,7 @@ octype html>
     <ol>
       <li>Take the <strong>deepest single pool</strong>, not a sum across pools.</li>
       <li>Divide by market cap. Under 0.2% is a red flag; under 1% is thin.</li>
-      <li>Check turnover for the opposite failure — a dead pool is also a trap.</li>
+      <li>Check turnover for the opposite failure, a dead pool is also a trap.</li>
       <li>Read the authorities. Depth cannot save a token whose issuer can mint more supply.</li>
     </ol>
     <p class="muted">These four are automated in <a href="https://github.com/a1lololoh79-bot/mintscope">MintScope</a>, with the source ledger printed at the end of every report. <a href="https://youtu.be/yInikqJU4OY">3-minute demo</a>.</p>

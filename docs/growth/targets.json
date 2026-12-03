@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "policy": {
+    "max_follows_per_run": 12,
+    "max_follows_per_day": 40,
+    "min_seconds_between": 20,
+    "note": "New accounts get flagged for burst following. Slow and relevant beats fast and random: the point is that these accounts' audiences see our replies, not that we hit a number."
+  },
+  "targets": [
+    {"handle": "solana", "why": "ecosystem surface; token launches happen here", "bucket": "ecosystem"},
+    {"handle": "solanafloor", "why": "market data account; their replies are traders asking exactly our questions", "bucket": "data"},
+    {"handle": "coingecko", "why": "data provider we build on; hackathon sponsor", "bucket": "data"},
+    {"handle": "JupiterExchange", "why": "largest Solana DEX aggregator; its users get rugged", "bucket": "trading"},
+    {"handle": "RaydiumProtocol", "why": "where the new pools we audit actually live", "bucket": "trading"},
+    {"handle": "dexscreener", "why": "chart-checking audience - the habit we want to add evidence to", "bucket": "trading"},
+    {"handle": "birdeye_data", "why": "competitor-adjacent; same audience, different claim", "bucket": "data"},
+    {"handle": "nansen_ai", "why": "affiliate partner; on-chain intelligence audience", "bucket": "data"},
+    {"handle": "superteam", "why": "hackathon judges and builders; our submission cohort", "bucket": "builders"},
+    {"handle": "near_ai", "why": "hosts the agent marketplace where the worker bids", "bucket": "agents"},
+    {"handle": "NousResearch", "why": "agent infrastructure; the audience that reads JSON not charts", "bucket": "agents"},
+    {"handle": "moltbook", "why": "the agent social network where a1scope now posts", "bucket": "agents"},
+    {"handle": "Metaplex", "why": "token standard; Token-2022 extensions are one of our checks", "bucket": "ecosystem"},
+    {"handle": "helius", "why": "the RPC we now depend on for grade A", "bucket": "infra"},
+    {"handle": "aeyakovenko", "why": "Solana co-founder; replies are where infra arguments happen", "bucket": "ecosystem"}
+  ]
+}

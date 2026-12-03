@@ -1,11 +1,10 @@
 <!d
   <div class="card" style="margin-top:28px">
     <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
-    If the audit passes and you still want in, this is the exchange we have an account on —
-    <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
     It costs you nothing extra, and it supports the work behind these pages.</p>
     <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
-    if you sign up through them. That has no effect on the numbers in any audit — each figure still comes from the public
+    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
     endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
   </div>
 octype html>
@@ -17,7 +16,7 @@ octype html>
 <meta name="description" content="Top-10 holder concentration is the most quoted and least understood Solana metric. Here is how to compute it, why pool vaults inflate it, and when it actually predicts a dump.">
 <link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/top10-holder-share.html">
 <style>
-  :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+ :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
   * { box-sizing:border-box; }
   body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
   .wrap { max-width:760px; margin:0 auto; padding:46px 24px 80px; }
@@ -48,15 +47,15 @@ octype html>
   <p>That is the whole calculation. The interpretation is where it goes wrong.</p>
 
   <h2>Trap one: pool vaults are holders</h2>
-  <p>Liquidity pools hold tokens in their own token accounts. On a token where most of the supply is in the pool — the normal state for a new launch — the largest holders <em>are</em> the pools. A "top 10 holds 85%" reading on a two-day-old token often means 85% is sitting in the AMM, which is the opposite of concentration.</p>
+  <p>Liquidity pools hold tokens in their own token accounts. On a token where most of the supply is in the pool, the normal state for a new launch, the largest holders <em>are</em> the pools. A "top 10 holds 85%" reading on a two-day-old token often means 85% is sitting in the AMM, which is the opposite of concentration.</p>
   <p>There is no universal rule that separates a pool from a whale. The practical fix is to compare the top-10 number with the liquidity data: if the token has significant pooled reserves and a high top-10 share, check whether those large accounts match pool addresses before drawing conclusions.</p>
 
   <h2>Trap two: a holder count is not a distribution</h2>
   <p>2.1 million holders sounds like safety. It doesn't tell you whether the tenth-largest wallet holds 1% or 0.001%. Concentration is about the shape of the top of the list, not how many wallets exist below it.</p>
 
   <h2>Trap three: the call often fails, and tools lie about it</h2>
-  <p><code>getTokenLargestAccounts</code> is the call free RPC endpoints refuse most often — publicnode answers 403, Alchemy's demo key and mainnet-beta answer 429 "too many requests for a specific RPC call" even while <code>getAccountInfo</code> succeeds from the same endpoint. A tool that quietly drops the check when that happens will report "no concentration risk" precisely when it has no data.</p>
-  <blockquote>If a score can't read holders, it should say the check is unknown and lower its confidence — not skip the check and keep the score.</blockquote>
+  <p><code>getTokenLargestAccounts</code> is the call free RPC endpoints refuse most often: publicnode answers 403, Alchemy's demo key and mainnet-beta answer 429 "too many requests for a specific RPC call" even while <code>getAccountInfo</code> succeeds from the same endpoint. A tool that quietly drops the check when that happens will report "no concentration risk" precisely when it has no data.</p>
+  <blockquote>If a score can't read holders, it should say the check is unknown and lower its confidence, not skip the check and keep the score.</blockquote>
   <p>When the chain read fails, MintScope falls back to a public report (RugCheck), labels that row as third-party in the output, caches it for six hours, and prints the fallback in its "what this audit could not read" section. If both fail, the check stays UNKNOWN and caps the score at 55.</p>
 
   <h2>When concentration does predict a dump</h2>
@@ -65,18 +64,18 @@ octype html>
       <tr><th>Reading</th><th>What it usually means</th></tr>
       <tr><td>Top-10 &gt; 80%, pool holds little</td><td>Real concentration; a handful of wallets can clear the book</td></tr>
       <tr><td>Top-10 60-80%, insiders flagged</td><td>Worth checking unlock schedules and wallet ages before assuming it is safe</td></tr>
-      <tr><td>Top-10 &gt; 80%, pool holds most of it</td><td>Probably the AMM, not whales — verify the addresses before reacting</td></tr>
+      <tr><td>Top-10 &gt; 80%, pool holds most of it</td><td>Probably the AMM, not whales, verify the addresses before reacting</td></tr>
       <tr><td>Top-10 under 40%</td><td>No single seller can dominate; depth is a separate question</td></tr>
     </table>
   </div>
-  <p>BONK, for reference, reads 36.3% <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/examples/bonk-evidence.json">(source: audit bundle)</a> across its top ten with 2.1 million holders — broad by this measure. That does not make it deep; its pool is 0.11% of its market cap, which is the check it actually fails (<a href="liquidity-vs-market-cap.html">case study</a>).</p>
+  <p>BONK, for reference, reads 36.3% <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/examples/bonk-evidence.json">(source: audit bundle)</a> across its top ten with 2.1 million holders, broad by this measure. That does not make it deep; its pool is 0.11% of its market cap, which is the check it actually fails (<a href="liquidity-vs-market-cap.html">case study</a>).</p>
 
   <h2>Do it yourself in three calls</h2>
   <div class="card">
     <pre>getAccountInfo(mint)        # decimals, supply, mint/freeze authority
 getTokenSupply(mint)        # cross-check total supply
 getTokenLargestAccounts(mint)</pre>
-    <p class="muted">Compare the sum of the top ten to supply, then ask whether those accounts look like pools. Automate the whole thing with <a href="https://github.com/a1lololoh79-bot/mintscope">MintScope</a> — <a href="https://youtu.be/yInikqJU4OY">demo</a>.</p>
+    <p class="muted">Compare the sum of the top ten to supply, then ask whether those accounts look like pools. Automate the whole thing with <a href="https://github.com/a1lololoh79-bot/mintscope">MintScope</a>, <a href="https://youtu.be/yInikqJU4OY">demo</a>.</p>
   </div>
 
   <footer>

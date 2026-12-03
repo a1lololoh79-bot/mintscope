@@ -7,7 +7,7 @@
 <meta name="description" content="A single-token audit of SCRVAN on 3 December 2026: $8,711.29 pooled, 131 swaps, a $1,000 sell estimated to move the price 10.3%, 49.72% of supply attributed to the largest account, and a published score of 55.0 that is a cap on a raw 60.8.">
 <link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/scrvan-8711-liquidity-capped-score.html">
 <style>
-  :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+ :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
   * { box-sizing:border-box; }
   body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
   .wrap { max-width:780px; margin:0 auto; padding:46px 24px 80px; }
@@ -53,7 +53,7 @@
   </div>
 
   <h2>The 55.0 is a ceiling, not a measurement</h2>
-  <p>This is the highest score in the batch, and it is also the score that moves most when you read the fields behind it. The report's weighted sum is <strong>60.8</strong>. The published score is <strong>55.0</strong>, because two checks returned <code>unknown</code> and one of them — liquidity against market cap — is marked critical. The report states the rule in <code>cap_note</code>: <em>"Score capped at 55 because critical inputs are unverified: depth_vs_mcap."</em> The cap removed 5.8 points from the arithmetic.</p>
+  <p>This is the highest score in the batch, and it is also the score that moves most when you read the fields behind it. The report's weighted sum is <strong>60.8</strong>. The published score is <strong>55.0</strong>, because two checks returned <code>unknown</code> and one of them, liquidity against market cap, is marked critical. The report states the rule in <code>cap_note</code>: <em>"Score capped at 55 because critical inputs are unverified: depth_vs_mcap."</em> The cap removed 5.8 points from the arithmetic.</p>
   <p>That cap is not a penalty for bad behaviour; it is a refusal to score a comparison that was never made. Without a market cap there is no denominator for depth, so the tool cannot say whether $8,711 is thin for this token or thin for any token. Only the absolute $25,000 floor applies, and $8,711.29 is 34.85% of that floor.</p>
   <p>The same caution runs through the other warnings. Liquidity scored 0.45 of 1, price impact 0.45, concentration 0.50. The single outright failure is pool age: 1.6 hours against a 72-hour floor, which is a statement about available history, not about conduct.</p>
 
@@ -67,18 +67,18 @@
       <tr><td>0.0%</td><td>two further accounts</td><td>Empty, which is why four holder accounts produce a two-way split</td></tr>
     </table>
   </div>
-  <p>The largest account's <code>owner</code> field, <code>GZZ6hTYJsyBCN43QvTk9bQktU2AshiCkSNXqCKzvxgcy</code>, is character-for-character the pool address given in <code>liquidity.primary_pool.address</code>. So the largest holder is the pool itself, or an account the pool controls — it is not a separate wallet sitting on half the supply. The one genuinely separate account listed holds 0.038%, or about 760,000 of the 2,000,000,000 tokens.</p>
+  <p>The largest account's <code>owner</code> field, <code>GZZ6hTYJsyBCN43QvTk9bQktU2AshiCkSNXqCKzvxgcy</code>, is character-for-character the pool address given in <code>liquidity.primary_pool.address</code>. So the largest holder is the pool itself, or an account the pool controls, it is not a separate wallet sitting on half the supply. The one genuinely separate account listed holds 0.038%, or about 760,000 of the 2,000,000,000 tokens.</p>
   <p>That leaves an arithmetic gap the report does not resolve. The four listed accounts sum to 49.717%, and <code>holder_count</code> is 4, so 50.28% of supply is not attributed to any account in the list. Whether that portion is burned, locked, held by accounts RugCheck did not return, or simply outside the set the pool record counts cannot be answered from this report. It is a reason to treat the 49.72% as a partial reading rather than a complete map of ownership.</p>
 
   <h2>131 swaps, then nothing in the last hour</h2>
-  <p>The pool recorded 131 swaps — 69 buys and 62 sells — from 10 distinct buyers and 9 distinct sellers in its first 1.6 hours. Volume over that window was $325.45, which is 0.037x the pooled depth, inside the report's 0.01x–20x band.</p>
-  <p>The 24h and 1h volume fields disagree in a way worth writing down: <code>volume_24h_usd</code> is $325.45 and <code>volume_1h_usd</code> is $0.00. A pool 1.6 hours old has no 24-hour history to draw on, so its 24h figure is effectively its lifetime figure — which means all 131 swaps and all $325.45 were recorded more than an hour before the audit, and the last hour was quiet.</p>
+  <p>The pool recorded 131 swaps, 69 buys and 62 sells, from 10 distinct buyers and 9 distinct sellers in its first 1.6 hours. Volume over that window was $325.45, which is 0.037x the pooled depth, inside the report's 0.01x–20x band.</p>
+  <p>The 24h and 1h volume fields disagree in a way worth writing down: <code>volume_24h_usd</code> is $325.45 and <code>volume_1h_usd</code> is $0.00. A pool 1.6 hours old has no 24-hour history to draw on, so its 24h figure is effectively its lifetime figure, which means all 131 swaps and all $325.45 were recorded more than an hour before the audit, and the last hour was quiet.</p>
   <p>The pool also carries <code>price_change_24h_pct: 457.06</code>. A 24-hour change on a pool that is 1.6 hours old is a comparison against a window in which the pool did not exist, so it cannot be read as a day's performance. What it supports is narrower: the quoted price is 457.06% above whatever reference the feed carried into that field.</p>
   <blockquote>The largest holder is the pool; the pool is 1.6 hours old; the volume that exists is 0.037x its depth and all of it predates the last hour. Those three facts describe a launch that has stopped moving, not a market that has been measured.</blockquote>
 
   <h2>What $8,711 does to a $1,000 sell</h2>
   <div class="card">
-    <p>The report estimates a $1,000 sell would move the price about <strong>10.3%</strong>, using constant product x*y=k against half the pool reserve. Set that against the $2.48 average swap in this pool — $325.45 across 131 swaps — and the ordinary trade here is roughly 0.03% of depth. A $1,000 order is 11.5% of the pool's total reserve and about 400 times the size of the average trade recorded.</p>
+    <p>The report estimates a $1,000 sell would move the price about <strong>10.3%</strong>, using constant product x*y=k against half the pool reserve. Set that against the $2.48 average swap in this pool, $325.45 across 131 swaps, and the ordinary trade here is roughly 0.03% of depth. A $1,000 order is 11.5% of the pool's total reserve and about 400 times the size of the average trade recorded.</p>
     <p>Supply times price gives a rough scale, though not a market cap: 2,000,000,000 tokens at the quoted price of $0.00001103 is about <strong>$22,067</strong>, so the pool holds roughly 39.5% of that implied value. No published market cap exists to confirm the number, which is exactly why the depth check stayed <code>unknown</code>.</p>
   </div>
   <p class="muted">Both derived figures use the report's own <code>price_usd</code>, <code>supply_ui</code>, <code>volume_24h_usd</code>, <code>buys_24h</code> and <code>sells_24h</code>; they are arithmetic, not additional measurements.</p>
@@ -103,12 +103,12 @@
   <h2>What could not be measured</h2>
   <p>Four things, and each one limits what the score above can mean.</p>
   <ul>
-    <li><strong>Liquidity against market cap — unknown.</strong> CoinGecko returned HTTP 404 <code>coin not found</code> for this mint, so there is no market cap to divide $8,711.29 by. Without it, relative depth is not measurable and the check stays critical-unverified.</li>
-    <li><strong>Circulating supply against FDV — unknown.</strong> Same 404, same missing inputs. How much of the 2,000,000,000 supply is circulating, locked, or scheduled to unlock is not answered anywhere in the report.</li>
-    <li><strong>Holder concentration was not read by us.</strong> The free Solana RPC endpoints refused <code>getTokenLargestAccounts</code> during the audit — Alchemy's demo key, mainnet-beta and publicnode all returned HTTP 429. The concentration row is a cached RugCheck reading, which is why the report's provenance grade is <strong>B</strong> rather than A, and why the check is capped at <code>warn</code> even at 49.72%, below the 60% ceiling.</li>
+    <li><strong>Liquidity against market cap, unknown.</strong> CoinGecko returned HTTP 404 <code>coin not found</code> for this mint, so there is no market cap to divide $8,711.29 by. Without it, relative depth is not measurable and the check stays critical-unverified.</li>
+    <li><strong>Circulating supply against FDV, unknown.</strong> Same 404, same missing inputs. How much of the 2,000,000,000 supply is circulating, locked, or scheduled to unlock is not answered anywhere in the report.</li>
+    <li><strong>Holder concentration was not read by us.</strong> The free Solana RPC endpoints refused <code>getTokenLargestAccounts</code> during the audit: Alchemy's demo key, mainnet-beta and publicnode all returned HTTP 429. The concentration row is a cached RugCheck reading, which is why the report's provenance grade is <strong>B</strong> rather than A, and why the check is capped at <code>warn</code> even at 49.72%, below the 60% ceiling.</li>
     <li><strong>The 50.28% of supply outside the account list.</strong> The four listed accounts hold 49.717% in total and the holder count is 4. Where the remaining half of supply sits is not stated, so the ownership picture is incomplete at the account level.</li>
   </ul>
-  <p>Two unknowns are critical inputs, which is what triggers the 55 cap. The observed 55.0 equals that cap exactly — this is the one token in the batch whose published score is bound by the ceiling rather than by its weighted sum.</p>
+  <p>Two unknowns are critical inputs, which is what triggers the 55 cap. The observed 55.0 equals that cap exactly, this is the one token in the batch whose published score is bound by the ceiling rather than by its weighted sum.</p>
 
   <h2>What this audit does not say</h2>
   <p>It does not make a claim about the intent of anyone involved, and the report contains no data that would support one. It does not say the 131 swaps were artificial; the report has no per-wallet trade breakdown and says only that the turnover sits inside its band. It does not say the price will fall from here.</p>
@@ -122,16 +122,15 @@
 
   <div class="card" style="margin-top:28px">
     <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
-    If the audit passes and you still want in, this is the exchange we have an account on —
-    <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
     It costs you nothing extra, and it supports the work behind these pages.</p>
     <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
-    if you sign up through them. That has no effect on the numbers in any audit — each figure still comes from the public
+    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
     endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
   </div>
 
   <footer>
-    <p>Audit run 2026-12-03T00:59:42Z; pool created 2026-12-02T23:21:39Z. Figures are a snapshot and change every block — re-run before acting. Not investment advice.</p>
+    <p>Audit run 2026-12-03T00:59:42Z; pool created 2026-12-02T23:21:39Z. Figures are a snapshot and change every block, re-run before acting. Not investment advice.</p>
   </footer>
 </div>
 </body>

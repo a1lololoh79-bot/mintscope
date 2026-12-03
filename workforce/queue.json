@@ -78,7 +78,7 @@
   },
   {
     "type": "bounty",
-    "title": "Create Content About KriptoK \u00b7 200 USDC Creator Challenge",
+    "title": "Create Content About KriptoK · 200 USDC Creator Challenge",
     "url": "https://earn.superteam.fun/listing/kriptok-creator-challenge-01/",
     "deadline": "2026-12-02T20:59:59.000Z"
   },
@@ -96,7 +96,7 @@
   },
   {
     "type": "bounty",
-    "title": "Create & Earn: Explore TokenPocket\u2019s Transfer Features",
+    "title": "Create & Earn: Explore TokenPocket’s Transfer Features",
     "url": "https://earn.superteam.fun/listing/create-and-earn-explore-tokenpockets-transfer-features/",
     "deadline": "2026-12-07T02:30:59.000Z"
   },
@@ -108,7 +108,7 @@
   },
   {
     "type": "bounty",
-    "title": "Best Ukrainian Student Projects \u2013 Dev3Pack Hackathon",
+    "title": "Best Ukrainian Student Projects – Dev3Pack Hackathon",
     "url": "https://earn.superteam.fun/listing/best-ukrainian-student-projects-dev3pack-hackathon/",
     "deadline": "2026-12-09T21:59:59.999Z"
   },
@@ -513,5 +513,40 @@
     "report": "docs/data/q.json",
     "report_md": "docs/data/q.md",
     "audited_at": "2026-12-03T09:18:35Z"
+  },
+  {
+    "type": "token",
+    "mint": "9U8HjVecyLcWfJYL1fNk4CjhbiNYQff8XoZxTR9Ppump",
+    "symbol": "QNTM",
+    "reserve_usd": 51.9212,
+    "added_at": "2026-12-03T09:49:20Z"
+  },
+  {
+    "type": "token",
+    "mint": "BpJvSQbzxAD5Zx4QJiDAwDV6sVZAjnzyS3CBnpkkpump",
+    "symbol": "GLV",
+    "reserve_usd": 2703.48924083174,
+    "added_at": "2026-12-03T09:49:20Z"
+  },
+  {
+    "type": "token",
+    "mint": "ATGPooBnGwVBp7vVqVeagCGecCABErKnMeFt9EBAWSJK",
+    "symbol": "kittylick",
+    "reserve_usd": 1462.6805,
+    "added_at": "2026-12-03T09:49:20Z"
+  },
+  {
+    "type": "token",
+    "mint": "BQuZMNydNcRR5h6d5VJeyPvFzGcpnDyXDJbXBQBMpump",
+    "symbol": "BTC",
+    "reserve_usd": 543.0525,
+    "added_at": "2026-12-03T09:49:20Z"
+  },
+  {
+    "type": "token",
+    "mint": "3YgcNSS9bnUJH2iasVytoJGeDdCnoAKSKsTu58XrXuUi",
+    "symbol": "TERMINUS",
+    "reserve_usd": 27326.634,
+    "added_at": "2026-12-03T09:49:20Z"
   }
 ]

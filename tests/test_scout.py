@@ -53,24 +53,35 @@ class ReserveFillTests(unittest.TestCase):
             calls.append(url)
             if "BAD" in url:
                 raise S.FetchError(url, "429 rate limited")
+            if "NULL" in url:
+                return {"data": {"attributes": {"reserve_in_usd": None}}}, None
             return {"data": {"attributes": {"reserve_in_usd": "123.45"}}}, None
 
-        orig, orig_fail = S.fetch_json, list(S.failures)
-        S.fetch_json = fake
+        orig, orig_fail, orig_keyed = S.fetch_json, list(S.failures), S.keyed_reserve
+
+        def fake_keyed(pool_addr):
+            if "BAD" in pool_addr:
+                raise S.FetchError(pool_addr, "keyed 404")
+            return 99.5
+
+        S.fetch_json, S.keyed_reserve = fake, fake_keyed
         try:
             rows = [{"pool": "GOOD1", "reserve_usd": None},
                     {"pool": "BAD1", "reserve_usd": None},
+                    {"pool": "NULL1", "reserve_usd": None},
                     {"pool": None, "reserve_usd": None},
                     {"pool": "SKIP1", "reserve_usd": 9.0}]
             filled = S.fill_reserves(rows, pause=0)
             failures = list(S.failures)
         finally:
             S.fetch_json = orig
+            S.keyed_reserve = orig_keyed
             S.failures[:] = orig_fail
-        self.assertEqual(filled, 1)
+        self.assertEqual(filled, 2)                # GOOD1 public, NULL1 via keyed host
         self.assertEqual(rows[0]["reserve_usd"], 123.45)
+        self.assertEqual(rows[2]["reserve_usd"], 99.5)
         self.assertIsNone(rows[1]["reserve_usd"])
-        self.assertEqual(len(calls), 2)            # SKIP1 already has a reserve
+        self.assertEqual(len(calls), 3)            # SKIP1 has a reserve, None pool skipped
         self.assertTrue(any("429" in f for f in failures))
 
 

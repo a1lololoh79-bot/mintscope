@@ -7,7 +7,7 @@
 <meta name="description" content="A single-token audit of VOUCH (VOUCHED) on 2 December 2026: 187 swaps, $572.31 of reported volume, $10.64 of pooled liquidity, a 98.95% estimated price impact on a $1,000 sell, and two checks that could not be measured at all.">
 <link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/vouch-volume-against-ten-dollar-pool.html">
 <style>
-  :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+ :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
   * { box-sizing:border-box; }
   body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
   .wrap { max-width:780px; margin:0 auto; padding:46px 24px 80px; }
@@ -38,7 +38,7 @@
       <tr><th>Measure</th><th>Result</th></tr>
       <tr><td>Pooled liquidity</td><td><span class="big">$10.64</span></td></tr>
       <tr><td>Reported volume (24h window)</td><td>$572.31</td></tr>
-      <tr><td>Reported volume (1h window)</td><td>$572.31 — identical, as expected for a 0.5h-old pool</td></tr>
+      <tr><td>Reported volume (1h window)</td><td>$572.31: identical, as expected for a 0.5h-old pool</td></tr>
       <tr><td>Volume against liquidity</td><td>53.77x</td></tr>
       <tr><td>Swaps recorded</td><td>187 (94 buys, 93 sells)</td></tr>
       <tr><td>Distinct buyers / sellers</td><td>17 / 17</td></tr>
@@ -52,10 +52,10 @@
   </div>
 
   <h2>The 53.77x is the number worth explaining</h2>
-  <p>Turnover — volume divided by pooled depth — is 53.77x. That is the highest multiple among the three tokens audited in this batch, and the report flags it as a warning rather than a failure: the band it checks against is 0.01x to 20x, and this sits well outside it.</p>
+  <p>Turnover, volume divided by pooled depth, is 53.77x. That is the highest multiple among the three tokens audited in this batch, and the report flags it as a warning rather than a failure: the band it checks against is 0.01x to 20x, and this sits well outside it.</p>
   <p>The raw counts make the ratio concrete. 187 swaps moving $572.31 total comes to <strong>$3.06 per swap</strong>, and each of those swaps is roughly <strong>29% of the entire pool's depth</strong>. At $10.64, the pool is 0.043% of the $25,000 liquidity floor the audit applies.</p>
-  <p>Two readings are consistent with that pattern and this report cannot separate them. One is genuine retail churn: 17 addresses buying and 17 selling small amounts on a fresh launch. The other is volume that is being generated rather than earned — a few wallets cycling through a pool too shallow to absorb anything larger. The report has no per-wallet trade breakdown, so it says "often means wash or incentive-driven churn" and stops there. Saying which one it is would be guessing.</p>
-  <blockquote>A volume figure on its own measures activity. Volume divided by depth asks whether the activity could have been real trading: a single $1,000 sell — larger than this entire pool — is estimated to move the price 98.95%, so $572 of genuine flow would have had to travel through a book that cannot absorb it.</blockquote>
+  <p>Two readings are consistent with that pattern and this report cannot separate them. One is genuine retail churn: 17 addresses buying and 17 selling small amounts on a fresh launch. The other is volume that is being generated rather than earned, a few wallets cycling through a pool too shallow to absorb anything larger. The report has no per-wallet trade breakdown, so it says "often means wash or incentive-driven churn" and stops there. Saying which one it is would be guessing.</p>
+  <blockquote>A volume figure on its own measures activity. Volume divided by depth asks whether the activity could have been real trading: a single $1,000 sell, larger than this entire pool, is estimated to move the price 98.95%, so $572 of genuine flow would have had to travel through a book that cannot absorb it.</blockquote>
 
   <h2>The -99.22% that is not a day</h2>
   <p>The pool record carries <code>price_change_24h_pct: -99.22</code>. Read literally, the token lost almost all of its value in the last day. That reading is not available here: the same record says the pool was created at 19:09:57Z and the audit ran at 19:40:57Z, 31 minutes later. A 24-hour change on a 30-minute-old pool is a comparison against a window in which the pool did not exist.</p>
@@ -66,13 +66,13 @@
   <div class="card">
     <table>
       <tr><th>Account share</th><th>Owner</th><th>What it is</th></tr>
-      <tr><td>52.4%</td><td><code>JG6mVh8…6FZ</code></td><td>The pool itself — this owner address is the primary pool address in the same report</td></tr>
+      <tr><td>52.4%</td><td><code>JG6mVh8…6FZ</code></td><td>The pool itself, this owner address is the primary pool address in the same report</td></tr>
       <tr><td>47.6%</td><td><code>BwWK17cb…de6s</code></td><td>One wallet, not the pool</td></tr>
       <tr><td>0.0%</td><td>two further accounts</td><td>Empty token accounts, which is why four holders produce a two-way split</td></tr>
     </table>
   </div>
-  <p>So the honest reading is not "one whale owns everything". It is "half the supply is in the AMM, half is in a single non-pool wallet, and two of the four holder accounts hold nothing." With only two non-zero holders, the top-10 metric is mathematically pinned at 100% and carries almost no information — the same arithmetic ceiling that makes early-stage concentration numbers look worse than they are.</p>
-  <p>The relative sizes are worth one more line. At the pool's quoted price, the full 2,000,000,000 supply is worth about <strong>$25.26</strong>, of which the 47.6% wallet is about $12 and the pool's 52.4% is about $13 — the same order as the $10.64 reserve the liquidity feed reports. That quoted price is not a price anyone could realize on a 30-minute-old pool with $10.64 behind it; it is the pool's own arithmetic, and it is the only valuation available here.</p>
+  <p>So the honest reading is not "one whale owns everything". It is "half the supply is in the AMM, half is in a single non-pool wallet, and two of the four holder accounts hold nothing." With only two non-zero holders, the top-10 metric is mathematically pinned at 100% and carries almost no information, the same arithmetic ceiling that makes early-stage concentration numbers look worse than they are.</p>
+  <p>The relative sizes are worth one more line. At the pool's quoted price, the full 2,000,000,000 supply is worth about <strong>$25.26</strong>, of which the 47.6% wallet is about $12 and the pool's 52.4% is about $13, the same order as the $10.64 reserve the liquidity feed reports. That quoted price is not a price anyone could realize on a 30-minute-old pool with $10.64 behind it; it is the pool's own arithmetic, and it is the only valuation available here.</p>
 
   <h2>All nine checks, as recorded</h2>
   <div class="card">
@@ -93,34 +93,33 @@
   <h2>What could not be measured</h2>
   <p>Three things, and each one limits what the score above can mean.</p>
   <ul>
-    <li><strong>Liquidity against market cap — unknown.</strong> CoinGecko returned HTTP 404 <code>coin not found</code> for this mint, so no market cap exists to divide the pool by. Without it there is no way to say whether $10.64 is thin for this token or thin for any token; only the absolute $25,000 floor applies.</li>
-    <li><strong>Circulating supply against FDV — unknown.</strong> Same 404, same missing inputs. Whether any supply is locked or scheduled to unlock is not answered anywhere in this report.</li>
+    <li><strong>Liquidity against market cap, unknown.</strong> CoinGecko returned HTTP 404 <code>coin not found</code> for this mint, so no market cap exists to divide the pool by. Without it there is no way to say whether $10.64 is thin for this token or thin for any token; only the absolute $25,000 floor applies.</li>
+    <li><strong>Circulating supply against FDV, unknown.</strong> Same 404, same missing inputs. Whether any supply is locked or scheduled to unlock is not answered anywhere in this report.</li>
     <li><strong>Holder concentration was not read by us.</strong> The three free Solana RPC endpoints refused <code>getTokenLargestAccounts</code> during the audit (Alchemy's demo key and mainnet-beta returned HTTP 429, publicnode returned HTTP 429). The concentration row is a cached third-party reading from RugCheck, labelled as such, which is why the report's provenance grade is <strong>B</strong> rather than A. We could not independently verify the 52.4% / 47.6% split at the account level.</li>
   </ul>
   <p>Two of those unknowns are critical inputs, so the score is capped at 55. The observed 28.1 sits below the cap and would not change, but the cap is the reason a page like this should never be read as "the missing checks passed".</p>
 
   <h2>What this audit does not say</h2>
-  <p>It does not say VOUCH is a scam, and it does not say the 187 swaps were wash trades — the report has no data that would establish either. It does not say the price will fall further. Tokens with a single large non-pool holder and a microscopic pool sometimes grow into something tradeable, and the audit will re-measure that if it happens.</p>
+  <p>It does not say VOUCH is a scam, and it does not say the 187 swaps were wash trades, the report has no data that would establish either. It does not say the price will fall further. Tokens with a single large non-pool holder and a microscopic pool sometimes grow into something tradeable, and the audit will re-measure that if it happens.</p>
   <p>What it does say is narrower and fully measured: at 19:40:57Z on 2 December 2026, this token's only pool held $10.64, the reported volume was 53.77 times that depth, a $1,000 sell was estimated to take 98.95% of the price, and a single non-pool wallet held 47.6% of supply. Those are the numbers a buyer is pricing against, whether or not they were read.</p>
 
   <h2>The practical line</h2>
   <div class="card">
-    <p>For a pool this thin, the checks that matter are the ones that need no opinion: <strong>pool age above 72 hours, pooled depth above $25,000, a published market cap so depth can be measured relatively, and authorities revoked.</strong> VOUCH meets the last one and none of the rest. If you are evaluating a launch yourself, the two ratios in this page — volume over depth, and trade size over depth — can be computed from any pool feed in a spreadsheet, before you look at a score at all.</p>
+    <p>For a pool this thin, the checks that matter are the ones that need no opinion: <strong>pool age above 72 hours, pooled depth above $25,000, a published market cap so depth can be measured relatively, and authorities revoked.</strong> VOUCH meets the last one and none of the rest. If you are evaluating a launch yourself, the two ratios in this page: volume over depth, and trade size over depth: can be computed from any pool feed in a spreadsheet, before you look at a score at all.</p>
     <p class="muted">Per-token page: <a href="https://a1lololoh79-bot.github.io/mintscope/t/2yN6Ndc41cfYxDaLMtMgx4BL9isXPT8SxkEm8NzSpump.html">VOUCH audit</a>. Full report with source hashes: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/VOUCH.json">docs/data/VOUCH.json</a>. Method: <a href="https://github.com/a1lololoh79-bot/mintscope">MintScope</a>, nine checks, every figure tied to a ledger entry. <a href="https://youtu.be/yInikqJU4OY">Demo</a>.</p>
   </div>
 
   <div class="card" style="margin-top:28px">
     <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
-    If the audit passes and you still want in, this is the exchange we have an account on —
-    <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
     It costs you nothing extra, and it supports the work behind these pages.</p>
     <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
-    if you sign up through them. That has no effect on the numbers in any audit — each figure still comes from the public
+    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
     endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
   </div>
 
   <footer>
-    <p>Audit run 2026-12-02T19:40:57Z; pool created 19:09:57Z the same day. Figures are a snapshot and change every block — re-run before acting. Not investment advice.</p>
+    <p>Audit run 2026-12-02T19:40:57Z; pool created 19:09:57Z the same day. Figures are a snapshot and change every block, re-run before acting. Not investment advice.</p>
   </footer>
 </div>
 </body>

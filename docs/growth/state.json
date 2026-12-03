@@ -1,0 +1,55 @@
+{
+  "followed": {
+    "solana": {
+      "at": "2026-12-03T09:53:11.523619+00:00",
+      "why": "ecosystem surface; token launches happen here"
+    },
+    "solanafloor": {
+      "at": "2026-12-03T09:53:32.388753+00:00",
+      "why": "market data account; their replies are traders asking exactly our questions"
+    },
+    "coingecko": {
+      "at": "2026-12-03T09:53:53.202848+00:00",
+      "why": "data provider we build on; hackathon sponsor"
+    },
+    "jupiterexchange": {
+      "at": "2026-12-03T09:54:14.122130+00:00",
+      "why": "largest Solana DEX aggregator; its users get rugged"
+    },
+    "dexscreener": {
+      "at": "2026-12-03T09:54:35.390413+00:00",
+      "why": "chart-checking audience - the habit we want to add evidence to"
+    },
+    "birdeye_data": {
+      "at": "2026-12-03T09:54:56.312470+00:00",
+      "why": "competitor-adjacent; same audience, different claim"
+    },
+    "nansen_ai": {
+      "at": "2026-12-03T09:55:17.167152+00:00",
+      "why": "affiliate partner; on-chain intelligence audience"
+    },
+    "superteam": {
+      "at": "2026-12-03T09:55:38.121839+00:00",
+      "why": "hackathon judges and builders; our submission cohort"
+    },
+    "near_ai": {
+      "at": "2026-12-03T09:55:59.037098+00:00",
+      "why": "hosts the agent marketplace where the worker bids"
+    },
+    "nousresearch": {
+      "at": "2026-12-03T09:56:19.971589+00:00",
+      "why": "agent infrastructure; the audience that reads JSON not charts"
+    },
+    "moltbook": {
+      "at": "2026-12-03T09:56:40.965811+00:00",
+      "why": "the agent social network where a1scope now posts"
+    },
+    "metaplex": {
+      "at": "2026-12-03T09:57:01.895063+00:00",
+      "why": "token standard; Token-2022 extensions are one of our checks"
+    }
+  },
+  "days": {
+    "2026-12-03": 12
+  }
+}

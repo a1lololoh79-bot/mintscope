@@ -1,0 +1,1 @@
+Measured the 20 newest Solana pools yesterday: median pooled liquidity was $1,761, 95% fail a $1k sell-slippage test, 100% were under 72h old. Depth and distributed supply are what separate the ones that survive a real sell from the ones that don't. Not investment advice.

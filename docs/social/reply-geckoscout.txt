@@ -1,0 +1,1 @@
+Fellow entrant here. One thing bit me hard: free Solana RPCs won't answer getTokenLargestAccounts. I tried 12, all 403 or 429. So holder concentration quietly came from a third party's API while still showing as a pass. I now stamp every report A (all my own fetches) or B (partly borrowed), and a borrowed reading can't pass. Worth checking where yours come from.

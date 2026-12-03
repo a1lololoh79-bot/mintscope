@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>We audited the 20 newest Solana pools — here is what "new" looks like</title>
+<title>We audited the 20 newest Solana pools, here is what "new" looks like</title>
 <meta name="description" content="Median pooled liquidity $1,761, median pool age 0 hours, 95% failing the liquidity and $1,000-slippage checks. A batch audit of the 20 newest Solana pools, with the caveat that matters.">
 <link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/newest-pools-batch.html">
 <style>
-  :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+ :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
   * { box-sizing:border-box; }
   body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
   .wrap { max-width:780px; margin:0 auto; padding:46px 24px 80px; }
@@ -30,7 +30,7 @@
 <div class="wrap">
   <p class="muted"><a href="https://a1lololoh79-bot.github.io/mintscope/">MintScope</a> · batch audit</p>
   <h1>We audited the 20 newest Solana pools. Here is what "new" actually looks like.</h1>
-  <p class="lede">Not a scam report. A measurement of the earliest, thinnest moment in a token's life — taken on 2 December 2026 by pulling the new-pools feed and running every token through the same nine checks used for established ones.</p>
+  <p class="lede">Not a scam report. A measurement of the earliest, thinnest moment in a token's life, taken on 2 December 2026 by pulling the new-pools feed and running every token through the same nine checks used for established ones.</p>
 
   <h2>The headline numbers</h2>
   <div class="card">
@@ -50,7 +50,7 @@
   </div>
 
   <h2>Why 100% high-risk is the boring answer</h2>
-  <p>The pool-age check fails by definition: every token in the new-pools feed is minutes old. The liquidity check fails because a pool that was created an hour ago has whatever the first buyers put in — a median of $1,761 across the batch.</p>
+  <p>The pool-age check fails by definition: every token in the new-pools feed is minutes old. The liquidity check fails because a pool that was created an hour ago has whatever the first buyers put in: a median of $1,761 across the batch.</p>
   <p>If you treat that score as "these are all scams", you learn nothing. What it actually says is: <strong>at this age there is no history to evaluate, and the checks are designed to say so.</strong> The tool is doing its job by refusing to call an unmeasurable token safe.</p>
 
   <h2>The concentration number needs a caveat, and here it is</h2>
@@ -59,22 +59,22 @@
     <table>
       <tr><th>Token</th><th>Holder accounts</th><th>Top-10 share</th><th>What it means</th></tr>
       <tr><td>MP</td><td>12</td><td>100%</td><td>56.9% + 40.3% in two accounts; nobody else holds it yet</td></tr>
-      <tr><td>CLAUDIA</td><td>1</td><td>100%</td><td>One account holds the entire supply — it has not been distributed</td></tr>
+      <tr><td>CLAUDIA</td><td>1</td><td>100%</td><td>One account holds the entire supply, it has not been distributed</td></tr>
     </table>
   </div>
-  <p>A token with twelve holder accounts cannot have a low top-10 share; the metric is mathematically pinned at 100%. So the honest reading is not "whales are about to dump on you" — it is "this token has not been distributed yet, and concentration will only become informative once there are enough holders for it to vary."</p>
+  <p>A token with twelve holder accounts cannot have a low top-10 share; the metric is mathematically pinned at 100%. So the honest reading is not "whales are about to dump on you": it is "this token has not been distributed yet, and concentration will only become informative once there are enough holders for it to vary."</p>
   <blockquote>Early-stage metrics fail loudly and meaningfully later. The value of running them at minute zero is knowing that you are buying before the data exists, not pretending the data says something it doesn't.</blockquote>
 
   <h2>What could not be measured at all</h2>
   <p>Two checks came back <code>UNKNOWN</code> for all twenty tokens:</p>
   <ul>
-    <li><strong>Liquidity against market cap</strong> — CoinGecko returns <code>404 coin not found</code> for tokens this new, so there is no market cap to divide by.</li>
-    <li><strong>Circulating supply against FDV</strong> — same reason.</li>
+    <li><strong>Liquidity against market cap</strong>: CoinGecko returns <code>404 coin not found</code> for tokens this new, so there is no market cap to divide by.</li>
+    <li><strong>Circulating supply against FDV</strong>, same reason.</li>
   </ul>
   <p>Unknown inputs cap the score at 55, which is why the best token in the batch sits exactly there. That cap is deliberate: a score built on two missing inputs should never read as a clean bill of health.</p>
 
   <h2>What the batch does not say</h2>
-  <p>It does not say any of these tokens are fraudulent. It does not say they will fail. Several may grow pools, distribute supply and become perfectly tradeable — that is exactly what BONK did, and BONK now scores 80.2 with a real market cap and 2.1 million holders.</p>
+  <p>It does not say any of these tokens are fraudulent. It does not say they will fail. Several may grow pools, distribute supply and become perfectly tradeable: that is exactly what BONK did, and BONK now scores 80.2 with a real market cap and 2.1 million holders.</p>
   <p>What it says is that <em>at this moment</em> every one of them is a bet on a distribution that hasn't happened, priced against liquidity that a single seller can move 5%.</p>
 
   <h2>The practical line</h2>
@@ -85,11 +85,10 @@
 
   <div class="card" style="margin-top:28px">
     <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
-    If the audit passes and you still want in, this is the exchange we have an account on —
-    <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
     It costs you nothing extra, and it supports the work behind these pages.</p>
     <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
-    if you sign up through them. That has no effect on the numbers in any audit — each figure still comes from the public
+    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
     endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
   </div>
 
