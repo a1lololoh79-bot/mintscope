@@ -1,14 +1,14 @@
 {
   "software": "MintScope 1.0",
-  "generated_at": "2026-12-03T08:16:38Z",
+  "generated_at": "2026-12-03T11:16:10Z",
   "mint": "5Bro9mGn3jBbodCNaGQF6Cs8cjpw7q7bFM8izqstWV1X",
   "subject": {
     "symbol": "btc safe",
     "name": "btc safe coin",
-    "price_usd": 7.913938536e-05,
+    "price_usd": 8.574552406e-05,
     "market_cap_usd": null,
-    "fdv_usd": 79139.3853562344,
-    "volume_24h_usd": 2296776.12683942,
+    "fdv_usd": 85745.5240638368,
+    "volume_24h_usd": 2714851.59354014,
     "change_24h_pct": null
   },
   "chain_facts": {
@@ -18,59 +18,123 @@
     "freeze_authority": null,
     "token_program": "spl-token",
     "extensions": [],
-    "top10_share_pct": 98.09,
+    "top10_share_pct": 98.19,
+    "top10_raw_pct": 99.24,
+    "pool_share_pct": 1.05,
+    "holder_breakdown": [
+      {
+        "address": "6q7qRuN1RayxLxUzH8ogr1Bdi2XAEaNYn2Co6FzdydwK",
+        "kind": "wallet",
+        "pool_label": null,
+        "ui_amount": 981946063.592735
+      },
+      {
+        "address": "BNiv7QtbdEX1HvGYAWoD9z8TdgZgAGcjixkVKqrny5Pj",
+        "kind": "pool",
+        "pool_label": null,
+        "ui_amount": 1285358.589539
+      },
+      {
+        "address": "5EY7f6w6nUPK59GDV4pDsgXewEweyWFPHYEa4Gk6YHhu",
+        "kind": "pool",
+        "pool_label": null,
+        "ui_amount": 1197157.574353
+      },
+      {
+        "address": "HZ3URqbdPEfUk45YsqQrZvaF4xyLk9Ea7cuchYoWECAf",
+        "kind": "pool",
+        "pool_label": null,
+        "ui_amount": 1182896.516732
+      },
+      {
+        "address": "2CnJa9sth4kkTF15MjyYWeVoGgCZGUXmhkLWurExz4q2",
+        "kind": "pool",
+        "pool_label": null,
+        "ui_amount": 1150126.276781
+      },
+      {
+        "address": "8PCCVhUwjTMUiXAi1cbTTehsPGZUHrA8TNnuK8MMsS6W",
+        "kind": "pool",
+        "pool_label": null,
+        "ui_amount": 1149523.098521
+      },
+      {
+        "address": "8Cew5s6VGy9eJpUtrc96WA531DwmA5nkAuY64n8zQzEZ",
+        "kind": "pool",
+        "pool_label": null,
+        "ui_amount": 1147737.876588
+      },
+      {
+        "address": "2RZg8RWwpaovJzYZemdSwQHoFwBLgQKeD82Y6iHsrwBX",
+        "kind": "pool",
+        "pool_label": null,
+        "ui_amount": 1123580.145933
+      },
+      {
+        "address": "6nfpnvpnsQE3J8rBc23um8kzYpdePh9YQMjXucJjVcUn",
+        "kind": "pool",
+        "pool_label": null,
+        "ui_amount": 1122964.087597
+      },
+      {
+        "address": "tP6VMbbAc6vY91T6afwfEBj5Ru8tw3KTqcP3UFrXsjV",
+        "kind": "pool",
+        "pool_label": null,
+        "ui_amount": 1113600.182135
+      }
+    ],
     "holder_count": null,
     "concentration_source": "solana-rpc",
     "largest_accounts": [
       {
-        "address": "GgRwTwxrfP6rFwbcDYLVYaVLbgaSMCJgKi2WTsdMZzWQ",
-        "amount": "917008807019220",
-        "ui_amount": 917008807.01922
+        "address": "6q7qRuN1RayxLxUzH8ogr1Bdi2XAEaNYn2Co6FzdydwK",
+        "amount": "981946063592735",
+        "ui_amount": 981946063.592735
       },
       {
-        "address": "6wcPavF4bKdLUunzhuhcjuBuusw7WPbHTEKe9mRvJ89K",
-        "amount": "9847002957820",
-        "ui_amount": 9847002.95782
+        "address": "BNiv7QtbdEX1HvGYAWoD9z8TdgZgAGcjixkVKqrny5Pj",
+        "amount": "1285358589539",
+        "ui_amount": 1285358.589539
       },
       {
-        "address": "D9tUUYzEXFAdnoXaja37kgsDeQsFJvQP7kng9YWot4hU",
-        "amount": "7743078591851",
-        "ui_amount": 7743078.591851
+        "address": "5EY7f6w6nUPK59GDV4pDsgXewEweyWFPHYEa4Gk6YHhu",
+        "amount": "1197157574353",
+        "ui_amount": 1197157.574353
       },
       {
-        "address": "3fup392QEEH8pv2K87BUk8eRFAnu25gqEWkJxco6mvCE",
-        "amount": "7206853921569",
-        "ui_amount": 7206853.921569
+        "address": "HZ3URqbdPEfUk45YsqQrZvaF4xyLk9Ea7cuchYoWECAf",
+        "amount": "1182896516732",
+        "ui_amount": 1182896.516732
       },
       {
-        "address": "FQ6nnVLQxpFw44DWBEE7WgecdRAcegn1ZzkuW3hEauZ1",
-        "amount": "7198086911002",
-        "ui_amount": 7198086.911002
+        "address": "2CnJa9sth4kkTF15MjyYWeVoGgCZGUXmhkLWurExz4q2",
+        "amount": "1150126276781",
+        "ui_amount": 1150126.276781
       },
       {
-        "address": "DuM3Wh5FkBSqBpmgcUFDhgJTWTJuFv9ysG7QuY3aRrqN",
-        "amount": "7194830335094",
-        "ui_amount": 7194830.335094
+        "address": "8PCCVhUwjTMUiXAi1cbTTehsPGZUHrA8TNnuK8MMsS6W",
+        "amount": "1149523098521",
+        "ui_amount": 1149523.098521
       },
       {
-        "address": "95w842Faqc9HZRnCguEZMBQGdumD9mNK7MHReXNeospk",
-        "amount": "7023761246816",
-        "ui_amount": 7023761.246816
+        "address": "8Cew5s6VGy9eJpUtrc96WA531DwmA5nkAuY64n8zQzEZ",
+        "amount": "1147737876588",
+        "ui_amount": 1147737.876588
       },
       {
-        "address": "96mJoXrKkG6JnHmRVJiq1h7yWfFNu2pqTUtstZd8jmvS",
-        "amount": "6337147681272",
-        "ui_amount": 6337147.681272
+        "address": "2RZg8RWwpaovJzYZemdSwQHoFwBLgQKeD82Y6iHsrwBX",
+        "amount": "1123580145933",
+        "ui_amount": 1123580.145933
       },
       {
-        "address": "53aqhXesjcwiJobMV3DNYU1RDNHUZ1mGC2kcQkWUV5bU",
-        "amount": "5874856574747",
-        "ui_amount": 5874856.574747
+        "address": "6nfpnvpnsQE3J8rBc23um8kzYpdePh9YQMjXucJjVcUn",
+        "amount": "1122964087597",
+        "ui_amount": 1122964.087597
       },
       {
-        "address": "D7EiCBt1uxNH5zQCLAW5dqiwh8RF8Urf7yrTM2gVhL5M",
-        "amount": "5490660780327",
-        "ui_amount": 5490660.780327
+        "address": "tP6VMbbAc6vY91T6afwfEBj5Ru8tw3KTqcP3UFrXsjV",
+        "amount": "1113600182135",
+        "ui_amount": 1113600.182135
       }
     ]
   },
@@ -80,34 +144,34 @@
       "name": "btc safe / SOL",
       "address": "HEYQjsSpKN8Yp7G5Raj55ujAg4FnZjxEf9BCACNfBeQb",
       "dex": "pumpswap",
-      "reserve_usd": 143958.0237,
-      "volume_24h_usd": 2512904.68206205,
-      "volume_1h_usd": 2512904.68206205,
-      "price_usd": 7.818363221e-05,
-      "fdv_usd": 78183.63221,
+      "reserve_usd": 6.444089513e-05,
+      "volume_24h_usd": 2714851.59354014,
+      "volume_1h_usd": 0.0,
+      "price_usd": 8.574552406e-05,
+      "fdv_usd": 85745.52406,
       "market_cap_usd": null,
-      "price_change_24h_pct": 19.34,
-      "buys_24h": 3727.0,
-      "sells_24h": 2186.0,
-      "buyers_24h": 1556.0,
-      "sellers_24h": 18.0,
+      "price_change_24h_pct": 30.88,
+      "buys_24h": 4465.0,
+      "sells_24h": 2514.0,
+      "buyers_24h": 1967.0,
+      "sellers_24h": 19.0,
       "pool_created_at": "2026-12-03T07:45:13Z"
     },
     "pools_considered": 1,
-    "reserve_usd": 143958.0237,
-    "volume_24h_usd": 2512904.68206205,
-    "pool_age_hours": 0.5
+    "reserve_usd": 6.444089513e-05,
+    "volume_24h_usd": 2714851.59354014,
+    "pool_age_hours": 3.5
   },
   "findings": [
     {
       "id": "liquidity",
       "title": "Trading liquidity",
       "weight": 0.2,
-      "status": "pass",
-      "score": 1.0,
-      "detail": "$143,958 pooled, which clears the $25,000 floor.",
+      "status": "fail",
+      "score": 0.0,
+      "detail": "$0 of pooled liquidity is far below the $25,000 floor; ordinary sells will move the price.",
       "inputs": {
-        "liquidity_usd": 143958.0237,
+        "liquidity_usd": 6.444089513e-05,
         "floor_usd": 25000.0
       },
       "sources": [
@@ -123,7 +187,7 @@
       "score": null,
       "detail": "Liquidity or market cap missing, so relative depth cannot be computed.",
       "inputs": {
-        "liquidity_usd": 143958.0237,
+        "liquidity_usd": 6.444089513e-05,
         "market_cap_usd": null
       },
       "sources": [
@@ -135,13 +199,13 @@
       "id": "turnover",
       "title": "Volume against liquidity",
       "weight": 0.1,
-      "status": "pass",
-      "score": 1.0,
-      "detail": "24h volume is 17.46x the pooled liquidity, inside the 0.01x-20x band.",
+      "status": "warn",
+      "score": 0.45,
+      "detail": "24h volume is 42129327782.7x the pooled liquidity, a level that often means wash or incentive-driven churn rather than steady demand.",
       "inputs": {
-        "volume_24h_usd": 2512904.68206205,
-        "liquidity_usd": 143958.0237,
-        "volume_to_liquidity": 17.456
+        "volume_24h_usd": 2714851.59354014,
+        "liquidity_usd": 6.444089513e-05,
+        "volume_to_liquidity": 42129327782.665
       },
       "sources": [
         "s2"
@@ -154,14 +218,16 @@
       "weight": 0.16,
       "status": "fail",
       "score": 0.0,
-      "detail": "The ten largest accounts hold 98.1% of supply; a single seller can clear the book.",
+      "detail": "The ten largest accounts hold 98.2% of supply; a single seller can clear the book.",
       "inputs": {
-        "top10_share_pct": 98.09,
+        "top10_share_pct": 98.19,
         "ceiling_pct": 60.0
       },
       "sources": [
         "s3",
-        "s4"
+        "s4",
+        "s5",
+        "s6"
       ],
       "critical": true
     },
@@ -178,7 +244,9 @@
       },
       "sources": [
         "s3",
-        "s4"
+        "s4",
+        "s5",
+        "s6"
       ],
       "critical": true
     },
@@ -188,10 +256,10 @@
       "weight": 0.08,
       "status": "fail",
       "score": 0.0,
-      "detail": "The main pool is 0.5h old, well inside the 72h floor; there is no history to judge.",
+      "detail": "The main pool is 3.5h old, well inside the 72h floor; there is no history to judge.",
       "inputs": {
         "pool_created_at": "2026-12-03T07:45:13Z",
-        "age_hours": 0.5,
+        "age_hours": 3.5,
         "floor_hours": 72.0
       },
       "sources": [
@@ -203,13 +271,13 @@
       "id": "price_impact",
       "title": "Price impact on a probe trade",
       "weight": 0.08,
-      "status": "pass",
-      "score": 1.0,
-      "detail": "A $1,000 sell would move the price about 0.69% (estimate).",
+      "status": "fail",
+      "score": 0.0,
+      "detail": "A $1,000 sell would move the price about 100.0% (estimate).",
       "inputs": {
         "trade_usd": 1000.0,
-        "liquidity_usd": 143958.0237,
-        "estimated_impact_pct": 0.69,
+        "liquidity_usd": 6.444089513e-05,
+        "estimated_impact_pct": 100.0,
         "method": "constant product, x*y=k, one-sided trade against half the pool reserve"
       },
       "sources": [
@@ -230,7 +298,9 @@
       },
       "sources": [
         "s3",
-        "s4"
+        "s4",
+        "s5",
+        "s6"
       ],
       "critical": false
     },
@@ -243,7 +313,7 @@
       "detail": "Market cap or FDV missing, so the unlocked share cannot be computed.",
       "inputs": {
         "market_cap_usd": null,
-        "fdv_usd": 79139.3853562344
+        "fdv_usd": 85745.5240638368
       },
       "sources": [
         "s1"
@@ -253,17 +323,18 @@
   ],
   "summary": {
     "critical_weak": [
+      "liquidity",
       "concentration"
     ],
-    "score": 55.0,
-    "raw_score": 70.0,
-    "verdict": "high risk",
-    "advice": "Multiple factors are weak or unverifiable. Treat the token as speculative.",
+    "score": 28.1,
+    "raw_score": 28.1,
+    "verdict": "extreme risk",
+    "advice": "The measurable factors are bad or unknown. There is no evidence here that supports trading it.",
     "cap_note": "Score capped at 55 because critical inputs are unverified: depth_vs_mcap",
     "counts": {
-      "pass": 5,
-      "warn": 0,
-      "fail": 2,
+      "pass": 2,
+      "warn": 1,
+      "fail": 4,
       "unknown": 2
     },
     "provenance": {
@@ -273,44 +344,64 @@
     }
   },
   "notes": [
-    "CoinGecko market data unavailable: HTTP 404: {\"error\":\"coin not found\"}"
+    "CoinGecko market data unavailable: HTTP 404: {\"error\":\"coin not found\"}",
+    "One wallet holds 98.19% of supply. Pool vaults are often system-owned too, so this may be liquidity custody rather than an insider. Treat it as unconfirmed until the owner is identified.",
+    "Holder concentration excludes 9 program-held account(s) worth 1.05% of supply (bonding curve or AMM vault), leaving 1 wallet(s) holding 98.19%."
   ],
   "sources": [
     {
       "id": "s1",
       "kind": "coingecko",
       "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/5Bro9mGn3jBbodCNaGQF6Cs8cjpw7q7bFM8izqstWV1X",
-      "fetched_at": "2026-12-03T08:16:37Z",
+      "fetched_at": "2026-12-03T11:16:09Z",
       "status": 200,
-      "body_sha256": "243e78e4a5a0cb6d",
+      "body_sha256": "ba617c4e83b4aa79",
       "note": "onchain token overview"
     },
     {
       "id": "s2",
       "kind": "coingecko",
       "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/5Bro9mGn3jBbodCNaGQF6Cs8cjpw7q7bFM8izqstWV1X/pools?page=1&sort=h24_volume_usd_desc",
-      "fetched_at": "2026-12-03T08:16:38Z",
+      "fetched_at": "2026-12-03T11:16:10Z",
       "status": 200,
-      "body_sha256": "7cfae6464ef0c8fe",
+      "body_sha256": "ad034b343fa74f01",
       "note": "pools by 24h volume"
     },
     {
       "id": "s3",
       "kind": "solana-rpc",
       "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
-      "fetched_at": "2026-12-03T08:16:38Z",
+      "fetched_at": "2026-12-03T11:16:10Z",
       "status": 200,
-      "body_sha256": "dbe34bd803680b1d",
+      "body_sha256": "9f0ad18412b7fe7a",
       "note": "getAccountInfo"
     },
     {
       "id": "s4",
       "kind": "solana-rpc",
       "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
-      "fetched_at": "2026-12-03T08:16:38Z",
+      "fetched_at": "2026-12-03T11:16:10Z",
       "status": 200,
-      "body_sha256": "3699faaa74df5975",
+      "body_sha256": "d4c9bd7178bc3e0a",
       "note": "getTokenLargestAccounts"
+    },
+    {
+      "id": "s5",
+      "kind": "solana-rpc",
+      "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
+      "fetched_at": "2026-12-03T11:16:10Z",
+      "status": 200,
+      "body_sha256": "7811c7e77d2b7e87",
+      "note": "getMultipleAccounts"
+    },
+    {
+      "id": "s6",
+      "kind": "solana-rpc",
+      "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
+      "fetched_at": "2026-12-03T11:16:10Z",
+      "status": 200,
+      "body_sha256": "9472e2f6c034bf10",
+      "note": "getMultipleAccounts"
     }
   ]
 }

@@ -72,12 +72,48 @@ def audit(mint: str, with_onchain: bool = True) -> dict[str, Any]:
 
     supply = mint_info.get("supply_raw") if mint_info else None
     top10_pct = None
+    top10_raw_pct = None
+    pool_share_pct = None
+    holder_rows: list[dict] = []
     if supply and largest:
         try:
             total = float(supply)
-            top10 = sum(float(a["amount"]) for a in largest[:10] if a.get("amount"))
+            raw_top10 = sum(float(a["amount"]) for a in largest[:10] if a.get("amount"))
             if total > 0:
-                top10_pct = 100.0 * top10 / total
+                top10_raw_pct = 100.0 * raw_top10 / total
+
+            # Pool custody is not concentration. Split the largest accounts into
+            # program-held (curve, AMM vault) and wallet-held before scoring it.
+            classified = rpc.classify_holders(largest[:10]) if hasattr(rpc, "classify_holders") else []
+            if classified:
+                holder_rows = classified
+                pool_amount = sum(float(a["amount"]) for a in classified
+                                  if a.get("kind") == "pool" and a.get("amount"))
+                wallet_amount = sum(float(a["amount"]) for a in classified
+                                    if a.get("kind") == "wallet" and a.get("amount"))
+                wallets = sum(1 for a in classified if a.get("kind") == "wallet")
+                pool_share_pct = 100.0 * pool_amount / total if total else None
+                top10_pct = 100.0 * wallet_amount / total if (total and wallets) else None
+                if wallets and top10_pct is not None and top10_pct > 40:
+                    biggest = max((a for a in classified if a.get("kind") == "wallet"),
+                                  key=lambda a: float(a.get("amount") or 0), default=None)
+                    if biggest:
+                        notes.append(
+                            f"One wallet holds {100.0 * float(biggest.get('amount') or 0) / total:.2f}% of supply. "
+                            "Pool vaults are often system-owned too, so this may be liquidity custody rather "
+                            "than an insider. Treat it as unconfirmed until the owner is identified.")
+                if wallets:
+                    notes.append(
+                        f"Holder concentration excludes {sum(1 for a in classified if a['kind']=='pool')} "
+                        f"program-held account(s) worth {pool_share_pct:.2f}% of supply "
+                        f"(bonding curve or AMM vault), leaving {wallets} wallet(s) holding "
+                        f"{top10_pct:.2f}%.")
+                else:
+                    notes.append(
+                        f"All {len(classified)} largest accounts are program custody "
+                        f"({pool_share_pct:.2f}% of supply), so wallet concentration cannot be measured yet.")
+            else:
+                top10_pct = top10_raw_pct
         except (TypeError, ValueError, ZeroDivisionError):
             top10_pct = None
 
@@ -181,6 +217,12 @@ def audit(mint: str, with_onchain: bool = True) -> dict[str, Any]:
             "token_program": (mint_info or {}).get("program"),
             "extensions": (mint_info or {}).get("extensions") or [],
             "top10_share_pct": round(top10_pct, 2) if top10_pct is not None else None,
+            "top10_raw_pct": round(top10_raw_pct, 2) if top10_raw_pct is not None else None,
+            "pool_share_pct": round(pool_share_pct, 2) if pool_share_pct is not None else None,
+            "holder_breakdown": [
+                {"address": h.get("address"), "kind": h.get("kind"), "pool_label": h.get("pool_label"),
+                 "ui_amount": h.get("ui_amount")} for h in (holder_rows or [])[:10]
+            ],
             "holder_count": (holder_fallback or {}).get("holder_count"),
             "concentration_source": ("solana-rpc" if largest else
                                      "rugcheck-fallback" if holder_fallback else None),

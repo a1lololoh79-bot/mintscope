@@ -146,6 +146,55 @@ class SolanaRPC:
             })
         return out[:limit]
 
+    # Programs that custody token supply for a pool or curve rather than for a person.
+    # A fresh token's biggest "holder" is usually the bonding curve and the pool vault,
+    # so counting them as concentration makes every new token look like a pile of insiders.
+    POOL_PROGRAMS = {
+        "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P": "pump.fun bonding curve",
+        "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA": "pump.fun AMM",
+        "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8": "Raydium AMM",
+        "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK": "Raydium CLMM",
+        "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc": "Orca Whirlpool",
+        "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo": "Meteora DLMM",
+        "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG": "Meteora DAMM",
+        "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4": "Jupiter",
+        "SoLFiHG9TfgtdUXUjWAxi3LtvYuFyDLVhBWxdMZxyCe": "SolFi",
+    }
+
+    def classify_holders(self, largest: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Label each large token account as pool custody or a wallet.
+
+        Wallets on Solana are owned by the System Program. A token account whose owner
+        is controlled by anything else is program custody: an AMM vault, a bonding
+        curve, or a locker. Those hold supply on behalf of the market, not of a person.
+        """
+        addrs = [a["address"] for a in largest if a.get("address")]
+        if not addrs:
+            return []
+        try:
+            accounts = self.call("getMultipleAccounts", [addrs, {"encoding": "jsonParsed"}]).get("value") or []
+        except FetchError:
+            return []
+        owners = []
+        for acc in accounts:
+            info = (((acc or {}).get("data") or {}).get("parsed") or {}).get("info") or {}
+            owners.append(info.get("owner"))
+        try:
+            owner_accs = self.call(
+                "getMultipleAccounts", [[o for o in owners if o], {"encoding": "base64"}]).get("value") or []
+        except FetchError:
+            owner_accs = []
+        by_owner = {o: (acc or {}) for o, acc in zip([o for o in owners if o], owner_accs)}
+        out = []
+        for row, owner in zip(largest, owners):
+            acc = by_owner.get(owner) or {}
+            prog = acc.get("owner")
+            label = self.POOL_PROGRAMS.get(prog)
+            kind = "pool" if (label or (prog and prog != "11111111111111111111111111111111")) else "wallet"
+            out.append({**row, "owner": owner, "owner_program": prog,
+                        "kind": kind, "pool_label": label})
+        return out
+
     def token_supply(self, mint: str) -> dict[str, Any] | None:
         try:
             res = self.call("getTokenSupply", [mint])
