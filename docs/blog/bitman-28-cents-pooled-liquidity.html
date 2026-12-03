@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BITMAN: $0.2784 of pooled liquidity, $62,972 of reported volume, and a score of 35.0</title>
+<meta name="description" content="A single-token audit of BITMAN, as of 2026-12-03T14:28:32Z: $0.2784 pooled in the priced pool, $62,972.42 of token-level 24h volume, two prices for the same mint 35.27x apart, 95.71% of supply in ten wallets, and a 35.0 score built from 28% of the weighted checks.">
+<link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/bitman-28-cents-pooled-liquidity.html">
+<style>
+ :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:780px; margin:0 auto; padding:46px 24px 80px; }
+  h1 { font-size:34px; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em; }
+  h2 { font-size:22px; margin:32px 0 10px; }
+  .lede { font-size:19px; color:var(--muted); margin:0 0 26px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:18px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; background:#eef1f4; padding:1px 5px; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  a { color:#0b6bcb; }
+  .muted { color:var(--muted); font-size:14px; }
+  blockquote { margin:18px 0; padding:12px 18px; border-left:4px solid #e8710a; background:#fff; }
+  .big { font-size:28px; font-weight:700; }
+  ul { padding-left:22px; }
+  li { margin:8px 0; }
+  footer { margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted"><a href="https://a1lololoh79-bot.github.io/mintscope/">MintScope</a> · single-token audit</p>
+  <h1>BITMAN: $0.2784 in the priced pool, $62,972.42 of reported volume, and a score of 35.0</h1>
+  <p class="lede">Everything below is from one audit, taken as of 2026-12-03T14:28:32Z and recorded in <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/BITMAN.json">docs/data/BITMAN.json</a>. The mint's primary pool was created at 2026-12-03T13:56:01Z, so it was 0.5 hours old when the nine checks ran. Provenance grade A, meaning every number came from a fetch this tool made itself, with the response hash stored in the source ledger.</p>
+
+  <h2>The headline numbers</h2>
+  <div class="card">
+    <table>
+      <tr><th>Measure</th><th>Result</th></tr>
+      <tr><td>Pooled liquidity, priced pool</td><td><span class="big">$0.2784</span></td></tr>
+      <tr><td>Pool volume, 24h window</td><td>$2.8848 across 60 swaps (48 buys, 12 sells)</td></tr>
+      <tr><td>Pool volume, 1h window</td><td>$2.8848, the same figure</td></tr>
+      <tr><td>Volume against liquidity</td><td>10.36x, inside the 0.01x to 20x band, recorded as a pass</td></tr>
+      <tr><td>Token-level 24h volume, all pools</td><td>$62,972.42</td></tr>
+      <tr><td>Pool age at audit</td><td>0.5 h, created 13:56:01Z</td></tr>
+      <tr><td>Estimated price impact, $1,000 sell</td><td><span class="big">99.97%</span></td></tr>
+      <tr><td>Top-10 holder share</td><td>95.71% across 10 wallets</td></tr>
+      <tr><td>Largest single account</td><td>80.05% of supply</td></tr>
+      <tr><td>Mint and freeze authority</td><td>both revoked</td></tr>
+      <tr><td>Score, published</td><td><span class="big">35.0</span> / 100, verdict "extreme risk"</td></tr>
+      <tr><td>Checks</td><td>3 pass, 0 warn, 4 fail, 2 unknown</td></tr>
+    </table>
+  </div>
+
+  <h2>The pool the score is computed from holds 28 cents</h2>
+  <p>Twenty-eight cents is not a metaphor. The report's <code>liquidity.reserve_usd</code> is <strong>$0.2784</strong>, written into the same field the $25,000 floor is compared against. That puts the pool at 0.0011% of the floor. A $1,000 sell, the probe the price-impact check uses, is 3,591.95 times the entire pooled reserve.</p>
+  <p>The turnover check still returned a pass. Volume of $2.8848 against liquidity of $0.2784 is a ratio of 10.36x, and 10.36x sits inside the 0.01x to 20x band the rule allows. The ratio is arithmetically correct and it tells you nothing about whether anyone is trading, because both sides of the fraction are dust. Sixty swaps moved $2.8848 in total, an average of <strong>$0.0481 per swap</strong>.</p>
+  <p>The pool's 24-hour and 1-hour volume fields are identical to four decimal places, which is what you would expect from a pool that has only existed for half an hour: the lifetime figure is also the last-hour figure. Its recorded price change over 24 hours is -72.03%, measured against a window in which the pool did not exist.</p>
+
+  <h2>The reported volume is somewhere the audit did not price</h2>
+  <p>The same report carries two volume figures that differ by a factor of <strong>21,829</strong>. The token-level record, read from the CoinGecko token endpoint, reports <code>volume_24h_usd</code> of <strong>$62,972.42</strong>. The pool record the audit scores against reports $2.8848.</p>
+  <p><code>liquidity.pools_considered</code> is 3, and the report details only the primary pool, BITMAN / SOL on meteora-damm-v2. So $62,972.42 of trade is attributed to this mint across three pools, and the audit prices the trade against the one holding $0.2784. Where the rest of the volume sits is not in the report. That is not a hidden number; it is a number nobody fetched.</p>
+  <p>The practical consequence is that the depth measurement and the activity measurement describe different markets. A reader who sees "10.36x turnover" and "high volume" is reading two facts about two different pools and might reasonably assume they are the same one.</p>
+
+  <h2>Two prices for the same mint, 35.27 times apart</h2>
+  <div class="card">
+    <table>
+      <tr><th>Field</th><th>Price</th><th>FDV it implies</th></tr>
+      <tr><td><code>subject.price_usd</code></td><td>$0.0000129342</td><td>$12,934.17</td></tr>
+      <tr><td><code>liquidity.primary_pool.price_usd</code></td><td>$0.0000003667</td><td>$366.70</td></tr>
+    </table>
+    <p class="muted">Both are price times the same supply, 999,994,794.389452 tokens, which is why the ratio of the two FDVs is identical to the ratio of the two prices: 35.272.</p>
+  </div>
+  <p>The report does not say which of the two is right, and neither field carries an error. One plausible reading is that the token endpoint is quoting a pool that still holds a price while the primary pool has collapsed to dust; another is that one of the feeds is stale. What can be stated without guessing is that the FDV of this token is $12,934.17 or $366.70 depending on which line you read, and the difference is a factor of 35.27. Any relative-depth calculation built on FDV would inherit that spread, which is one reason the depth check below is unknown rather than failed.</p>
+
+  <h2>Where the 35.0 actually comes from</h2>
+  <p>The published score is 35.0 and it is not a cap. The report's <code>cap_note</code> says "Score capped at 55 because critical inputs are unverified: depth_vs_mcap", but 35.0 sits well under 55, so the ceiling never bound. The arithmetic behind 35.0 is simpler and worth stating plainly.</p>
+  <div class="card">
+    <p>The nine checks carry weights that sum to 1.00. Two of them came back unknown (liquidity against market cap, 0.14, and circulating supply against FDV, 0.06), and unknown checks are dropped from the denominator rather than scored as zero. That leaves 0.80 of weight in play. The three passes are volume against liquidity (0.10), mint and freeze authority (0.13) and token program extensions (0.05), which totals 0.28.</p>
+    <p><strong>0.28 / 0.80 = 0.350, published as 35.0.</strong></p>
+  </div>
+  <p>So the number is the share of the measurable weight that passed. The two passes that carry the most weight here are cheap for any token to earn: revoked authorities, and an <code>spl-token-2022</code> mint whose only extensions are <code>metadataPointer</code> and <code>tokenMetadata</code>. Neither says anything about whether the token can be sold at a price. The third pass is the dust ratio described above.</p>
+  <p>Four checks failed at zero: liquidity, concentration, pool age and price impact. Those are the four that describe tradability.</p>
+
+  <h2>The 80.05% account is not the pool vault</h2>
+  <p>This report names its largest accounts with an address and a kind, and the kind for all ten is <code>wallet</code>. <code>pool_share_pct</code> is 0.0, so no account in the list was identified as program custody, and the largest account's address, <code>7S4NVxim23EshZ1NLq6kF57sQTCwfTwopYvJbSY1r8d4</code>, is not the primary pool address <code>Bc5bN8avmedevH69cD68WGj784w1nEt8BL7NG59ojJBB</code>.</p>
+  <p>The report's own note still leaves room for doubt, and the reserve settles it. That account holds 800,499,796.83 tokens, which is 80.05% of supply. At the pool price those tokens are worth $293.54, and at the token-endpoint price they are worth $10,353.85. The pool's entire reserve, both sides, is $0.2784. A holding worth 1,054 times the pool at the low price, or 37,190 times at the high one, cannot be that pool's inventory.</p>
+  <p>What the report does not establish is who owns the address, or whether the tokens are locked anywhere off chain. Concentration is a statement about custody, and this one is measured, not inferred.</p>
+  <div class="card">
+    <table>
+      <tr><th>Account</th><th>Share of supply</th></tr>
+      <tr><td><code>7S4NVxim…1r8d4</code></td><td>80.05%</td></tr>
+      <tr><td><code>EhggJ4ug…5WV5i</code></td><td>9.51%</td></tr>
+      <tr><td><code>BSvDkFGC…c7DSA</code></td><td>5.33%</td></tr>
+      <tr><td>seven further wallets</td><td>0.81% between them</td></tr>
+      <tr><td>Total, ten largest</td><td>95.71%</td></tr>
+    </table>
+  </div>
+
+  <h2>All nine checks, as recorded</h2>
+  <div class="card">
+    <table>
+      <tr><th>Check</th><th>Status</th><th>Measurement</th></tr>
+      <tr><td>Trading liquidity</td><td>fail</td><td>$0.2784 against a $25,000 floor</td></tr>
+      <tr><td>Liquidity against market cap</td><td>unknown</td><td>no market cap published</td></tr>
+      <tr><td>Volume against liquidity</td><td>pass</td><td>10.36x, inside the band</td></tr>
+      <tr><td>Holder concentration</td><td>fail</td><td>95.71% top-10, against a 60% ceiling</td></tr>
+      <tr><td>Mint and freeze authority</td><td>pass</td><td>both revoked</td></tr>
+      <tr><td>Pool age</td><td>fail</td><td>0.5 h against a 72 h floor</td></tr>
+      <tr><td>Price impact, $1,000 sell</td><td>fail</td><td>99.97% estimated, constant product x*y=k against half the reserve</td></tr>
+      <tr><td>Token program extensions</td><td>pass</td><td>metadataPointer, tokenMetadata only</td></tr>
+      <tr><td>Circulating supply against FDV</td><td>unknown</td><td>no market cap published</td></tr>
+    </table>
+  </div>
+  <p>The impact figure is an estimate from the reserve, not an observation of a fill. The report's detail line rounds it to "about 100.0%", which is the honest rendering of a $1,000 order against $0.2784 of depth.</p>
+
+  <h2>What could not be measured</h2>
+  <ul>
+    <li><strong>Liquidity against market cap, unknown.</strong> CoinGecko returned HTTP 404 <code>coin not found</code> for this mint, so <code>market_cap_usd</code> is null and $0.2784 has no denominator. This is the critical unknown that produced the 55 cap note above, even though the score never reached it.</li>
+    <li><strong>Circulating supply against FDV, unknown.</strong> Same missing market cap. The report carries a FDV of $12,934.17 from the token endpoint while its own pool record implies $366.70, and it does not reconcile the two.</li>
+    <li><strong>Holder count, not published.</strong> <code>holder_count</code> is null. The ten largest accounts are listed and sum to 95.7075%, which matches the reported 95.71%, but how many accounts exist in total is not in the report, so 95.71% cannot be turned into "N people hold the rest".</li>
+    <li><strong>The location of the other $62,969.53 of 24h volume.</strong> Three pools were counted. One was described. The report gives no per-pool breakdown, so the pool carrying most of the trade cannot be named, and neither its depth nor its age is known.</li>
+    <li><strong>Which price is the real one.</strong> The report contains two, 35.27x apart, and states no preference. Every FDV-derived conclusion is conditional on that choice.</li>
+  </ul>
+
+  <h2>What this audit does not say</h2>
+  <p>It does not say the 60 swaps were wash trades. It has no per-wallet trade data, so it cannot tell a bot from a buyer. It does not say the 80.05% holder intends to sell, and it does not say the token is a fraud.</p>
+  <p>It does say that at 14:28:32Z on 3 December 2026, the pool the score is computed from held $0.2784, was half an hour old, had moved $2.8848 across 60 swaps, would give up 99.97% of its price on a $1,000 sell, and sat under a supply where ten wallets hold 95.71%. A score of 35.0 on that evidence is not a soft verdict. It is what 28% of the weighted checks reporting pass looks like when the other 72% is missing or failing.</p>
+
+  <h2>The practical line</h2>
+  <div class="card">
+    <p>Four conditions, and this token meets one: <strong>72 hours of pool age</strong> (0.5 h), <strong>$25,000 of pooled depth</strong> ($0.2784), <strong>a published market cap</strong> (none), <strong>authorities revoked</strong> (met). A fifth is worth adding after this audit: know which pool the volume you are looking at belongs to, because here the two figures differ by four orders of magnitude.</p>
+    <p class="muted">Token page: <a href="https://a1lololoh79-bot.github.io/mintscope/t/5WL6dtxdH7MB2h9nwfrNCx34JkatvoM7ghvK3pMcUuPy.html">BITMAN audit</a>. Full report with source hashes: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/BITMAN.json">docs/data/BITMAN.json</a>. Method: <a href="https://github.com/a1lololoh79-bot/mintscope">MintScope</a>, nine checks, every figure tied to a ledger entry. <a href="https://youtu.be/yInikqJU4OY">Demo</a>.</p>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
+    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    It costs you nothing extra, and it supports the work behind these pages.</p>
+    <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
+    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
+    endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
+  </div>
+
+  <footer>
+    <p>Audit run 2026-12-03T14:28:32Z; pool created 2026-12-03T13:56:01Z; sources fetched 2026-12-03T14:28:31Z to 14:28:32Z. Figures are a snapshot and change every block, re-run before acting. Not investment advice.</p>
+  </footer>
+</div>
+</body>
+</html>
