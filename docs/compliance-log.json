@@ -17787,6 +17787,22 @@
         }
       ],
       "verdict": "pass"
+    },
+    {
+      "reviewed_at": "2026-12-03T18:51:57.228958Z",
+      "rules_version": "2026-12-02.1",
+      "pages": [
+        {
+          "page": "docs/blog/bitman-28-cents-pooled-liquidity.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        }
+      ],
+      "verdict": "pass"
     }
   ]
 }
