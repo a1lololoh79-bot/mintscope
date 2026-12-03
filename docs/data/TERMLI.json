@@ -1,6 +1,6 @@
 {
   "software": "MintScope 1.0",
-  "generated_at": "2026-12-03T11:17:44Z",
+  "generated_at": "2026-12-03T11:19:44Z",
   "mint": "5FGVHiRtr8Ry7ut9rkgiJ33sJ2m49P6ybJqSkP9ypump",
   "subject": {
     "symbol": "TERMLI",
@@ -32,7 +32,7 @@
         "ui_amount": 1000000000.0
       }
     ],
-    "holder_count": 0,
+    "holder_count": null,
     "concentration_source": "solana-rpc",
     "largest_accounts": [
       {
@@ -64,7 +64,7 @@
     "pools_considered": 1,
     "reserve_usd": 1432.3398,
     "volume_24h_usd": 35.7215639113,
-    "pool_age_hours": 14.0
+    "pool_age_hours": 14.1
   },
   "findings": [
     {
@@ -157,10 +157,10 @@
       "weight": 0.08,
       "status": "fail",
       "score": 0.0,
-      "detail": "The main pool is 14.0h old, well inside the 72h floor; there is no history to judge.",
+      "detail": "The main pool is 14.1h old, well inside the 72h floor; there is no history to judge.",
       "inputs": {
         "pool_created_at": "2026-12-02T21:15:17Z",
-        "age_hours": 14.0,
+        "age_hours": 14.1,
         "floor_hours": 72.0
       },
       "sources": [
@@ -241,11 +241,9 @@
       "unknown": 3
     },
     "provenance": {
-      "grade": "B",
-      "third_party": [
-        "rugcheck"
-      ],
-      "meaning": "At least one check depends on a third-party reading rather than a fetch MintScope performed itself."
+      "grade": "A",
+      "third_party": [],
+      "meaning": "Every check below is derived from fetches MintScope performed itself."
     }
   },
   "notes": [
@@ -257,7 +255,7 @@
       "id": "s1",
       "kind": "coingecko",
       "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/5FGVHiRtr8Ry7ut9rkgiJ33sJ2m49P6ybJqSkP9ypump",
-      "fetched_at": "2026-12-03T11:17:42Z",
+      "fetched_at": "2026-12-03T11:19:43Z",
       "status": 200,
       "body_sha256": "24181a7104cb3038",
       "note": "onchain token overview"
@@ -266,7 +264,7 @@
       "id": "s2",
       "kind": "coingecko",
       "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/5FGVHiRtr8Ry7ut9rkgiJ33sJ2m49P6ybJqSkP9ypump/pools?page=1&sort=h24_volume_usd_desc",
-      "fetched_at": "2026-12-03T11:17:42Z",
+      "fetched_at": "2026-12-03T11:19:43Z",
       "status": 200,
       "body_sha256": "65dffe0dfb71efe7",
       "note": "pools by 24h volume"
@@ -275,46 +273,37 @@
       "id": "s3",
       "kind": "solana-rpc",
       "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
-      "fetched_at": "2026-12-03T11:17:42Z",
+      "fetched_at": "2026-12-03T11:19:44Z",
       "status": 200,
-      "body_sha256": "51cd823eaf47506c",
+      "body_sha256": "1c9e31f0bee3457e",
       "note": "getAccountInfo"
     },
     {
       "id": "s4",
       "kind": "solana-rpc",
       "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
-      "fetched_at": "2026-12-03T11:17:42Z",
+      "fetched_at": "2026-12-03T11:19:44Z",
       "status": 200,
-      "body_sha256": "321dd43b7c54a664",
+      "body_sha256": "f14fca3ef9f421cb",
       "note": "getTokenLargestAccounts"
     },
     {
       "id": "s5",
       "kind": "solana-rpc",
       "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
-      "fetched_at": "2026-12-03T11:17:43Z",
+      "fetched_at": "2026-12-03T11:19:44Z",
       "status": 200,
-      "body_sha256": "044cd1a18884bae5",
+      "body_sha256": "a60527516be09bea",
       "note": "getMultipleAccounts"
     },
     {
       "id": "s6",
       "kind": "solana-rpc",
       "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
-      "fetched_at": "2026-12-03T11:17:43Z",
+      "fetched_at": "2026-12-03T11:19:44Z",
       "status": 200,
-      "body_sha256": "f5fd0f3d2bf2ebdf",
+      "body_sha256": "00827bf3a8f4ffd1",
       "note": "getMultipleAccounts"
-    },
-    {
-      "id": "s7",
-      "kind": "rugcheck",
-      "url": "https://api.rugcheck.xyz/v1/tokens/5FGVHiRtr8Ry7ut9rkgiJ33sJ2m49P6ybJqSkP9ypump/report",
-      "fetched_at": "2026-12-03T11:17:44Z",
-      "status": 200,
-      "body_sha256": "0abe2246fdd7064f",
-      "note": "holder fallback report (cached 6h)"
     }
   ]
 }

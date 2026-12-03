@@ -1,15 +1,15 @@
 # Trade Memes (™) - MintScope audit
 
 Mint `Dj8csEZQ1SgzFN75AS49PdRtZQJhSsCNdevUJJpspump`  
-Generated 2026-12-03T11:18:07Z by MintScope 1.0
+Generated 2026-12-03T11:19:42Z by MintScope 1.0
 
-## Verdict: EXTREME RISK - 35.0/100
+## Verdict: HIGH RISK - 43.8/100
 
-The measurable factors are bad or unknown. There is no evidence here that supports trading it.
+Multiple factors are weak or unverifiable. Treat the token as speculative.
 
-> Score capped at 55 because critical inputs are unverified: depth_vs_mcap
+> Score capped at 55 because critical inputs are unverified: depth_vs_mcap, concentration
 
-Checks: 3 pass, 0 warn, 4 fail, 2 unverified.
+Checks: 3 pass, 0 warn, 3 fail, 3 unverified.
 
 ## Headline numbers
 
@@ -21,8 +21,8 @@ Checks: 3 pass, 0 warn, 4 fail, 2 unverified.
 | 24h volume | $709.3673 | CoinGecko onchain pools |
 | Pooled liquidity | $1,771 | CoinGecko onchain pools |
 | Pool age | 17.3 h | CoinGecko onchain pools |
-| Top-10 holder share | 100.00% | solana-rpc |
-| Holder accounts | 1 | solana-rpc |
+| Top-10 holder share | not published | solana-rpc |
+| Holder accounts | not published | solana-rpc |
 | Mint authority | revoked | Solana RPC |
 | Freeze authority | revoked | Solana RPC |
 
@@ -52,11 +52,9 @@ Inputs used: `volume_24h_usd=709.3673119668`, `liquidity_usd=1771.346`, `volume_
 
 Sources: s2
 
-### [FAIL] Holder concentration (weight 0.16)
+### [UNKNOWN] Holder concentration (weight 0.16)
 
-The ten largest accounts hold 100.0% of supply; a single seller can clear the book.
-
-Inputs used: `top10_share_pct=100.0`, `ceiling_pct=60.0`
+Largest-account balances could not be read from the chain, so concentration is unverified.
 
 Sources: s3, s4, s5, s6
 
@@ -104,18 +102,16 @@ Sources: s1
 
 - CoinGecko market data unavailable: HTTP 404: {"error":"coin not found"}
 - All 1 largest accounts are program custody (100.00% of supply), so wallet concentration cannot be measured yet.
-- Holder concentration read from the RugCheck public report (source s7) because the free Solana RPC endpoints refused getTokenLargestAccounts. It is a third-party reading, labelled as such.
 
 ## Source ledger
 
 | id | kind | url | status | fetched_at | body sha256 (16) |
 |---|---|---|---|---|---|
-| s1 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/Dj8csEZQ1SgzFN75AS49PdRtZQJhSsCNdevUJJpspump | 200 | 2026-12-03T11:18:05Z | `59b0cb62f0beb068` |
-| s2 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/Dj8csEZQ1SgzFN75AS49PdRtZQJhSsCNdevUJJpspump/pools?page=1&sort=h24_volume_usd_desc | 200 | 2026-12-03T11:18:06Z | `a4fb693b1cf7cdd3` |
-| s3 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:18:06Z | `f38730b122afa70d` |
-| s4 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:18:06Z | `60e251caf327b4a5` |
-| s5 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:18:06Z | `a5c13916e2e15927` |
-| s6 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:18:06Z | `f0d974dbc27aed9a` |
-| s7 | rugcheck | https://api.rugcheck.xyz/v1/tokens/Dj8csEZQ1SgzFN75AS49PdRtZQJhSsCNdevUJJpspump/report | 200 | 2026-12-03T11:18:07Z | `936cb7c79abdf442` |
+| s1 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/Dj8csEZQ1SgzFN75AS49PdRtZQJhSsCNdevUJJpspump | 200 | 2026-12-03T11:19:41Z | `59b0cb62f0beb068` |
+| s2 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/Dj8csEZQ1SgzFN75AS49PdRtZQJhSsCNdevUJJpspump/pools?page=1&sort=h24_volume_usd_desc | 200 | 2026-12-03T11:19:41Z | `a4fb693b1cf7cdd3` |
+| s3 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:19:41Z | `fe39b06eba4af4f6` |
+| s4 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:19:41Z | `24e71ac8511ae205` |
+| s5 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:19:41Z | `f4ebb1ab2ed80624` |
+| s6 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:19:42Z | `0dff150d2da5b952` |
 
 _Every figure above comes from the fetches in this table. Where a source published nothing, the report says "not published" instead of estimating. This is a data verdict, not investment advice._

@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>$MRMMM audit - 28.1/100 extreme risk - MintScope</title>
-<meta name="description" content="MintScope audit of $MRMMM: 28.1/100 extreme risk, with every figure traced to the fetch that produced it.">
+<title>$MRMMM audit - 36.1/100 extreme risk - MintScope</title>
+<meta name="description" content="MintScope audit of $MRMMM: 36.1/100 extreme risk, with every figure traced to the fetch that produced it.">
 <style>
   :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9;
           --fail:#c0392b; --warn:#b9770e; --pass:#1e8449; --unk:#7f8c8d; }
@@ -26,29 +26,29 @@
   .muted { color:var(--muted); font-size:13px; }
   input { width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:10px; font-size:15px; }
 </style></head><body><div class="wrap">
-<p class="muted"><a href="https://a1lololoh79-bot.github.io/mintscope/tokens.html">all audited tokens</a> &middot; audited 2026-12-03T07:22:46Z</p>
+<p class="muted"><a href="https://a1lololoh79-bot.github.io/mintscope/tokens.html">all audited tokens</a> &middot; audited 2026-12-03T11:16:38Z</p>
 <h1>$MRMMM <span class="muted" style="font-size:15px">$MRMMM-🎠</span></h1>
 <div class="card"><div class="hero">
-  <div class="score fail">28.1</div><div class="muted">out of 100</div>
+  <div class="score fail">36.1</div><div class="muted">out of 100</div>
   <div class="verdict fail">extreme risk</div>
   <div class="verdict" title="Every check below is derived from fetches MintScope performed itself.">provenance A</div>
-  <div class="muted">2 pass &middot; 1 warn &middot;
-     4 fail &middot; 2 unverified</div>
+  <div class="muted">2 pass &middot; 2 warn &middot;
+     3 fail &middot; 2 unverified</div>
 </div>
 <p style="margin-bottom:0">The measurable factors are bad or unknown. There is no evidence here that supports trading it.</p></div>
 
 <div class="card"><table>
 <tr><th>price</th><th>market cap</th><th>24h volume</th><th>pooled liquidity</th><th>pool age</th><th>holders</th></tr>
 <tr><td>$0.0000000646</td><td>not measured</td>
-<td>$963.38</td><td>$32.17</td>
-<td>8.0 h</td>
+<td>$963.38</td><td>$30.73</td>
+<td>11.9 h</td>
 <td>not measured</td></tr>
 </table></div>
 
 <h2>The nine checks</h2>
 <div class="card"><table>
 <tr><th>status</th><th>check</th><th>weight</th><th>inputs</th></tr>
-<tr><td class='st fail'>fail</td><td>Trading liquidity<div class='muted'>$32 of pooled liquidity is far below the $25,000 floor; ordinary sells will move the price.</div></td><td>0.20</td><td class='muted'><code>liquidity_usd=32.1702</code> <code>floor_usd=25000.0</code></td></tr><tr><td class='st unknown'>unknown</td><td>Liquidity against market cap<div class='muted'>Liquidity or market cap missing, so relative depth cannot be computed.</div></td><td>0.14</td><td class='muted'><code>liquidity_usd=32.1702</code> <code>market_cap_usd=None</code></td></tr><tr><td class='st warn'>warn</td><td>Volume against liquidity<div class='muted'>24h volume is 29.9x the pooled liquidity, a level that often means wash or incentive-driven churn rather than steady demand.</div></td><td>0.10</td><td class='muted'><code>volume_24h_usd=963.3756942309</code> <code>liquidity_usd=32.1702</code> <code>volume_to_liquidity=29.946</code></td></tr><tr><td class='st fail'>fail</td><td>Holder concentration<div class='muted'>The ten largest accounts hold 100.0% of supply; a single seller can clear the book.</div></td><td>0.16</td><td class='muted'><code>top10_share_pct=100.0</code> <code>ceiling_pct=60.0</code></td></tr><tr><td class='st pass'>pass</td><td>Mint and freeze authority<div class='muted'>Mint and freeze authorities are both revoked.</div></td><td>0.13</td><td class='muted'><code>mint_authority=None</code> <code>freeze_authority=None</code></td></tr><tr><td class='st fail'>fail</td><td>Pool age<div class='muted'>The main pool is 8.0h old, well inside the 72h floor; there is no history to judge.</div></td><td>0.08</td><td class='muted'><code>pool_created_at=2026-12-02T23:21:42Z</code> <code>age_hours=8.0</code> <code>floor_hours=72.0</code></td></tr><tr><td class='st fail'>fail</td><td>Price impact on a probe trade<div class='muted'>A $1,000 sell would move the price about 96.9% (estimate).</div></td><td>0.08</td><td class='muted'><code>trade_usd=1000.0</code> <code>liquidity_usd=32.1702</code> <code>estimated_impact_pct=96.88</code> <code>method=constant product, x*y=k, one-sided trade against half the pool reserve</code></td></tr><tr><td class='st pass'>pass</td><td>Token program extensions<div class='muted'>Token-2022 extensions present but none of the transfer-altering kinds: metadataPointer, tokenMetadata</div></td><td>0.05</td><td class='muted'><code>program=spl-token-2022</code> <code>extensions=['metadataPointer', 'tokenMetadata']</code></td></tr><tr><td class='st unknown'>unknown</td><td>Circulating supply against FDV<div class='muted'>Market cap or FDV missing, so the unlocked share cannot be computed.</div></td><td>0.06</td><td class='muted'><code>market_cap_usd=None</code> <code>fdv_usd=129.1349382173</code></td></tr>
+<tr><td class='st fail'>fail</td><td>Trading liquidity<div class='muted'>$31 of pooled liquidity is far below the $25,000 floor; ordinary sells will move the price.</div></td><td>0.20</td><td class='muted'><code>liquidity_usd=30.7318</code> <code>floor_usd=25000.0</code></td></tr><tr><td class='st unknown'>unknown</td><td>Liquidity against market cap<div class='muted'>Liquidity or market cap missing, so relative depth cannot be computed.</div></td><td>0.14</td><td class='muted'><code>liquidity_usd=30.7318</code> <code>market_cap_usd=None</code></td></tr><tr><td class='st warn'>warn</td><td>Volume against liquidity<div class='muted'>24h volume is 31.3x the pooled liquidity, a level that often means wash or incentive-driven churn rather than steady demand.</div></td><td>0.10</td><td class='muted'><code>volume_24h_usd=963.3756942309</code> <code>liquidity_usd=30.7318</code> <code>volume_to_liquidity=31.348</code></td></tr><tr><td class='st warn'>warn</td><td>Holder concentration<div class='muted'>The ten largest accounts hold 63.6%, above the 60% ceiling.</div></td><td>0.16</td><td class='muted'><code>top10_share_pct=63.64</code> <code>ceiling_pct=60.0</code></td></tr><tr><td class='st pass'>pass</td><td>Mint and freeze authority<div class='muted'>Mint and freeze authorities are both revoked.</div></td><td>0.13</td><td class='muted'><code>mint_authority=None</code> <code>freeze_authority=None</code></td></tr><tr><td class='st fail'>fail</td><td>Pool age<div class='muted'>The main pool is 11.9h old, well inside the 72h floor; there is no history to judge.</div></td><td>0.08</td><td class='muted'><code>pool_created_at=2026-12-02T23:21:42Z</code> <code>age_hours=11.9</code> <code>floor_hours=72.0</code></td></tr><tr><td class='st fail'>fail</td><td>Price impact on a probe trade<div class='muted'>A $1,000 sell would move the price about 97.0% (estimate).</div></td><td>0.08</td><td class='muted'><code>trade_usd=1000.0</code> <code>liquidity_usd=30.7318</code> <code>estimated_impact_pct=97.02</code> <code>method=constant product, x*y=k, one-sided trade against half the pool reserve</code></td></tr><tr><td class='st pass'>pass</td><td>Token program extensions<div class='muted'>Token-2022 extensions present but none of the transfer-altering kinds: metadataPointer, tokenMetadata</div></td><td>0.05</td><td class='muted'><code>program=spl-token-2022</code> <code>extensions=['metadataPointer', 'tokenMetadata']</code></td></tr><tr><td class='st unknown'>unknown</td><td>Circulating supply against FDV<div class='muted'>Market cap or FDV missing, so the unlocked share cannot be computed.</div></td><td>0.06</td><td class='muted'><code>market_cap_usd=None</code> <code>fdv_usd=129.1349382173</code></td></tr>
 </table></div>
 
 <h2>What this audit could not read</h2><div class='card'><ul><li><strong>Liquidity against market cap</strong> - Liquidity or market cap missing, so relative depth cannot be computed.</li><li><strong>Circulating supply against FDV</strong> - Market cap or FDV missing, so the unlocked share cannot be computed.</li></ul><p class='muted'>Score capped at 55 because critical inputs are unverified: depth_vs_mcap</p></div>
@@ -77,6 +77,6 @@ This is the difference between a score and a claim: you can re-fetch any row and
     directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
   </div>
 <p class="muted">Mint <code>EtVwKEuESA4XhXYFsiwPFBdmeSU7t6M6Vs52TYQMpump</code>. Generated by MintScope 1.0
-on 2026-12-03T07:22:46Z. On-chain data changes every block - re-run before acting.
+on 2026-12-03T11:16:38Z. On-chain data changes every block - re-run before acting.
 Not investment advice.</p>
 </div></body></html>

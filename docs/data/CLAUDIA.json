@@ -1,6 +1,6 @@
 {
   "software": "MintScope 1.0",
-  "generated_at": "2026-12-03T11:16:27Z",
+  "generated_at": "2026-12-03T11:19:47Z",
   "mint": "DiqkpHF5vPeKkxNNX1tDeufzfRaiXRetJ12Y6KYVZ7L2",
   "subject": {
     "symbol": "CLAUDIA",
@@ -21,7 +21,7 @@
       "metadataPointer",
       "tokenMetadata"
     ],
-    "top10_share_pct": 100.0,
+    "top10_share_pct": null,
     "top10_raw_pct": 100.0,
     "pool_share_pct": 100.0,
     "holder_breakdown": [
@@ -32,7 +32,7 @@
         "ui_amount": 1000000000.0
       }
     ],
-    "holder_count": 1,
+    "holder_count": null,
     "concentration_source": "solana-rpc",
     "largest_accounts": [
       {
@@ -64,7 +64,7 @@
     "pools_considered": 1,
     "reserve_usd": 1434.9442,
     "volume_24h_usd": 7.1221621773,
-    "pool_age_hours": 17.2
+    "pool_age_hours": 17.3
   },
   "findings": [
     {
@@ -120,13 +120,10 @@
       "id": "concentration",
       "title": "Holder concentration",
       "weight": 0.16,
-      "status": "fail",
-      "score": 0.0,
-      "detail": "The ten largest accounts hold 100.0% of supply; a single seller can clear the book.",
-      "inputs": {
-        "top10_share_pct": 100.0,
-        "ceiling_pct": 60.0
-      },
+      "status": "unknown",
+      "score": null,
+      "detail": "Largest-account balances could not be read from the chain, so concentration is unverified.",
+      "inputs": {},
       "sources": [
         "s3",
         "s4",
@@ -160,10 +157,10 @@
       "weight": 0.08,
       "status": "fail",
       "score": 0.0,
-      "detail": "The main pool is 17.2h old, well inside the 72h floor; there is no history to judge.",
+      "detail": "The main pool is 17.3h old, well inside the 72h floor; there is no history to judge.",
       "inputs": {
         "pool_created_at": "2026-12-02T18:02:47Z",
-        "age_hours": 17.2,
+        "age_hours": 17.3,
         "floor_hours": 72.0
       },
       "sources": [
@@ -230,39 +227,35 @@
   ],
   "summary": {
     "critical_weak": [
-      "liquidity",
-      "concentration"
+      "liquidity"
     ],
-    "score": 22.5,
-    "raw_score": 22.5,
+    "score": 28.1,
+    "raw_score": 28.1,
     "verdict": "extreme risk",
     "advice": "The measurable factors are bad or unknown. There is no evidence here that supports trading it.",
-    "cap_note": "Score capped at 55 because critical inputs are unverified: depth_vs_mcap",
+    "cap_note": "Score capped at 55 because critical inputs are unverified: depth_vs_mcap, concentration",
     "counts": {
       "pass": 2,
       "warn": 0,
-      "fail": 5,
-      "unknown": 2
+      "fail": 4,
+      "unknown": 3
     },
     "provenance": {
-      "grade": "B",
-      "third_party": [
-        "rugcheck"
-      ],
-      "meaning": "At least one check depends on a third-party reading rather than a fetch MintScope performed itself."
+      "grade": "A",
+      "third_party": [],
+      "meaning": "Every check below is derived from fetches MintScope performed itself."
     }
   },
   "notes": [
     "CoinGecko market data unavailable: HTTP 404: {\"error\":\"coin not found\"}",
-    "All 1 largest accounts are program custody (100.00% of supply), so wallet concentration cannot be measured yet.",
-    "Holder concentration read from the RugCheck public report (source s7) because the free Solana RPC endpoints refused getTokenLargestAccounts. It is a third-party reading, labelled as such."
+    "All 1 largest accounts are program custody (100.00% of supply), so wallet concentration cannot be measured yet."
   ],
   "sources": [
     {
       "id": "s1",
       "kind": "coingecko",
       "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DiqkpHF5vPeKkxNNX1tDeufzfRaiXRetJ12Y6KYVZ7L2",
-      "fetched_at": "2026-12-03T11:16:25Z",
+      "fetched_at": "2026-12-03T11:19:46Z",
       "status": 200,
       "body_sha256": "7ad014207eeb466c",
       "note": "onchain token overview"
@@ -271,7 +264,7 @@
       "id": "s2",
       "kind": "coingecko",
       "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DiqkpHF5vPeKkxNNX1tDeufzfRaiXRetJ12Y6KYVZ7L2/pools?page=1&sort=h24_volume_usd_desc",
-      "fetched_at": "2026-12-03T11:16:26Z",
+      "fetched_at": "2026-12-03T11:19:46Z",
       "status": 200,
       "body_sha256": "c36b617591bb703e",
       "note": "pools by 24h volume"
@@ -280,46 +273,37 @@
       "id": "s3",
       "kind": "solana-rpc",
       "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
-      "fetched_at": "2026-12-03T11:16:26Z",
+      "fetched_at": "2026-12-03T11:19:46Z",
       "status": 200,
-      "body_sha256": "c1eaf0202b0ad0e5",
+      "body_sha256": "7adb494a06625af4",
       "note": "getAccountInfo"
     },
     {
       "id": "s4",
       "kind": "solana-rpc",
       "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
-      "fetched_at": "2026-12-03T11:16:26Z",
+      "fetched_at": "2026-12-03T11:19:47Z",
       "status": 200,
-      "body_sha256": "a93bfe55c4da7673",
+      "body_sha256": "88efd89654ceb832",
       "note": "getTokenLargestAccounts"
     },
     {
       "id": "s5",
       "kind": "solana-rpc",
       "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
-      "fetched_at": "2026-12-03T11:16:26Z",
+      "fetched_at": "2026-12-03T11:19:47Z",
       "status": 200,
-      "body_sha256": "c16b26b53a83a745",
+      "body_sha256": "df9c5c4324869932",
       "note": "getMultipleAccounts"
     },
     {
       "id": "s6",
       "kind": "solana-rpc",
       "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
-      "fetched_at": "2026-12-03T11:16:27Z",
+      "fetched_at": "2026-12-03T11:19:47Z",
       "status": 200,
-      "body_sha256": "2722ec93990b6aa9",
+      "body_sha256": "79baf06dd213b933",
       "note": "getMultipleAccounts"
-    },
-    {
-      "id": "s7",
-      "kind": "rugcheck",
-      "url": "https://api.rugcheck.xyz/v1/tokens/DiqkpHF5vPeKkxNNX1tDeufzfRaiXRetJ12Y6KYVZ7L2/report",
-      "fetched_at": "2026-12-03T11:16:27Z",
-      "status": 200,
-      "body_sha256": "92aeda1649772680",
-      "note": "holder fallback report (cached 6h)"
     }
   ]
 }

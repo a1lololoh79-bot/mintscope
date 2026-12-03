@@ -1,7 +1,7 @@
 # Termli (TERMLI) - MintScope audit
 
 Mint `5FGVHiRtr8Ry7ut9rkgiJ33sJ2m49P6ybJqSkP9ypump`  
-Generated 2026-12-03T11:17:44Z by MintScope 1.0
+Generated 2026-12-03T11:19:44Z by MintScope 1.0
 
 ## Verdict: HIGH RISK - 43.8/100
 
@@ -20,9 +20,9 @@ Checks: 3 pass, 0 warn, 3 fail, 3 unverified.
 | FDV | $2,022 | CoinGecko market data |
 | 24h volume | $35.7216 | CoinGecko onchain pools |
 | Pooled liquidity | $1,432 | CoinGecko onchain pools |
-| Pool age | 14.0 h | CoinGecko onchain pools |
+| Pool age | 14.1 h | CoinGecko onchain pools |
 | Top-10 holder share | not published | solana-rpc |
-| Holder accounts | 0 | solana-rpc |
+| Holder accounts | not published | solana-rpc |
 | Mint authority | revoked | Solana RPC |
 | Freeze authority | revoked | Solana RPC |
 
@@ -68,9 +68,9 @@ Sources: s3, s4, s5, s6
 
 ### [FAIL] Pool age (weight 0.08)
 
-The main pool is 14.0h old, well inside the 72h floor; there is no history to judge.
+The main pool is 14.1h old, well inside the 72h floor; there is no history to judge.
 
-Inputs used: `pool_created_at=2026-12-02T21:15:17Z`, `age_hours=14.0`, `floor_hours=72.0`
+Inputs used: `pool_created_at=2026-12-02T21:15:17Z`, `age_hours=14.1`, `floor_hours=72.0`
 
 Sources: s2
 
@@ -107,12 +107,11 @@ Sources: s1
 
 | id | kind | url | status | fetched_at | body sha256 (16) |
 |---|---|---|---|---|---|
-| s1 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/5FGVHiRtr8Ry7ut9rkgiJ33sJ2m49P6ybJqSkP9ypump | 200 | 2026-12-03T11:17:42Z | `24181a7104cb3038` |
-| s2 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/5FGVHiRtr8Ry7ut9rkgiJ33sJ2m49P6ybJqSkP9ypump/pools?page=1&sort=h24_volume_usd_desc | 200 | 2026-12-03T11:17:42Z | `65dffe0dfb71efe7` |
-| s3 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:17:42Z | `51cd823eaf47506c` |
-| s4 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:17:42Z | `321dd43b7c54a664` |
-| s5 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:17:43Z | `044cd1a18884bae5` |
-| s6 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:17:43Z | `f5fd0f3d2bf2ebdf` |
-| s7 | rugcheck | https://api.rugcheck.xyz/v1/tokens/5FGVHiRtr8Ry7ut9rkgiJ33sJ2m49P6ybJqSkP9ypump/report | 200 | 2026-12-03T11:17:44Z | `0abe2246fdd7064f` |
+| s1 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/5FGVHiRtr8Ry7ut9rkgiJ33sJ2m49P6ybJqSkP9ypump | 200 | 2026-12-03T11:19:43Z | `24181a7104cb3038` |
+| s2 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/5FGVHiRtr8Ry7ut9rkgiJ33sJ2m49P6ybJqSkP9ypump/pools?page=1&sort=h24_volume_usd_desc | 200 | 2026-12-03T11:19:43Z | `65dffe0dfb71efe7` |
+| s3 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:19:44Z | `1c9e31f0bee3457e` |
+| s4 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:19:44Z | `f14fca3ef9f421cb` |
+| s5 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:19:44Z | `a60527516be09bea` |
+| s6 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:19:44Z | `00827bf3a8f4ffd1` |
 
 _Every figure above comes from the fetches in this table. Where a source published nothing, the report says "not published" instead of estimating. This is a data verdict, not investment advice._

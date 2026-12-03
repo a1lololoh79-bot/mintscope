@@ -117,10 +117,13 @@ def audit(mint: str, with_onchain: bool = True) -> dict[str, Any]:
         except (TypeError, ValueError, ZeroDivisionError):
             top10_pct = None
 
-    # Fallback: free RPC endpoints refuse getTokenLargestAccounts, so when the
-    # chain read returns nothing, use RugCheck's public report and label it.
+    # Fallback: free RPC endpoints refuse getTokenLargestAccounts, so when the chain
+    # read returns nothing at all, use RugCheck and label it. It must NOT fire when the
+    # chain read worked and simply found no wallet holders: borrowing a number there
+    # would put the pool's own custody back into the score as if it were concentration.
     holder_fallback = None
-    if top10_pct is None:
+    chain_holders_read = bool(holder_rows)
+    if top10_pct is None and not chain_holders_read:
         from .rugcheck import holder_summary
         holder_fallback = holder_summary(mint, ledger)
         if holder_fallback and holder_fallback.get("top10_share_pct") is not None:
