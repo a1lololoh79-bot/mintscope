@@ -1,15 +1,15 @@
 # ULTRAPAID (ULTRA) - MintScope audit
 
 Mint `Y6Ry35PTiUorYxSykoaD1YySS6oJZnfSLP2CSXcpump`  
-Generated 2026-12-03T07:23:41Z by MintScope 1.0
+Generated 2026-12-03T11:17:46Z by MintScope 1.0
 
-## Verdict: EXTREME RISK - 28.1/100
+## Verdict: EXTREME RISK - 38.1/100
 
 The measurable factors are bad or unknown. There is no evidence here that supports trading it.
 
 > Score capped at 55 because critical inputs are unverified: depth_vs_mcap
 
-Checks: 2 pass, 1 warn, 4 fail, 2 unverified.
+Checks: 3 pass, 1 warn, 3 fail, 2 unverified.
 
 ## Headline numbers
 
@@ -19,9 +19,9 @@ Checks: 2 pass, 1 warn, 4 fail, 2 unverified.
 | Market cap | not published | CoinGecko market data |
 | FDV | $18.8350 | CoinGecko market data |
 | 24h volume | $297.3769 | CoinGecko onchain pools |
-| Pooled liquidity | $7.5015 | CoinGecko onchain pools |
-| Pool age | 5.9 h | CoinGecko onchain pools |
-| Top-10 holder share | 100.00% | solana-rpc |
+| Pooled liquidity | $7.2278 | CoinGecko onchain pools |
+| Pool age | 9.8 h | CoinGecko onchain pools |
+| Top-10 holder share | 49.88% | solana-rpc |
 | Holder accounts | not published | solana-rpc |
 | Mint authority | revoked | Solana RPC |
 | Freeze authority | revoked | Solana RPC |
@@ -30,9 +30,9 @@ Checks: 2 pass, 1 warn, 4 fail, 2 unverified.
 
 ### [FAIL] Trading liquidity (weight 0.20)
 
-$8 of pooled liquidity is far below the $25,000 floor; ordinary sells will move the price.
+$7 of pooled liquidity is far below the $25,000 floor; ordinary sells will move the price.
 
-Inputs used: `liquidity_usd=7.5015`, `floor_usd=25000.0`
+Inputs used: `liquidity_usd=7.2278`, `floor_usd=25000.0`
 
 Sources: s2
 
@@ -40,25 +40,25 @@ Sources: s2
 
 Liquidity or market cap missing, so relative depth cannot be computed.
 
-Inputs used: `liquidity_usd=7.5015`, `market_cap_usd=None`
+Inputs used: `liquidity_usd=7.2278`, `market_cap_usd=None`
 
 Sources: s2
 
 ### [WARN] Volume against liquidity (weight 0.10)
 
-24h volume is 39.6x the pooled liquidity, a level that often means wash or incentive-driven churn rather than steady demand.
+24h volume is 41.1x the pooled liquidity, a level that often means wash or incentive-driven churn rather than steady demand.
 
-Inputs used: `volume_24h_usd=297.3769048125`, `liquidity_usd=7.5015`, `volume_to_liquidity=39.642`
+Inputs used: `volume_24h_usd=297.3769048125`, `liquidity_usd=7.2278`, `volume_to_liquidity=41.143`
 
 Sources: s2
 
-### [FAIL] Holder concentration (weight 0.16)
+### [PASS] Holder concentration (weight 0.16)
 
-The ten largest accounts hold 100.0% of supply; a single seller can clear the book.
+The ten largest accounts hold 49.9% of supply, under the 60% ceiling.
 
-Inputs used: `top10_share_pct=100.0`, `ceiling_pct=60.0`
+Inputs used: `top10_share_pct=49.88`, `ceiling_pct=60.0`
 
-Sources: s3, s4
+Sources: s3, s4, s5, s6
 
 ### [PASS] Mint and freeze authority (weight 0.13)
 
@@ -66,13 +66,13 @@ Mint and freeze authorities are both revoked.
 
 Inputs used: `mint_authority=None`, `freeze_authority=None`
 
-Sources: s3, s4
+Sources: s3, s4, s5, s6
 
 ### [FAIL] Pool age (weight 0.08)
 
-The main pool is 5.9h old, well inside the 72h floor; there is no history to judge.
+The main pool is 9.8h old, well inside the 72h floor; there is no history to judge.
 
-Inputs used: `pool_created_at=2026-12-03T01:30:51Z`, `age_hours=5.9`, `floor_hours=72.0`
+Inputs used: `pool_created_at=2026-12-03T01:30:51Z`, `age_hours=9.8`, `floor_hours=72.0`
 
 Sources: s2
 
@@ -80,7 +80,7 @@ Sources: s2
 
 A $1,000 sell would move the price about 99.3% (estimate).
 
-Inputs used: `trade_usd=1000.0`, `liquidity_usd=7.5015`, `estimated_impact_pct=99.26`, `method=constant product, x*y=k, one-sided trade against half the pool reserve`
+Inputs used: `trade_usd=1000.0`, `liquidity_usd=7.2278`, `estimated_impact_pct=99.28`, `method=constant product, x*y=k, one-sided trade against half the pool reserve`
 
 Sources: s2
 
@@ -90,7 +90,7 @@ Token-2022 extensions present but none of the transfer-altering kinds: metadataP
 
 Inputs used: `program=spl-token-2022`, `extensions=['metadataPointer', 'tokenMetadata']`
 
-Sources: s3, s4
+Sources: s3, s4, s5, s6
 
 ### [UNKNOWN] Circulating supply against FDV (weight 0.06)
 
@@ -103,14 +103,18 @@ Sources: s1
 ## What this audit could not read
 
 - CoinGecko market data unavailable: HTTP 404: {"error":"coin not found"}
+- One wallet holds 49.64% of supply. Pool vaults are often system-owned too, so this may be liquidity custody rather than an insider. Treat it as unconfirmed until the owner is identified.
+- Holder concentration excludes 1 program-held account(s) worth 50.12% of supply (bonding curve or AMM vault), leaving 4 wallet(s) holding 49.88%.
 
 ## Source ledger
 
 | id | kind | url | status | fetched_at | body sha256 (16) |
 |---|---|---|---|---|---|
-| s1 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/Y6Ry35PTiUorYxSykoaD1YySS6oJZnfSLP2CSXcpump | 200 | 2026-12-03T07:23:40Z | `35b0b2ce7ca06f29` |
-| s2 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/Y6Ry35PTiUorYxSykoaD1YySS6oJZnfSLP2CSXcpump/pools?page=1&sort=h24_volume_usd_desc | 200 | 2026-12-03T07:23:41Z | `062eb3bbd637723d` |
-| s3 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T07:23:41Z | `191d135150b4cbd8` |
-| s4 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T07:23:41Z | `a4f86e6ad76fe6da` |
+| s1 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/Y6Ry35PTiUorYxSykoaD1YySS6oJZnfSLP2CSXcpump | 200 | 2026-12-03T11:17:45Z | `35b0b2ce7ca06f29` |
+| s2 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/Y6Ry35PTiUorYxSykoaD1YySS6oJZnfSLP2CSXcpump/pools?page=1&sort=h24_volume_usd_desc | 200 | 2026-12-03T11:17:46Z | `b3738b23cdcd6987` |
+| s3 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:17:46Z | `b6c700bda329f803` |
+| s4 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:17:46Z | `5092bf98a376330b` |
+| s5 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:17:46Z | `290dd81e97e53a73` |
+| s6 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:17:46Z | `3c078dd35e13771f` |
 
 _Every figure above comes from the fetches in this table. Where a source published nothing, the report says "not published" instead of estimating. This is a data verdict, not investment advice._

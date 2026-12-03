@@ -1,7 +1,7 @@
 # Payroll (PAYROLL) - MintScope audit
 
 Mint `8izQEYKsBW5io2ijHmguPA5iWLp9FeWm1mxW3wVGraMb`  
-Generated 2026-12-03T07:23:11Z by MintScope 1.0
+Generated 2026-12-03T11:17:09Z by MintScope 1.0
 
 ## Verdict: EXTREME RISK - 28.1/100
 
@@ -20,8 +20,8 @@ Checks: 2 pass, 1 warn, 4 fail, 2 unverified.
 | FDV | $9,836 | CoinGecko market data |
 | 24h volume | $32,023 | CoinGecko onchain pools |
 | Pooled liquidity | $0.0004329709 | CoinGecko onchain pools |
-| Pool age | 3.8 h | CoinGecko onchain pools |
-| Top-10 holder share | 97.29% | solana-rpc |
+| Pool age | 7.7 h | CoinGecko onchain pools |
+| Top-10 holder share | 99.82% | solana-rpc |
 | Holder accounts | not published | solana-rpc |
 | Mint authority | revoked | Solana RPC |
 | Freeze authority | revoked | Solana RPC |
@@ -54,11 +54,11 @@ Sources: s2
 
 ### [FAIL] Holder concentration (weight 0.16)
 
-The ten largest accounts hold 97.3% of supply; a single seller can clear the book.
+The ten largest accounts hold 99.8% of supply; a single seller can clear the book.
 
-Inputs used: `top10_share_pct=97.29`, `ceiling_pct=60.0`
+Inputs used: `top10_share_pct=99.82`, `ceiling_pct=60.0`
 
-Sources: s3, s4
+Sources: s3, s4, s5, s6
 
 ### [PASS] Mint and freeze authority (weight 0.13)
 
@@ -66,13 +66,13 @@ Mint and freeze authorities are both revoked.
 
 Inputs used: `mint_authority=None`, `freeze_authority=None`
 
-Sources: s3, s4
+Sources: s3, s4, s5, s6
 
 ### [FAIL] Pool age (weight 0.08)
 
-The main pool is 3.8h old, well inside the 72h floor; there is no history to judge.
+The main pool is 7.7h old, well inside the 72h floor; there is no history to judge.
 
-Inputs used: `pool_created_at=2026-12-03T03:36:49Z`, `age_hours=3.8`, `floor_hours=72.0`
+Inputs used: `pool_created_at=2026-12-03T03:36:49Z`, `age_hours=7.7`, `floor_hours=72.0`
 
 Sources: s2
 
@@ -90,7 +90,7 @@ Token-2022 extensions present but none of the transfer-altering kinds: metadataP
 
 Inputs used: `program=spl-token-2022`, `extensions=['metadataPointer', 'tokenMetadata']`
 
-Sources: s3, s4
+Sources: s3, s4, s5, s6
 
 ### [UNKNOWN] Circulating supply against FDV (weight 0.06)
 
@@ -103,14 +103,18 @@ Sources: s1
 ## What this audit could not read
 
 - CoinGecko market data unavailable: HTTP 404: {"error":"coin not found"}
+- One wallet holds 90.19% of supply. Pool vaults are often system-owned too, so this may be liquidity custody rather than an insider. Treat it as unconfirmed until the owner is identified.
+- Holder concentration excludes 3 program-held account(s) worth 0.18% of supply (bonding curve or AMM vault), leaving 7 wallet(s) holding 99.82%.
 
 ## Source ledger
 
 | id | kind | url | status | fetched_at | body sha256 (16) |
 |---|---|---|---|---|---|
-| s1 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/8izQEYKsBW5io2ijHmguPA5iWLp9FeWm1mxW3wVGraMb | 200 | 2026-12-03T07:23:10Z | `396f9bc929332762` |
-| s2 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/8izQEYKsBW5io2ijHmguPA5iWLp9FeWm1mxW3wVGraMb/pools?page=1&sort=h24_volume_usd_desc | 200 | 2026-12-03T07:23:11Z | `91fb9912de50318d` |
-| s3 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T07:23:11Z | `7f6d4230556b384f` |
-| s4 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T07:23:11Z | `4476c2628fc4d493` |
+| s1 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/8izQEYKsBW5io2ijHmguPA5iWLp9FeWm1mxW3wVGraMb | 200 | 2026-12-03T11:17:08Z | `396f9bc929332762` |
+| s2 | coingecko | https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/8izQEYKsBW5io2ijHmguPA5iWLp9FeWm1mxW3wVGraMb/pools?page=1&sort=h24_volume_usd_desc | 200 | 2026-12-03T11:17:08Z | `8c3793cf8f872600` |
+| s3 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:17:09Z | `84a4beb9aa024435` |
+| s4 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:17:09Z | `04a3fa7d275f35dd` |
+| s5 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:17:09Z | `8ef5e65b2c1f58e6` |
+| s6 | solana-rpc | https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2 | 200 | 2026-12-03T11:17:09Z | `52586bd440c08fdb` |
 
 _Every figure above comes from the fetches in this table. Where a source published nothing, the report says "not published" instead of estimating. This is a data verdict, not investment advice._

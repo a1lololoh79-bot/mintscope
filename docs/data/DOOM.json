@@ -1,6 +1,6 @@
 {
   "software": "MintScope 1.0",
-  "generated_at": "2026-12-03T07:22:41Z",
+  "generated_at": "2026-12-03T11:16:33Z",
   "mint": "4mxdPYY1VDeQatoFVDZj4k8vxXKeCYZCQ2KLcFGHpump",
   "subject": {
     "symbol": "DOOM",
@@ -21,7 +21,23 @@
       "metadataPointer",
       "tokenMetadata"
     ],
-    "top10_share_pct": 100.0,
+    "top10_share_pct": 0.06,
+    "top10_raw_pct": 100.0,
+    "pool_share_pct": 99.94,
+    "holder_breakdown": [
+      {
+        "address": "EyjFtz5L8Pvg5FE87eyYr6vSxzndvfGivucPiFA6HyZy",
+        "kind": "pool",
+        "pool_label": "pump.fun bonding curve",
+        "ui_amount": 999363212.780041
+      },
+      {
+        "address": "6oszhT5ZL9wA9xxyw98N7TGBHPmhc3WkaJ6f9P788yG4",
+        "kind": "wallet",
+        "pool_label": null,
+        "ui_amount": 636787.219959
+      }
+    ],
     "holder_count": null,
     "concentration_source": "solana-rpc",
     "largest_accounts": [
@@ -43,11 +59,11 @@
       "name": "DOOM / SOL",
       "address": "4g9edYERuQRN174x9ZF9sDwGJ1zR5zhAhBCoZdoSWm88",
       "dex": "pump-fun",
-      "reserve_usd": 1505.0795,
+      "reserve_usd": 1434.0744,
       "volume_24h_usd": 3.1862442663,
       "volume_1h_usd": 0.0,
       "price_usd": 1.916852736e-06,
-      "fdv_usd": 1916.852736389,
+      "fdv_usd": 1916.852736,
       "market_cap_usd": null,
       "price_change_24h_pct": -0.57,
       "buys_24h": 2.0,
@@ -57,9 +73,9 @@
       "pool_created_at": "2026-12-03T05:39:56Z"
     },
     "pools_considered": 1,
-    "reserve_usd": 1505.0795,
+    "reserve_usd": 1434.0744,
     "volume_24h_usd": 3.1862442663,
-    "pool_age_hours": 1.7
+    "pool_age_hours": 5.6
   },
   "findings": [
     {
@@ -68,9 +84,9 @@
       "weight": 0.2,
       "status": "fail",
       "score": 0.0,
-      "detail": "$1,505 of pooled liquidity is far below the $25,000 floor; ordinary sells will move the price.",
+      "detail": "$1,434 of pooled liquidity is far below the $25,000 floor; ordinary sells will move the price.",
       "inputs": {
-        "liquidity_usd": 1505.0795,
+        "liquidity_usd": 1434.0744,
         "floor_usd": 25000.0
       },
       "sources": [
@@ -86,7 +102,7 @@
       "score": null,
       "detail": "Liquidity or market cap missing, so relative depth cannot be computed.",
       "inputs": {
-        "liquidity_usd": 1505.0795,
+        "liquidity_usd": 1434.0744,
         "market_cap_usd": null
       },
       "sources": [
@@ -103,7 +119,7 @@
       "detail": "24h volume is 0.002x the pooled liquidity: the market is effectively dormant.",
       "inputs": {
         "volume_24h_usd": 3.1862442663,
-        "liquidity_usd": 1505.0795,
+        "liquidity_usd": 1434.0744,
         "volume_to_liquidity": 0.002
       },
       "sources": [
@@ -115,16 +131,18 @@
       "id": "concentration",
       "title": "Holder concentration",
       "weight": 0.16,
-      "status": "fail",
-      "score": 0.0,
-      "detail": "The ten largest accounts hold 100.0% of supply; a single seller can clear the book.",
+      "status": "pass",
+      "score": 0.999363212780041,
+      "detail": "The ten largest accounts hold 0.1% of supply, under the 60% ceiling.",
       "inputs": {
-        "top10_share_pct": 100.0,
+        "top10_share_pct": 0.06,
         "ceiling_pct": 60.0
       },
       "sources": [
         "s3",
-        "s4"
+        "s4",
+        "s5",
+        "s6"
       ],
       "critical": true
     },
@@ -141,7 +159,9 @@
       },
       "sources": [
         "s3",
-        "s4"
+        "s4",
+        "s5",
+        "s6"
       ],
       "critical": true
     },
@@ -151,10 +171,10 @@
       "weight": 0.08,
       "status": "fail",
       "score": 0.0,
-      "detail": "The main pool is 1.7h old, well inside the 72h floor; there is no history to judge.",
+      "detail": "The main pool is 5.6h old, well inside the 72h floor; there is no history to judge.",
       "inputs": {
         "pool_created_at": "2026-12-03T05:39:56Z",
-        "age_hours": 1.7,
+        "age_hours": 5.6,
         "floor_hours": 72.0
       },
       "sources": [
@@ -168,11 +188,11 @@
       "weight": 0.08,
       "status": "fail",
       "score": 0.0,
-      "detail": "A $1,000 sell would move the price about 39.9% (estimate).",
+      "detail": "A $1,000 sell would move the price about 41.1% (estimate).",
       "inputs": {
         "trade_usd": 1000.0,
-        "liquidity_usd": 1505.0795,
-        "estimated_impact_pct": 39.92,
+        "liquidity_usd": 1434.0744,
+        "estimated_impact_pct": 41.08,
         "method": "constant product, x*y=k, one-sided trade against half the pool reserve"
       },
       "sources": [
@@ -196,7 +216,9 @@
       },
       "sources": [
         "s3",
-        "s4"
+        "s4",
+        "s5",
+        "s6"
       ],
       "critical": false
     },
@@ -219,18 +241,17 @@
   ],
   "summary": {
     "critical_weak": [
-      "liquidity",
-      "concentration"
+      "liquidity"
     ],
-    "score": 22.5,
-    "raw_score": 22.5,
-    "verdict": "extreme risk",
-    "advice": "The measurable factors are bad or unknown. There is no evidence here that supports trading it.",
+    "score": 42.5,
+    "raw_score": 42.5,
+    "verdict": "high risk",
+    "advice": "Multiple factors are weak or unverifiable. Treat the token as speculative.",
     "cap_note": "Score capped at 55 because critical inputs are unverified: depth_vs_mcap",
     "counts": {
-      "pass": 2,
+      "pass": 3,
       "warn": 0,
-      "fail": 5,
+      "fail": 4,
       "unknown": 2
     },
     "provenance": {
@@ -240,14 +261,15 @@
     }
   },
   "notes": [
-    "CoinGecko market data unavailable: HTTP 404: {\"error\":\"coin not found\"}"
+    "CoinGecko market data unavailable: HTTP 404: {\"error\":\"coin not found\"}",
+    "Holder concentration excludes 1 program-held account(s) worth 99.94% of supply (bonding curve or AMM vault), leaving 1 wallet(s) holding 0.06%."
   ],
   "sources": [
     {
       "id": "s1",
       "kind": "coingecko",
       "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/4mxdPYY1VDeQatoFVDZj4k8vxXKeCYZCQ2KLcFGHpump",
-      "fetched_at": "2026-12-03T07:22:40Z",
+      "fetched_at": "2026-12-03T11:16:31Z",
       "status": 200,
       "body_sha256": "967047812b074c59",
       "note": "onchain token overview"
@@ -256,28 +278,46 @@
       "id": "s2",
       "kind": "coingecko",
       "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/4mxdPYY1VDeQatoFVDZj4k8vxXKeCYZCQ2KLcFGHpump/pools?page=1&sort=h24_volume_usd_desc",
-      "fetched_at": "2026-12-03T07:22:41Z",
+      "fetched_at": "2026-12-03T11:16:32Z",
       "status": 200,
-      "body_sha256": "083f1b08da36db9f",
+      "body_sha256": "5b5b5d2f897d0712",
       "note": "pools by 24h volume"
     },
     {
       "id": "s3",
       "kind": "solana-rpc",
       "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
-      "fetched_at": "2026-12-03T07:22:41Z",
+      "fetched_at": "2026-12-03T11:16:32Z",
       "status": 200,
-      "body_sha256": "6873a8f724faee96",
+      "body_sha256": "3b65503965f57ebc",
       "note": "getAccountInfo"
     },
     {
       "id": "s4",
       "kind": "solana-rpc",
       "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
-      "fetched_at": "2026-12-03T07:22:41Z",
+      "fetched_at": "2026-12-03T11:16:32Z",
       "status": 200,
-      "body_sha256": "2c9939b7982c7eef",
+      "body_sha256": "a589f81f2b4880d8",
       "note": "getTokenLargestAccounts"
+    },
+    {
+      "id": "s5",
+      "kind": "solana-rpc",
+      "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
+      "fetched_at": "2026-12-03T11:16:33Z",
+      "status": 200,
+      "body_sha256": "8a1ad41e413b3772",
+      "note": "getMultipleAccounts"
+    },
+    {
+      "id": "s6",
+      "kind": "solana-rpc",
+      "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
+      "fetched_at": "2026-12-03T11:16:33Z",
+      "status": 200,
+      "body_sha256": "39b182f3625c6927",
+      "note": "getMultipleAccounts"
     }
   ]
 }

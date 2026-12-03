@@ -1,6 +1,6 @@
 {
   "software": "MintScope 1.0",
-  "generated_at": "2026-12-03T07:23:13Z",
+  "generated_at": "2026-12-03T11:17:12Z",
   "mint": "GFPZRtpqVh8RhkdqTf9GPyXC6iPxgJyev4mn6uxn8obg",
   "subject": {
     "symbol": "PLACEBO",
@@ -23,6 +23,40 @@
       "tokenMetadata"
     ],
     "top10_share_pct": 99.4,
+    "top10_raw_pct": 99.4,
+    "pool_share_pct": 0.0,
+    "holder_breakdown": [
+      {
+        "address": "HbfT4rS23eNKF1d2QkuLNmxruWhWRfTfcW6Z6RnPFnG5",
+        "kind": "wallet",
+        "pool_label": null,
+        "ui_amount": 993950479.552819
+      },
+      {
+        "address": "HagSFYabLakw6kK3mE8Rob2gYZB2PmjpdUm2u9QG9ZgB",
+        "kind": "wallet",
+        "pool_label": null,
+        "ui_amount": 0.0
+      },
+      {
+        "address": "9DSJLsFdjiPaV3xViTrbdrTo33rPVhdbCKQrS5cwRdV8",
+        "kind": "wallet",
+        "pool_label": null,
+        "ui_amount": 0.0
+      },
+      {
+        "address": "7KmrUW3xSSUss65rv2StUWBupgJG9AgYabQobuPKVH7M",
+        "kind": "wallet",
+        "pool_label": null,
+        "ui_amount": 0.0
+      },
+      {
+        "address": "2a76upcTVQx7H3n97vKLWjnrqGT7Kg9dPXKtWUmr3DC4",
+        "kind": "wallet",
+        "pool_label": null,
+        "ui_amount": 0.0
+      }
+    ],
     "holder_count": null,
     "concentration_source": "solana-rpc",
     "largest_accounts": [
@@ -59,7 +93,7 @@
       "name": "PLACEBO / SOL",
       "address": "E69VzxNXZ93RRfEtHebMdxT6gk1sYsNwk2RcZuv8PeHy",
       "dex": "stonkfun",
-      "reserve_usd": 1897.7142,
+      "reserve_usd": 1809.1103,
       "volume_24h_usd": 1666.2683432402,
       "volume_1h_usd": 0.0,
       "price_usd": 2.023675335e-06,
@@ -73,9 +107,9 @@
       "pool_created_at": "2026-12-02T21:15:15Z"
     },
     "pools_considered": 1,
-    "reserve_usd": 1897.7142,
+    "reserve_usd": 1809.1103,
     "volume_24h_usd": 1666.2683432402,
-    "pool_age_hours": 10.1
+    "pool_age_hours": 14.0
   },
   "findings": [
     {
@@ -84,9 +118,9 @@
       "weight": 0.2,
       "status": "fail",
       "score": 0.0,
-      "detail": "$1,898 of pooled liquidity is far below the $25,000 floor; ordinary sells will move the price.",
+      "detail": "$1,809 of pooled liquidity is far below the $25,000 floor; ordinary sells will move the price.",
       "inputs": {
-        "liquidity_usd": 1897.7142,
+        "liquidity_usd": 1809.1103,
         "floor_usd": 25000.0
       },
       "sources": [
@@ -102,7 +136,7 @@
       "score": null,
       "detail": "Liquidity or market cap missing, so relative depth cannot be computed.",
       "inputs": {
-        "liquidity_usd": 1897.7142,
+        "liquidity_usd": 1809.1103,
         "market_cap_usd": null
       },
       "sources": [
@@ -116,11 +150,11 @@
       "weight": 0.1,
       "status": "pass",
       "score": 1.0,
-      "detail": "24h volume is 0.88x the pooled liquidity, inside the 0.01x-20x band.",
+      "detail": "24h volume is 0.92x the pooled liquidity, inside the 0.01x-20x band.",
       "inputs": {
         "volume_24h_usd": 1666.2683432402,
-        "liquidity_usd": 1897.7142,
-        "volume_to_liquidity": 0.878
+        "liquidity_usd": 1809.1103,
+        "volume_to_liquidity": 0.921
       },
       "sources": [
         "s2"
@@ -140,7 +174,9 @@
       },
       "sources": [
         "s3",
-        "s4"
+        "s4",
+        "s5",
+        "s6"
       ],
       "critical": true
     },
@@ -157,7 +193,9 @@
       },
       "sources": [
         "s3",
-        "s4"
+        "s4",
+        "s5",
+        "s6"
       ],
       "critical": true
     },
@@ -167,10 +205,10 @@
       "weight": 0.08,
       "status": "fail",
       "score": 0.0,
-      "detail": "The main pool is 10.1h old, well inside the 72h floor; there is no history to judge.",
+      "detail": "The main pool is 14.0h old, well inside the 72h floor; there is no history to judge.",
       "inputs": {
         "pool_created_at": "2026-12-02T21:15:15Z",
-        "age_hours": 10.1,
+        "age_hours": 14.0,
         "floor_hours": 72.0
       },
       "sources": [
@@ -184,11 +222,11 @@
       "weight": 0.08,
       "status": "fail",
       "score": 0.0,
-      "detail": "A $1,000 sell would move the price about 34.5% (estimate).",
+      "detail": "A $1,000 sell would move the price about 35.6% (estimate).",
       "inputs": {
         "trade_usd": 1000.0,
-        "liquidity_usd": 1897.7142,
-        "estimated_impact_pct": 34.51,
+        "liquidity_usd": 1809.1103,
+        "estimated_impact_pct": 35.6,
         "method": "constant product, x*y=k, one-sided trade against half the pool reserve"
       },
       "sources": [
@@ -213,7 +251,9 @@
       },
       "sources": [
         "s3",
-        "s4"
+        "s4",
+        "s5",
+        "s6"
       ],
       "critical": false
     },
@@ -257,14 +297,16 @@
     }
   },
   "notes": [
-    "CoinGecko market data unavailable: HTTP 404: {\"error\":\"coin not found\"}"
+    "CoinGecko market data unavailable: HTTP 404: {\"error\":\"coin not found\"}",
+    "One wallet holds 99.40% of supply. Pool vaults are often system-owned too, so this may be liquidity custody rather than an insider. Treat it as unconfirmed until the owner is identified.",
+    "Holder concentration excludes 0 program-held account(s) worth 0.00% of supply (bonding curve or AMM vault), leaving 5 wallet(s) holding 99.40%."
   ],
   "sources": [
     {
       "id": "s1",
       "kind": "coingecko",
       "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/GFPZRtpqVh8RhkdqTf9GPyXC6iPxgJyev4mn6uxn8obg",
-      "fetched_at": "2026-12-03T07:23:13Z",
+      "fetched_at": "2026-12-03T11:17:11Z",
       "status": 200,
       "body_sha256": "b839b5b34a851a80",
       "note": "onchain token overview"
@@ -273,28 +315,46 @@
       "id": "s2",
       "kind": "coingecko",
       "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/GFPZRtpqVh8RhkdqTf9GPyXC6iPxgJyev4mn6uxn8obg/pools?page=1&sort=h24_volume_usd_desc",
-      "fetched_at": "2026-12-03T07:23:13Z",
+      "fetched_at": "2026-12-03T11:17:11Z",
       "status": 200,
-      "body_sha256": "bada1f209306e8b5",
+      "body_sha256": "c6b684332a851ef2",
       "note": "pools by 24h volume"
     },
     {
       "id": "s3",
       "kind": "solana-rpc",
       "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
-      "fetched_at": "2026-12-03T07:23:13Z",
+      "fetched_at": "2026-12-03T11:17:12Z",
       "status": 200,
-      "body_sha256": "252cdfe91368f377",
+      "body_sha256": "0b46def2fb7e97a4",
       "note": "getAccountInfo"
     },
     {
       "id": "s4",
       "kind": "solana-rpc",
       "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
-      "fetched_at": "2026-12-03T07:23:13Z",
+      "fetched_at": "2026-12-03T11:17:12Z",
       "status": 200,
-      "body_sha256": "58fd7dcfa9d09a54",
+      "body_sha256": "bc168d2af9efa816",
       "note": "getTokenLargestAccounts"
+    },
+    {
+      "id": "s5",
+      "kind": "solana-rpc",
+      "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
+      "fetched_at": "2026-12-03T11:17:12Z",
+      "status": 200,
+      "body_sha256": "8a5a6fd38ec6cdf0",
+      "note": "getMultipleAccounts"
+    },
+    {
+      "id": "s6",
+      "kind": "solana-rpc",
+      "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
+      "fetched_at": "2026-12-03T11:17:12Z",
+      "status": 200,
+      "body_sha256": "7bcb7ccb728e3302",
+      "note": "getMultipleAccounts"
     }
   ]
 }

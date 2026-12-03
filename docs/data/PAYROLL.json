@@ -1,6 +1,6 @@
 {
   "software": "MintScope 1.0",
-  "generated_at": "2026-12-03T07:23:11Z",
+  "generated_at": "2026-12-03T11:17:09Z",
   "mint": "8izQEYKsBW5io2ijHmguPA5iWLp9FeWm1mxW3wVGraMb",
   "subject": {
     "symbol": "PAYROLL",
@@ -13,7 +13,7 @@
   },
   "chain_facts": {
     "decimals": 6,
-    "supply_ui": 1000000000.0,
+    "supply_ui": 941191072.585669,
     "mint_authority": null,
     "freeze_authority": null,
     "token_program": "spl-token-2022",
@@ -21,7 +21,71 @@
       "metadataPointer",
       "tokenMetadata"
     ],
-    "top10_share_pct": 97.29,
+    "top10_share_pct": 99.82,
+    "top10_raw_pct": 100.0,
+    "pool_share_pct": 0.18,
+    "holder_breakdown": [
+      {
+        "address": "ASBGnSrKGp5XWFVApQN1sW1FUeU9SFF6DyepjR1UUtwN",
+        "kind": "wallet",
+        "pool_label": null,
+        "ui_amount": 848814930.352058
+      },
+      {
+        "address": "5Ds5WGLujCn3kfHmxNuHGr3HVfqJT4FXLeSaVhJtQ6qe",
+        "kind": "wallet",
+        "pool_label": null,
+        "ui_amount": 83091026.946938
+      },
+      {
+        "address": "EUQkC44ZuUWD1k3bXR9TnK69t99EaeH4sh88V59z5ozz",
+        "kind": "wallet",
+        "pool_label": null,
+        "ui_amount": 7565907.196482
+      },
+      {
+        "address": "BEgygkmN2kHhZVzRjSYLJNaSBvn1RFHiqepz42yfVcBb",
+        "kind": "pool",
+        "pool_label": null,
+        "ui_amount": 858437.472809
+      },
+      {
+        "address": "6diZrx6oao4LLsLkmmNdHnQhXA3kTH2XCD822GhhheDr",
+        "kind": "pool",
+        "pool_label": null,
+        "ui_amount": 856573.586433
+      },
+      {
+        "address": "C65yWAPtDsNqSpH8yn1cuizcCNZju15hc3uXySvmaZUZ",
+        "kind": "pool",
+        "pool_label": null,
+        "ui_amount": 1908.911181
+      },
+      {
+        "address": "A8yuftaBivJeWSPA62TjFPeawPqWgvXvQtfFXecTc7SU",
+        "kind": "wallet",
+        "pool_label": null,
+        "ui_amount": 550.177869
+      },
+      {
+        "address": "Co2CkCb3mLTwPWyoaP7K3YeWp9kAHonzEp54rosJSxY9",
+        "kind": "wallet",
+        "pool_label": null,
+        "ui_amount": 507.889354
+      },
+      {
+        "address": "9fsZGTZHnaQ1pfKNW9HpjdXqx4JPytKDKRBpr2Y9G8Kp",
+        "kind": "wallet",
+        "pool_label": null,
+        "ui_amount": 507.865788
+      },
+      {
+        "address": "6gh1nt4JtbtwJwaEE4KcvxA9AimRfd5PgZih1FVYKotv",
+        "kind": "wallet",
+        "pool_label": null,
+        "ui_amount": 423.22094
+      }
+    ],
     "holder_count": null,
     "concentration_source": "solana-rpc",
     "largest_accounts": [
@@ -36,44 +100,44 @@
         "ui_amount": 83091026.946938
       },
       {
-        "address": "3ff9Vj59Cdf59dFwNS6jTK1nkfo5z5ZUps59fhJi3a1g",
-        "amount": "12741113694843",
-        "ui_amount": 12741113.694843
-      },
-      {
         "address": "EUQkC44ZuUWD1k3bXR9TnK69t99EaeH4sh88V59z5ozz",
         "amount": "7565907196482",
         "ui_amount": 7565907.196482
       },
       {
-        "address": "C4EAuVqQk3QW6VoYh9K6kaZn894WHCMN3QGiU4yWhvGb",
-        "amount": "6688037875160",
-        "ui_amount": 6688037.87516
+        "address": "BEgygkmN2kHhZVzRjSYLJNaSBvn1RFHiqepz42yfVcBb",
+        "amount": "858437472809",
+        "ui_amount": 858437.472809
       },
       {
-        "address": "xiLcEMAjpPnvdJx4ymHHGa1wWGN7VDnEwhvy2QtxTUS",
-        "amount": "3594772038514",
-        "ui_amount": 3594772.038514
+        "address": "6diZrx6oao4LLsLkmmNdHnQhXA3kTH2XCD822GhhheDr",
+        "amount": "856573586433",
+        "ui_amount": 856573.586433
       },
       {
-        "address": "8d1R2Sfxa94arjfCwdNzH8tZaAbZrJm9p9HmuZNyrbGa",
-        "amount": "2826824876348",
-        "ui_amount": 2826824.876348
+        "address": "C65yWAPtDsNqSpH8yn1cuizcCNZju15hc3uXySvmaZUZ",
+        "amount": "1908911181",
+        "ui_amount": 1908.911181
       },
       {
-        "address": "23RiPgzsQ8ShiNiLVNR8awSx1vvELHa6gxeeNutAsFXK",
-        "amount": "2807118645632",
-        "ui_amount": 2807118.645632
+        "address": "A8yuftaBivJeWSPA62TjFPeawPqWgvXvQtfFXecTc7SU",
+        "amount": "550177869",
+        "ui_amount": 550.177869
       },
       {
-        "address": "5thrbu3Dd5pCkt84rvcdUeRiE2PNLHxUxRDe522TiotS",
-        "amount": "2560381058882",
-        "ui_amount": 2560381.058882
+        "address": "Co2CkCb3mLTwPWyoaP7K3YeWp9kAHonzEp54rosJSxY9",
+        "amount": "507889354",
+        "ui_amount": 507.889354
       },
       {
-        "address": "B6MujLje49o2md6a51a49vC3Titg2JXZqPb9HNWMgxiE",
-        "amount": "2205739355538",
-        "ui_amount": 2205739.355538
+        "address": "9fsZGTZHnaQ1pfKNW9HpjdXqx4JPytKDKRBpr2Y9G8Kp",
+        "amount": "507865788",
+        "ui_amount": 507.865788
+      },
+      {
+        "address": "6gh1nt4JtbtwJwaEE4KcvxA9AimRfd5PgZih1FVYKotv",
+        "amount": "423220940",
+        "ui_amount": 423.22094
       }
     ]
   },
@@ -99,7 +163,7 @@
     "pools_considered": 1,
     "reserve_usd": 0.0004329708931,
     "volume_24h_usd": 32022.9029761257,
-    "pool_age_hours": 3.8
+    "pool_age_hours": 7.7
   },
   "findings": [
     {
@@ -157,14 +221,16 @@
       "weight": 0.16,
       "status": "fail",
       "score": 0.0,
-      "detail": "The ten largest accounts hold 97.3% of supply; a single seller can clear the book.",
+      "detail": "The ten largest accounts hold 99.8% of supply; a single seller can clear the book.",
       "inputs": {
-        "top10_share_pct": 97.29,
+        "top10_share_pct": 99.82,
         "ceiling_pct": 60.0
       },
       "sources": [
         "s3",
-        "s4"
+        "s4",
+        "s5",
+        "s6"
       ],
       "critical": true
     },
@@ -181,7 +247,9 @@
       },
       "sources": [
         "s3",
-        "s4"
+        "s4",
+        "s5",
+        "s6"
       ],
       "critical": true
     },
@@ -191,10 +259,10 @@
       "weight": 0.08,
       "status": "fail",
       "score": 0.0,
-      "detail": "The main pool is 3.8h old, well inside the 72h floor; there is no history to judge.",
+      "detail": "The main pool is 7.7h old, well inside the 72h floor; there is no history to judge.",
       "inputs": {
         "pool_created_at": "2026-12-03T03:36:49Z",
-        "age_hours": 3.8,
+        "age_hours": 7.7,
         "floor_hours": 72.0
       },
       "sources": [
@@ -236,7 +304,9 @@
       },
       "sources": [
         "s3",
-        "s4"
+        "s4",
+        "s5",
+        "s6"
       ],
       "critical": false
     },
@@ -280,14 +350,16 @@
     }
   },
   "notes": [
-    "CoinGecko market data unavailable: HTTP 404: {\"error\":\"coin not found\"}"
+    "CoinGecko market data unavailable: HTTP 404: {\"error\":\"coin not found\"}",
+    "One wallet holds 90.19% of supply. Pool vaults are often system-owned too, so this may be liquidity custody rather than an insider. Treat it as unconfirmed until the owner is identified.",
+    "Holder concentration excludes 3 program-held account(s) worth 0.18% of supply (bonding curve or AMM vault), leaving 7 wallet(s) holding 99.82%."
   ],
   "sources": [
     {
       "id": "s1",
       "kind": "coingecko",
       "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/8izQEYKsBW5io2ijHmguPA5iWLp9FeWm1mxW3wVGraMb",
-      "fetched_at": "2026-12-03T07:23:10Z",
+      "fetched_at": "2026-12-03T11:17:08Z",
       "status": 200,
       "body_sha256": "396f9bc929332762",
       "note": "onchain token overview"
@@ -296,28 +368,46 @@
       "id": "s2",
       "kind": "coingecko",
       "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/8izQEYKsBW5io2ijHmguPA5iWLp9FeWm1mxW3wVGraMb/pools?page=1&sort=h24_volume_usd_desc",
-      "fetched_at": "2026-12-03T07:23:11Z",
+      "fetched_at": "2026-12-03T11:17:08Z",
       "status": 200,
-      "body_sha256": "91fb9912de50318d",
+      "body_sha256": "8c3793cf8f872600",
       "note": "pools by 24h volume"
     },
     {
       "id": "s3",
       "kind": "solana-rpc",
       "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
-      "fetched_at": "2026-12-03T07:23:11Z",
+      "fetched_at": "2026-12-03T11:17:09Z",
       "status": 200,
-      "body_sha256": "7f6d4230556b384f",
+      "body_sha256": "84a4beb9aa024435",
       "note": "getAccountInfo"
     },
     {
       "id": "s4",
       "kind": "solana-rpc",
       "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
-      "fetched_at": "2026-12-03T07:23:11Z",
+      "fetched_at": "2026-12-03T11:17:09Z",
       "status": 200,
-      "body_sha256": "4476c2628fc4d493",
+      "body_sha256": "04a3fa7d275f35dd",
       "note": "getTokenLargestAccounts"
+    },
+    {
+      "id": "s5",
+      "kind": "solana-rpc",
+      "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
+      "fetched_at": "2026-12-03T11:17:09Z",
+      "status": 200,
+      "body_sha256": "8ef5e65b2c1f58e6",
+      "note": "getMultipleAccounts"
+    },
+    {
+      "id": "s6",
+      "kind": "solana-rpc",
+      "url": "https://mainnet.helius-rpc.com/?api-key=044675ca-4c5f-4358-823b-7e873a6529a2",
+      "fetched_at": "2026-12-03T11:17:09Z",
+      "status": 200,
+      "body_sha256": "52586bd440c08fdb",
+      "note": "getMultipleAccounts"
     }
   ]
 }
