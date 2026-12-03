@@ -8278,6 +8278,49 @@
         }
       ],
       "verdict": "pass"
+    },
+    {
+      "reviewed_at": "2026-12-03T10:22:21.607864Z",
+      "rules_version": "2026-12-02.1",
+      "pages": [
+        {
+          "page": "docs/t/9U8HjVecyLcWfJYL1fNk4CjhbiNYQff8XoZxTR9Ppump.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/ATGPooBnGwVBp7vVqVeagCGecCABErKnMeFt9EBAWSJK.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/BpJvSQbzxAD5Zx4QJiDAwDV6sVZAjnzyS3CBnpkkpump.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/tokens.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        }
+      ],
+      "verdict": "pass"
     }
   ]
 }
