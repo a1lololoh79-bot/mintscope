@@ -17803,6 +17803,202 @@
         }
       ],
       "verdict": "pass"
+    },
+    {
+      "reviewed_at": "2026-12-03T19:19:59.605278Z",
+      "rules_version": "2026-12-02.1",
+      "pages": [
+        {
+          "page": "docs/t/21WLK7SEKEmq2Z9vhBTZeNbSVaFoLgPtPgUebPRiAwpd.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/25pAqv2fwgKqQAg4uyhSp65rSZkduQ5AdUmk6hiapump.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/28R6Ur2NgtG6z8fEPqgD2fZ4jdDu8ED9UGwsWcFipump.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/2EqZNmYkpSHot4iXKKucURZayMJDfETSW6KAnut1hE6r.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/2J5vpdtaPyGqHcu7Ywiyr9rXsNS7LvirHmUjHB4Dpump.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/3YgcNSS9bnUJH2iasVytoJGeDdCnoAKSKsTu58XrXuUi.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/5WL6dtxdH7MB2h9nwfrNCx34JkatvoM7ghvK3pMcUuPy.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/87h6oUARGVzsAjkuRqApQejtXLeiV9gU7qnCSdMfpump.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/9GwfHbAMQgnwMa2zPvReEsCx7C5ayhsJAZMMXNG2JV6W.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/AmMetf3gSg6WDUy3KFYzRv33QqvT2HuxByekAt8Zpump.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/BQuZMNydNcRR5h6d5VJeyPvFzGcpnDyXDJbXBQBMpump.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/BbN48hWhbEsAPJCtnHYm6SZm7P5mYGScectK4WhB8q38.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/CQxtzZ6GYPZsbSDstxdP2DyZf4GAyNwJdjdTRkw7PdTh.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/CsanXUcF8ZQ7oRtETNmLJe9R73FHqstuFjs9d2Fxpump.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/De7YTEVmNabMjrnebnUJs8gbKUzqX9c8mNYgVBmjT7xa.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/DynjNWt58v23nXNRM3emxfrAXzAbt7pQvg42P2HeBAGS.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/FdNJeLZFqTxUrZkNHW5FFkZXQk3ajwMMxcTnTH5Qpump.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/J9M2iAEU5b5J7C2etEKusYUMBzHpcmiZ2yUke6dNPndY.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/UEPM6b43z2v8vY8rv44fg5avq6Pax2X7Tu7q2rSzyyo.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/tzmKpf8zKoAkSpVgrmqqYdayHcGfWBWntD89t8npump.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/tokens.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        }
+      ],
+      "verdict": "pass"
     }
   ]
 }

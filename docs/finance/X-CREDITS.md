@@ -1,8 +1,12 @@
 # X API credits: the $10
 
-Verified from the developer console on 2026-12-03, not estimated.
+Verified from the developer console on 2026-12-03, not estimated. Re-read by
+`scripts/finance_snapshot.py` through CDP :9223 on 2026-12-03 19:25Z: same four figures, so the
+table below is a live reading, not a copy of the first one.
 
 ## Balance
+
+Read 2026-12-03 19:25Z. Ledger row 3.
 
 | | |
 |---|---|
@@ -39,7 +43,19 @@ of those.
 So the budget is not a posting budget. It is a **calling budget**: every follow, like
 and lookup is a billed event, and posting is cheap by comparison.
 
-## What $7.60 means
+## Runway
+
+**Runway: unknown.** That is the recorded answer, not a placeholder. The ledger holds one X
+reading only (2026-12-03 19:25Z); the 12:09Z row carries no X figure, so there is no previous
+balance to difference against. DeepSeek does have two readings, 7.25 hours apart, both $4.16,
+which is too short a window to yield a per-day rate. Runway becomes computable on the next
+ledger row that lands a day or more after this one.
+
+What is measured, and worth acting on now: the console's own consumption figure is $2.40 across
+52 requests on 2 and 3 December. Allocated by request count that is about $2.08 on 3 December
+alone, above the $1/day line. That is arithmetic on the console's numbers, not a forecast.
+
+Scenarios below are planning arithmetic against $7.60, not ledger measurements:
 
 | If we keep doing | Daily burn | Runway |
 |---|---|---|
