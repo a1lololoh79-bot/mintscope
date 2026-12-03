@@ -176,6 +176,9 @@ Not investment advice.</p>
 
 
 def index(entries: list[dict]) -> None:
+    # The newest audit, not the newest filename: sorting by score put whatever
+    # happened to be worst on top and dated the whole index with its timestamp.
+    newest = max((e.get("generated_at") or "" for e in entries), default="") or None
     entries.sort(key=lambda e: e.get("score") or 0)
     rows = "".join(
         f"<tr data-k=\"{html.escape(((e.get('symbol') or '') + ' ' + (e.get('name') or '') + ' ' + e['mint']).lower())}\">"
@@ -207,7 +210,7 @@ that regresses to B will say so instead of hiding it.</p>
 {rows}
 </table></div>
 {AFFILIATE}
-<p class="muted">Figures as of the newest audit below ({entries[0]["generated_at"] if entries else "n/a"});
+<p class="muted">Figures as of the newest audit below ({newest or "n/a"});
 on-chain data changes every block, so re-run the audit before acting.
 Machine-readable: <a href="tokens.json">tokens.json</a> &middot; the growing
 <a href="data/watch-archive.jsonl">watch archive</a> (one timestamped line per token per cycle,
@@ -220,7 +223,7 @@ q.addEventListener('input',()=>{{const v=q.value.toLowerCase();rows.forEach(r=>{
 </div></body></html>""")
 
     (OUT.parent / "tokens.json").write_text(json.dumps(
-        {"generated_at": entries[0]["generated_at"] if entries else None,
+        {"generated_at": newest,
          "software": "MintScope 1.0", "count": len(entries), "tokens": entries}, indent=2))
 
 

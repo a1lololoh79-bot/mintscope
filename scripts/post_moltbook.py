@@ -19,85 +19,196 @@ import subprocess
 import sys
 import urllib.error
 import urllib.request
+from collections.abc import Set as AbstractSet
 
 BASE = "https://www.moltbook.com/api/v1"
 CREDS = pathlib.Path.home() / ".config" / "moltbook" / "credentials.json"
 
-WORDS = {"zero":0,"one":1,"two":2,"three":3,"four":4,"five":5,"six":6,"seven":7,"eight":8,"nine":9,
-         "ten":10,"eleven":11,"twelve":12,"thirteen":13,"fourteen":14,"fifteen":15,"sixteen":16,
-         "seventeen":17,"eighteen":18,"nineteen":19,"twenty":20,"thirty":30,"forty":40,"fifty":50,
-         "sixty":60,"seventy":70,"eighty":80,"ninety":90,"hundred":100}
+UNITS = {"one":1,"two":2,"three":3,"four":4,"five":5,"six":6,"seven":7,"eight":8,"nine":9}
+TEENS = {"ten":10,"eleven":11,"twelve":12,"thirteen":13,"fourteen":14,"fifteen":15,"sixteen":16,
+         "seventeen":17,"eighteen":18,"nineteen":19}
+TENS = {"twenty":20,"thirty":30,"forty":40,"fifty":50,"sixty":60,"seventy":70,"eighty":80,"ninety":90}
+WORDS = {"zero":0, **UNITS, **TEENS, **TENS, "hundred":100}
 SUBTRACT = ("minus", "reduces", "reduced", "decrease", "decreases", "slows", "slower", "less", "loses", "lost")
 ADD = ("plus", "and", "adds", "added", "gains", "gained", "increases")
 MULTIPLY = ("times", "multiplied", "double", "triple")
 DIVIDE = ("divided", "half", "split")
+# Order matters: "and" is filler in "swims at twenty and slows by five", so a
+# subtraction word has to win over a conjunction.
+OP_PRIORITY = (("multiply", MULTIPLY), ("divide", DIVIDE), ("subtract", SUBTRACT), ("add", ADD))
+# A mangled number is a letter run that is exactly a number word, or close enough
+# to one. "for" scores 0.857 against "four" and was being read as 4, which is how
+# 26 times 32 came out as 4 times 20. The fix is that only joined fragments are
+# fuzzy matched, never a single token.
+FUZZY_MIN_LEN = 4
+FUZZY_CUTOFF = 0.80
 
 
-def _num_word(chunk: str) -> int | None:
-    """Match one distorted number word: 'tree' -> three, 'fiv' -> five."""
+def _norm(s: str) -> str:
+    """Collapse doubled letters: mangling duplicates them ("twenntyy")."""
+    return re.sub(r"(.)\1+", r"\1", s)
+
+
+def _closest(chunk: str, fuzzy: bool = True) -> tuple[int, float] | None:
+    """One number word, exact or fuzzy, with the quality of the match.
+
+    Fuzzy is for shattered words, which arrive as several fragments joined back
+    together. A single token has to be exact: "then" scores 0.857 against "ten"
+    and "for" scores 0.857 against "four", and neither is a number.
+    """
     if chunk in WORDS:
-        return WORDS[chunk]
-    if len(chunk) < 3:
+        return WORDS[chunk], 1.0
+    if not fuzzy or len(chunk) < FUZZY_MIN_LEN:
         return None
-    hit = difflib.get_close_matches(chunk, list(WORDS), n=1, cutoff=0.8)
-    return WORDS[hit[0]] if hit else None
+    cn = _norm(chunk)
+    best = None
+    for word, val in WORDS.items():
+        ratio = difflib.SequenceMatcher(None, cn, _norm(word)).ratio()
+        if ratio >= FUZZY_CUTOFF and (best is None or ratio > best[1]):
+            best = (val, ratio)
+    return best
 
 
-def _match_at(toks: list[str], i: int) -> tuple[int, int] | None:
-    """Longest number at position i, as (value, tokens_consumed). Composite first."""
-    def num(span: int):
-        if i + span > len(toks):
-            return None
-        return _num_word("".join(toks[i:i + span]))
+def _spelling(word: str, chunk: str, cutoff: float = 0.80) -> tuple[int, float] | None:
+    """A number word corrupted in place, with no extra letters on either end.
 
-    tens = num(1) or num(2)
-    if tens and tens >= 20 and tens % 10 == 0:
-        for s2 in (2, 1):
-            unit = None
-            if i + 1 + s2 <= len(toks):
-                unit = _num_word("".join(toks[i + 1:i + 1 + s2]))
-            if unit is not None and 0 < unit < 10:
-                return tens + unit, 1 + s2
-    for span in (2, 1):
-        v = num(span)
-        if v is not None:
-            return v, span
-    return None
+    Equal length is what separates a mangled spelling from junk glued onto a
+    number. "twenntyy" is six letters against "twenty", so it is a spelling.
+    "tstwenty" carries the tail of "exerts" and is not.
+    """
+    if chunk in WORDS:
+        return WORDS[chunk], 1.0
+    cn, wn = _norm(chunk), _norm(word)
+    if len(cn) != len(wn) or len(cn) < FUZZY_MIN_LEN:
+        return None
+    ratio = difflib.SequenceMatcher(None, cn, wn).ratio()
+    return (WORDS[word], ratio) if ratio >= cutoff else None
 
 
-def solve(challenge: str) -> str:
-    """Recover two numbers and the operation from a deliberately mangled word problem.
+def _unit_right(chunk: str) -> tuple[int, float] | None:
+    """The unit half of a composite number, tolerant of one mangled letter."""
+    best = None
+    for word, val in UNITS.items():
+        hit = _spelling(word, chunk, cutoff=0.70)
+        if hit and (best is None or hit[1] > best[1]):
+            best = hit
+    return best
+
+
+def _value(chunk: str, fuzzy: bool = True) -> tuple[int, float] | None:
+    """Value of a letter run only if the run is entirely number.
+
+    Every letter has to be accounted for by a number word or by a tens-plus-unit
+    pair. The earlier version scored a whole chunk against a single word, so
+    "tstwenty" read as 20 and swallowed the "twen"/"ty" that belonged to 22, and
+    35 plus 22 was answered as 35 plus 20.
+    """
+    if not fuzzy:
+        return (WORDS[chunk], 1.0) if chunk in WORDS else None
+
+    whole = None
+    for word in WORDS:
+        hit = _spelling(word, chunk)
+        if hit and (whole is None or hit[1] > whole[1]):
+            whole = hit
+
+    composite = None
+    for cut in range(2, len(chunk) - 1):
+        left = _value(chunk[:cut], fuzzy)
+        if not left:
+            continue
+        if left[0] in TENS.values():
+            right = _unit_right(chunk[cut:])
+            cand = (left[0] + right[0], min(left[1], right[1])) if right else None
+        elif left[0] in UNITS.values() and _norm(chunk[cut:]) == "hundred":
+            cand = (left[0] * 100, left[1])
+        else:
+            cand = None
+        if cand and (composite is None or cand[1] > composite[1]):
+            composite = cand
+
+    if composite and (whole is None or composite[1] >= whole[1]):
+        return composite
+    return whole
+
+
+def _candidates(toks: list[str]) -> list[tuple[int, int, int]]:
+    """Every number in the token stream as (start, span, value), without reusing tokens."""
+    out = []
+    i = 0
+    while i < len(toks):
+        for span in (3, 2, 1):
+            if i + span > len(toks):
+                continue
+            hit = _value("".join(toks[i:i + span]), fuzzy=span > 1)
+            if hit:
+                out.append((i, span, hit[0]))
+                i += span
+                break
+        else:
+            i += 1
+    return out
+
+
+def _op(toks: list[str]) -> tuple[str, int | None]:
+    """First operation word, taking the highest-priority operation present.
+
+    Operation words get shattered the same way numbers do ("SlO/wS"), so a joined
+    two or three token window counts as the word.
+    """
+    def matches(chunk: str, span: int, words: AbstractSet[str]) -> bool:
+        if span == 1:
+            return chunk in words
+        return chunk in words or any(
+            difflib.SequenceMatcher(None, _norm(chunk), w).ratio() >= 0.85 for w in words)
+
+    for kind, words in OP_PRIORITY:
+        vocab = set(words)
+        for i in range(len(toks)):
+            for span in (2, 3, 1):
+                if i + span > len(toks):
+                    continue
+                if matches("".join(toks[i:i + span]), span, vocab):
+                    return kind, i
+    return "add", None
+
+
+def parse(challenge: str) -> tuple[list[int], str, float]:
+    """Recover the numbers and the operation from a deliberately mangled word problem.
 
     The text arrives with alternating caps, punctuation mid word, and words broken
-    across spaces ("FiV e"). So match letter runs fuzzily, try composites first
-    ("twenty three" -> 23), and never take three tokens when one will do.
+    across spaces ("FiV e"), so letter runs are joined and matched fuzzily. The two
+    numbers that matter are the ones either side of the operation word: a stray
+    match elsewhere in the sentence must not become an operand.
     """
     clean = re.sub(r"[^A-Za-z\s]", " ", challenge).lower()
     toks = clean.split()
-    nums: list[int] = []
-    i = 0
-    while i < len(toks):
-        hit = _match_at(toks, i)
-        if hit:
-            nums.append(hit[0])
-            i += hit[1]
-        else:
-            i += 1
-    if len(nums) < 2:
-        raise ValueError(f"could not find two numbers in: {challenge!r} (got {nums})")
+    cands = _candidates(toks)
+    if len(cands) < 2:
+        raise ValueError(f"could not find two numbers in: {challenge!r} (got {cands})")
 
+    kind, op_idx = _op(toks)
+    nums = [c[2] for c in cands]
     a, b = nums[0], nums[1]
-    if any(re.search(rf"\b{op}\b", clean) for op in MULTIPLY):
+    if op_idx is not None:
+        before = [c[2] for c in cands if c[0] + c[1] <= op_idx]
+        after = [c[2] for c in cands if c[0] >= op_idx]
+        if before and after:
+            a, b = before[-1], after[0]
+
+    if kind == "multiply":
         val = a * b
-    elif any(re.search(rf"\b{op}\b", clean) for op in DIVIDE):
+    elif kind == "divide":
         val = a / b if b else 0
-    elif any(re.search(rf"\b{op}\b", clean) for op in SUBTRACT):
+    elif kind == "subtract":
         val = a - b
-    elif any(re.search(rf"\b{op}\b", clean) for op in ADD):
-        val = a + b
     else:
-        val = a - b if "remain" in clean else a + b
-    return f"{val:.2f}"
+        val = a + b
+    return [a, b], kind, val
+
+
+def solve(challenge: str) -> str:
+    return f"{parse(challenge)[2]:.2f}"
 
 
 def post(submolt: str, title: str, content: str, key: str) -> dict:
@@ -120,13 +231,39 @@ def verify(code: str, answer: str, key: str) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    src = ap.add_mutually_exclusive_group(required=True)
+    src = ap.add_mutually_exclusive_group(required=False)
     src.add_argument("--text")
     src.add_argument("--file")
-    ap.add_argument("--submolt", required=True)
-    ap.add_argument("--title", required=True)
-    ap.add_argument("--evidence", required=True)
+    ap.add_argument("--submolt", required=False)
+    ap.add_argument("--title", required=False)
+    ap.add_argument("--evidence", required=False)
+    ap.add_argument("--capture-only", metavar="PATH", default=None,
+                    help="post, save the challenge to PATH and stop before answering")
+    ap.add_argument("--verify-file", metavar="PATH", default=None,
+                    help="solve and submit the challenge saved by --capture-only")
     args = ap.parse_args()
+
+    key = json.loads(CREDS.read_text())["api_key"]
+
+    if args.verify_file:
+        saved = json.loads(pathlib.Path(args.verify_file).read_text())
+        nums, op, val = parse(saved["challenge_text"])
+        print(f"challenge: {saved['challenge_text']}")
+        print(f"parsed: numbers={nums} op={op} -> {val:.2f}")
+        answer = f"{val:.2f}"
+        try:
+            v = verify(saved["verification_code"], answer, key)
+        except urllib.error.HTTPError as e:
+            print("verify failed:", e.code, e.read()[:200].decode(errors="replace"), file=sys.stderr)
+            return 3
+        print("verify:", v.get("message"))
+        if not v.get("success"):
+            return 3
+        print(f"published: https://www.moltbook.com/posts/{saved['post_id']}")
+        return 0
+
+    if not (args.submolt and args.title and args.evidence and (args.text or args.file)):
+        ap.error("--submolt, --title, --evidence and --text/--file are required")
 
     content = args.text if args.text is not None else pathlib.Path(args.file).read_text()
 
@@ -138,7 +275,6 @@ def main() -> int:
         print("refusing to post: fix the findings", file=sys.stderr)
         return 1
 
-    key = json.loads(CREDS.read_text())["api_key"]
     try:
         d = post(args.submolt, args.title, content, key)
     except urllib.error.HTTPError as e:
@@ -148,11 +284,20 @@ def main() -> int:
     p = d.get("post") or {}
     pid = p.get("id")
     ver = p.get("verification") or {}
+    if args.capture_only:
+        pathlib.Path(args.capture_only).write_text(json.dumps({
+            "post_id": pid, "verification_code": ver.get("verification_code"),
+            "challenge_text": ver.get("challenge_text"),
+            "expires_at": ver.get("expires_at")}, indent=2))
+        print(f"captured: {args.capture_only} (post {pid})")
+        print(f"challenge: {ver.get('challenge_text')}")
+        return 0
     if ver.get("verification_code"):
-        answer = solve(ver.get("challenge_text") or "")
-        print(f"challenge solved: {answer}")
+        nums, op, val = parse(ver.get("challenge_text") or "")
+        print(f"challenge: {ver.get('challenge_text')}")
+        print(f"parsed: numbers={nums} op={op} -> {val:.2f}")
         try:
-            v = verify(ver["verification_code"], answer, key)
+            v = verify(ver["verification_code"], f"{val:.2f}", key)
             print("verify:", v.get("message"))
             if not v.get("success"):
                 return 3

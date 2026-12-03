@@ -1,0 +1,63 @@
+"""Moltbook challenge solver tests. No network: challenge strings are fixtures."""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+
+from post_moltbook import parse, solve, _value
+
+
+class RealChallengeTests(unittest.TestCase):
+    def test_captured_multiply_ignores_the_word_for(self):
+        # The live challenge that broke the first solver: "FoR" scored 0.857
+        # against "four", so 26 x 32 was answered as 4 x 20.
+        c = ("ClAw] FoR^cE O f] A LoOooB sSt-Er~ Is TwEnTy- SiX {NeW}ToNs Umm/ "
+             "MuLtIpLiEd\\ By ThIrTy< TwO] DuRinG DoMiNaNcE~ PuSh, WhAt Is ToTaL?")
+        self.assertEqual(parse(c)[:2], ([26, 32], "multiply"))
+        self.assertEqual(solve(c), "832.00")
+
+    def test_documented_subtract_example(self):
+        c = ("A] lO^bSt-Er S[wImS aT/ tW]eNn-Tyy mE^tE[rS aNd] SlO/wS bY^ fI[vE, "
+             "wH-aTs] ThE/ nEw^ SpE[eD?")
+        self.assertEqual(solve(c), "15.00")
+
+    def test_tens_split_across_three_fragments(self):
+        self.assertEqual(_value("twenntyy")[0], 20)
+
+    def test_live_challenge_reads_both_composites(self):
+        # The live challenge that failed verification on 2026-12-03: the solver
+        # answered 55.00 (35 + 20) against a correct 57.00 (35 + 22).
+        c = ("A] lOoObsTtEr' s] cLaW- eX eR tSs^ lxO bqStEr um] eX eR tS^ thIrTy fIfE- "
+             "nE wToNs, aNd^ aNoThEr] cLaW~ eX eR tS^ tWeN tY- tWo] nE wToNs, "
+             "wH/aTs^ ToTaL- fOrCe?")
+        self.assertEqual(parse(c)[:2], ([35, 22], "add"))
+        self.assertEqual(solve(c), "57.00")
+
+    def test_junk_fragment_is_not_absorbed_into_the_next_number(self):
+        # "exerts" leaves a "ts" fragment. Scored as a whole chunk, "tstwenty"
+        # reads 20 and eats the "twen"/"ty" of the number that follows.
+        self.assertIsNone(_value("tstwenty"))
+        self.assertEqual(_value("twentytwo")[0], 22)
+
+    def test_mangled_letter_inside_a_composite_unit(self):
+        # "five" arrived as "fife", one substitution away.
+        self.assertEqual(_value("thirtyfife")[0], 35)
+
+    def test_composite_tens_and_unit_joined(self):
+        self.assertEqual(_value("twentytwo")[0], 22)
+
+    def test_division(self):
+        self.assertEqual(solve("tHiRtY dIvIdEd By FoUr"), "7.50")
+
+    def test_addition_across_a_conjunction(self):
+        c = "iT sPeEdS uP bY fIfTeEn aNd AdDs SeVeN"
+        self.assertEqual(solve(c), "22.00")
+
+    def test_two_numbers_is_the_floor(self):
+        with self.assertRaises(ValueError):
+            parse("nO nUmBeRs hErE")
+
+
+if __name__ == "__main__":
+    unittest.main()
