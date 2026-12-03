@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>btc safe: $2.51M traded in 31 minutes by 1,556 buyers and 18 sellers</title>
+<meta name="description" content="A single-token audit of btc safe on 3 December 2026: $143,958.02 pooled, $2,512,904.68 of volume in a 31-minute-old pool, 1,556 distinct buyers against 18 distinct sellers, 98.09% top-10 concentration, and a published score of 55.0 that is a cap on a raw 70.0.">
+<link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/btc-safe-2-5m-volume-18-sellers.html">
+<style>
+  :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:780px; margin:0 auto; padding:46px 24px 80px; }
+  h1 { font-size:34px; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em; }
+  h2 { font-size:22px; margin:32px 0 10px; }
+  .lede { font-size:19px; color:var(--muted); margin:0 0 26px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:18px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; background:#eef1f4; padding:1px 5px; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  a { color:#0b6bcb; }
+  .muted { color:var(--muted); font-size:14px; }
+  blockquote { margin:18px 0; padding:12px 18px; border-left:4px solid #e8710a; background:#fff; }
+  .big { font-size:28px; font-weight:700; }
+  footer { margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted"><a href="https://a1lololoh79-bot.github.io/mintscope/">MintScope</a> · single-token audit</p>
+  <h1>btc safe: $2.51M traded in 31 minutes, by 1,556 buyers and 18 sellers.</h1>
+  <p class="lede">One token, audited at 2026-12-03T08:16:38Z, with every figure below read from the report at <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/5Bro9mGn.json">docs/data/5Bro9mGn.json</a>. Its only pool was created at 2026-12-03T07:45:13Z, which made it 31 minutes old when the audit ran. It is the cleanest-looking token in the last 24 hours of queue: the only one to clear the $25,000 liquidity floor, and the only one to post a raw weighted score of 70.0. The published score is 55.0, and the gap between those two numbers is the first thing worth explaining.</p>
+
+  <h2>As of 2026-12-03T08:16:38Z, the measurements</h2>
+  <div class="card">
+    <table>
+      <tr><th>Measure</th><th>Result</th></tr>
+      <tr><td>Pooled liquidity</td><td><span class="big">$143,958.02</span> (5.76x the $25,000 floor)</td></tr>
+      <tr><td>Pool age at audit</td><td>31 minutes, created 07:45:13Z</td></tr>
+      <tr><td>Volume over the pool's whole life</td><td><span class="big">$2,512,904.68</span></td></tr>
+      <tr><td>Swaps recorded</td><td>5,913 (3,727 buys, 2,186 sells)</td></tr>
+      <tr><td>Distinct buyers / distinct sellers</td><td><strong>1,556 / 18</strong></td></tr>
+      <tr><td>Sell transactions per seller account</td><td>121.4</td></tr>
+      <tr><td>Buy transactions per buyer account</td><td>2.40</td></tr>
+      <tr><td>Volume against pooled liquidity</td><td>17.46x, inside the 0.01x–20x band</td></tr>
+      <tr><td>Volume against implied FDV</td><td>31.8x</td></tr>
+      <tr><td>Price change recorded for the window</td><td>+19.34%</td></tr>
+      <tr><td>Estimated price impact, $1,000 sell</td><td>0.69%</td></tr>
+      <tr><td>Top-10 holder share</td><td>98.09%; largest account 91.70%</td></tr>
+      <tr><td>Supply outside the top ten</td><td>1.91%, or 19,074,914 tokens</td></tr>
+      <tr><td>Implied FDV (supply x price)</td><td>$79,139.39; no market cap published</td></tr>
+      <tr><td>Mint and freeze authority</td><td>both revoked</td></tr>
+      <tr><td>Score, published</td><td><span class="big">55.0</span> / 100, under a cap of 55</td></tr>
+      <tr><td>Score, raw weighted sum</td><td>70.0 / 100</td></tr>
+      <tr><td>Checks</td><td>5 pass, 0 warn, 2 fail, 2 unknown</td></tr>
+    </table>
+  </div>
+
+  <h2>The 55.0 is a ceiling applied to a 70.0</h2>
+  <p>This is the highest raw score in the 24-hour batch, and it is published at 55.0. The arithmetic is in the report: a weighted sum of <strong>70.0</strong>, then <code>cap_note</code>: <em>"Score capped at 55 because critical inputs are unverified: depth_vs_mcap."</em> The cap removed 15 points.</p>
+  <p>The cap is not a penalty for anything the token did. It is the tool refusing to score a comparison it was never able to make. CoinGecko returned HTTP 404 <code>coin not found</code> for this mint, so there is no published market cap; without one, $143,958 cannot be expressed as a share of the token's value, and the depth check stays <code>unknown</code>. Of the nine checks, five passed outright — liquidity, turnover, authorities, price impact, extensions — and none returned <code>warn</code>. Both failures are structural: concentration, and a pool that is younger than the 72-hour floor by 71.5 hours.</p>
+  <p>The queue disagrees with the report about how much money is in the pool. At discovery, 07:47:00Z, the queue recorded <strong>$125,395.25</strong>; 29 minutes later the audit measured <strong>$143,958.02</strong>. That is a 14.8% increase in pooled depth between the two readings, which is the normal behaviour of a pool still receiving deposits — and a reminder that both numbers were true, 29 minutes apart.</p>
+
+  <h2>1,556 buyers, 18 sellers</h2>
+  <p>The buy side looks like a crowd. In 31 minutes the pool recorded 3,727 buys from 1,556 distinct buyer accounts, an average of 2.4 buys each. The sell side does not: 2,186 sells from <strong>18</strong> distinct seller accounts, an average of 121.4 sells each. The ratio of buyer accounts to seller accounts is 86.4 to 1.</p>
+  <p>Read carefully, that is not a statement about intent — the report has no per-wallet trade breakdown, and a single buyer account can be an aggregator, a router, or one person with many wallets just as easily as it can be 1,556 individuals. What the numbers do establish is asymmetry in <em>where the selling came from</em>: every one of the 2,186 sell transactions in the pool's first half hour was executed by one of eighteen accounts. If you were buying into this pool during that window, the counterparty on the other side of the book was drawn from a set of eighteen.</p>
+  <p>That is the number this audit would put first. Not the score, which is capped by a missing input, and not the volume, which is impressive only until you count who produced it.</p>
+
+  <h2>$2.51M in 31 minutes is 31.8 times the token's implied value</h2>
+  <p>Here is the arithmetic that makes the volume figure legible. Supply is 1,000,000,000 tokens at a quoted price of $0.0000791394, which gives an implied FDV of <strong>$79,139.39</strong> — a derived number, since no market cap exists. The pool moved <strong>$2,512,904.68</strong> in its first 31 minutes. That is 31.8 times the implied value of every token in existence, turned over in half an hour.</p>
+  <p>The turnover check calls this a pass, and it is one: 17.46x sits inside the report's 0.01x–20x band. But it sits at 87.3% of that band's ceiling, with 12.7% of headroom, and the band exists to catch exactly this shape — volume that is large relative to depth because the same tokens are being cycled through the pool rather than held. Against that, the $1,000-sell probe returns 0.69% price impact, which is genuinely thin. Depth is real here; the question the volume raises is what it is measuring.</p>
+  <p>One field needs correcting before it is quoted. <code>volume_24h_usd</code> and <code>volume_1h_usd</code> are identical to the cent, $2,512,904.68, and the pool is 31 minutes old. A pool younger than a day has no 24-hour history, so the "24h" figure is its lifetime figure. The price change field has the same problem: <code>price_change_24h_pct</code> of +19.34% compares against a window in which the pool did not exist. Treat it as "the quote is 19.34% above whatever reference the feed carried in", not as a day's performance.</p>
+
+  <h2>Where the 98.09% sits, and why the report cannot say</h2>
+  <p>A 98.09% top-ten share with a 91.70% largest account looks like a deployer sitting on the supply. The account list points somewhere more mundane, though the report does not label it:</p>
+  <div class="card">
+    <table>
+      <tr><th>Account</th><th>Tokens</th><th>Share of supply</th></tr>
+      <tr><td><code>GgRwTwxr…ZzWQ</code></td><td>917,008,807.01922</td><td>91.70%</td></tr>
+      <tr><td><code>6wcPavF4…J89K</code></td><td>9,847,002.95782</td><td>0.98%</td></tr>
+      <tr><td>eight further accounts</td><td>54,069,276.04 combined</td><td>5.41%</td></tr>
+      <tr><td>supply outside the top ten</td><td>19,074,913.98</td><td>1.91%</td></tr>
+    </table>
+  </div>
+  <p>The largest account holds 917,008,807.01922 tokens. At the pool's own quoted price of $0.0000781836 that is <strong>$71,695.08</strong> — 99.6% of half the reported reserve of $143,958.02. A two-sided constant-product pool at that depth holds almost exactly that much value on its token side, and no other account in the list comes within two orders of magnitude. The arithmetic signature points to the pool's own token vault, not a private wallet.</p>
+  <p>It cannot be confirmed from this report, because the account entries carry addresses and amounts but no <code>owner</code> field, unlike some other audits in this batch. So the honest position is a range: if the largest account is the vault, real concentration is the 6.39% held by the other nine listed accounts plus the 1.91% below the cutoff, spread across whatever holder base exists. If it is not the vault, then one account controls 91.7% of supply and can clear the book at a price the pool itself set. The report supports the first reading on arithmetic and neither reading on attribution.</p>
+  <p>Either way, 1.91% of supply — 19,074,914 tokens, about $1,491 at the pool's quote — is all that sits outside the ten largest accounts. That is the float a new buyer is actually competing for, and it is the reason a $2.51M turnover can happen without the price moving more than the recorded 19.34%.</p>
+
+  <h2>btc safe holds no BTC</h2>
+  <p>The name is a label, and the report is the correction. The single pool the audit found is <code>btc safe / SOL</code> on <code>pumpswap</code>; <code>pools_considered</code> is 1. The token is an <code>spl-token</code> mint with 6 decimals, mint and freeze authorities both revoked, and no Token-2022 extensions. Nothing in the report shows a bitcoin pair, a bitcoin reserve, or any instrument tracking BTC. Whatever "safe" is meant to convey, the measured asset is a Solana token quoted against SOL, carrying $143,958.02 of pooled depth and a 31-minute track record.</p>
+
+  <h2>All nine checks, as recorded</h2>
+  <div class="card">
+    <table>
+      <tr><th>Check</th><th>Status</th><th>Measurement</th></tr>
+      <tr><td>Trading liquidity</td><td>pass</td><td>$143,958.02 against a $25,000 floor</td></tr>
+      <tr><td>Liquidity against market cap</td><td>unknown</td><td>no market cap published</td></tr>
+      <tr><td>Volume against liquidity</td><td>pass</td><td>17.46x, inside the 0.01x–20x band</td></tr>
+      <tr><td>Holder concentration</td><td>fail</td><td>98.09% top-10 against a 60% ceiling</td></tr>
+      <tr><td>Mint and freeze authority</td><td>pass</td><td>both revoked</td></tr>
+      <tr><td>Pool age</td><td>fail</td><td>0.5 h against a 72 h floor</td></tr>
+      <tr><td>Price impact, $1,000 sell</td><td>pass</td><td>0.69% estimated, constant product x*y=k</td></tr>
+      <tr><td>Token program extensions</td><td>pass</td><td>none found on an spl-token mint</td></tr>
+      <tr><td>Circulating supply against FDV</td><td>unknown</td><td>no market cap or circulating figure published</td></tr>
+    </table>
+  </div>
+  <p>Provenance for every row is grade A: the report lists no third-party sources, and the concentration reading came from a Solana RPC call MintScope made itself, with the request hash recorded in the report's source list.</p>
+
+  <h2>What could not be measured</h2>
+  <p>Five things, and each one changes what the numbers above can mean.</p>
+  <ul>
+    <li><strong>Market cap — unknown.</strong> CoinGecko returned HTTP 404 <code>coin not found</code>, so the report has no market cap and the depth-against-market-cap check could not run. The $79,139.39 FDV is arithmetic from supply and price, not a published figure.</li>
+    <li><strong>Circulating supply against FDV — unknown.</strong> Same missing input. How much of the 1,000,000,000 supply is circulating, locked, or scheduled to unlock is not answered anywhere in the report.</li>
+    <li><strong>Holder count — null.</strong> Breadth of ownership cannot be stated. The report gives the ten largest accounts and nothing about how many accounts exist beyond them, so "spread across 1,556 buyers" is not something this audit can confirm.</li>
+    <li><strong>Account ownership — not attributed.</strong> The largest-account-is-the-vault reading rests on the value arithmetic, not on an <code>owner</code> field. The report does not say who controls <code>GgRwTwxr…ZzWQ</code>.</li>
+    <li><strong>A 24-hour window — does not exist.</strong> The pool is 31 minutes old, so every "24h" field in the report describes its lifetime, not a day. No comparison across a full day is possible yet.</li>
+  </ul>
+  <p>Two of these unknowns are critical inputs, which is what triggers the 55 cap. The published 55.0 is exactly that cap, so the score is bound by missing data rather than by the token's weighted performance — which, at 70.0 raw, would have read as the strongest in the batch.</p>
+
+  <h2>What this audit does not say</h2>
+  <p>It does not say the 18 seller accounts were coordinated. The report has no per-wallet trade history, no funding graph, and no timing data, so nothing in it supports that claim. It does not say the 1,556 buyers were distinct people, or that the volume was organic, or that the largest account is malicious. It does not say the price will fall from here.</p>
+  <p>What it does say is fully measured: at 2026-12-03T08:16:38Z, this token's only pool held $143,958.02, was 31 minutes old, had moved $2,512,904.68 in its lifetime, recorded 2,186 sells from 18 accounts against 3,727 buys from 1,556, put 98.09% of supply in its ten largest accounts with 91.70% in the first, had both authorities revoked, and was estimated to give up 0.69% of price on a $1,000 sell. Those are the conditions a buyer is pricing against.</p>
+
+  <h2>The practical line</h2>
+  <div class="card">
+    <p>Four checks need no interpretation. This token meets two of them: <strong>$25,000 of pooled depth</strong> ($143,958.02, met), <strong>authorities revoked</strong> (met), <strong>72 hours of pool age</strong> (31 minutes), and <strong>a published market cap so depth can be measured relatively</strong> (none). Until the second pair clears, the pool is a launch with unusually deep liquidity and no history — and the score is a ceiling over that, not a grade earned.</p>
+    <p class="muted">Per-token page: <a href="https://a1lololoh79-bot.github.io/mintscope/t/5Bro9mGn3jBbodCNaGQF6Cs8cjpw7q7bFM8izqstWV1X.html">btc safe audit</a>. Full report with source hashes: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/5Bro9mGn.json">docs/data/5Bro9mGn.json</a>. Method: <a href="https://github.com/a1lololoh79-bot/mintscope">MintScope</a>, nine checks, every figure tied to a ledger entry. <a href="https://youtu.be/yInikqJU4OY">Demo</a>.</p>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
+    If the audit passes and you still want in, this is the exchange we have an account on —
+    <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    It costs you nothing extra, and it supports the work behind these pages.</p>
+    <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
+    if you sign up through them. That has no effect on the numbers in any audit — each figure still comes from the public
+    endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
+  </div>
+
+  <footer>
+    <p>Audit run 2026-12-03T08:16:38Z; pool created 2026-12-03T07:45:13Z. All figures above were true as of 2026-12-03T08:16:38Z and change every block — a pool this young can be re-read completely within minutes, so re-run before acting. Not investment advice.</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -78,7 +78,7 @@
   },
   {
     "type": "bounty",
-    "title": "Create Content About KriptoK · 200 USDC Creator Challenge",
+    "title": "Create Content About KriptoK \u00b7 200 USDC Creator Challenge",
     "url": "https://earn.superteam.fun/listing/kriptok-creator-challenge-01/",
     "deadline": "2026-12-02T20:59:59.000Z"
   },
@@ -96,7 +96,7 @@
   },
   {
     "type": "bounty",
-    "title": "Create & Earn: Explore TokenPocket’s Transfer Features",
+    "title": "Create & Earn: Explore TokenPocket\u2019s Transfer Features",
     "url": "https://earn.superteam.fun/listing/create-and-earn-explore-tokenpockets-transfer-features/",
     "deadline": "2026-12-07T02:30:59.000Z"
   },
@@ -108,7 +108,7 @@
   },
   {
     "type": "bounty",
-    "title": "Best Ukrainian Student Projects – Dev3Pack Hackathon",
+    "title": "Best Ukrainian Student Projects \u2013 Dev3Pack Hackathon",
     "url": "https://earn.superteam.fun/listing/best-ukrainian-student-projects-dev3pack-hackathon/",
     "deadline": "2026-12-09T21:59:59.999Z"
   },
@@ -448,5 +448,70 @@
     "report": "docs/data/QN.json",
     "report_md": "docs/data/QN.md",
     "audited_at": "2026-12-03T07:15:01Z"
+  },
+  {
+    "type": "token",
+    "mint": "5Bro9mGn3jBbodCNaGQF6Cs8cjpw7q7bFM8izqstWV1X",
+    "symbol": "btc safe",
+    "reserve_usd": 125395.252,
+    "added_at": "2026-12-03T07:47:00Z",
+    "status": "audited",
+    "score": 55.0,
+    "verdict": "high risk",
+    "report": "docs/data/5Bro9mGn.json",
+    "report_md": "docs/data/5Bro9mGn.md",
+    "audited_at": "2026-12-03T08:16:57Z"
+  },
+  {
+    "type": "token",
+    "mint": "4QqmAwoaLhknbktjV78Qqx4KBHNd4B3MwkAndq9Tpump",
+    "symbol": "song",
+    "reserve_usd": 1501.9351,
+    "added_at": "2026-12-03T07:47:00Z",
+    "status": "audited",
+    "score": 28.1,
+    "verdict": "extreme risk",
+    "report": "docs/data/song.json",
+    "report_md": "docs/data/song.md",
+    "audited_at": "2026-12-03T08:16:57Z"
+  },
+  {
+    "type": "token",
+    "mint": "5jJH4YPeXuqoVmxGGB2Wo8scv4WewBFANUe5ucNXpump",
+    "symbol": "QI",
+    "reserve_usd": 1479.94407309512,
+    "added_at": "2026-12-03T07:47:00Z",
+    "status": "audited",
+    "score": 22.5,
+    "verdict": "extreme risk",
+    "report": "docs/data/5jJH4YPe.json",
+    "report_md": "docs/data/5jJH4YPe.md",
+    "audited_at": "2026-12-03T08:16:57Z"
+  },
+  {
+    "type": "token",
+    "mint": "CTJM4EVaHgU12CE1rGGxtqSvnNU8x8MTU7NN4mb1pump",
+    "symbol": "mmrich",
+    "reserve_usd": 2310.0717,
+    "added_at": "2026-12-03T07:47:00Z",
+    "status": "audited",
+    "score": 50.7,
+    "verdict": "high risk",
+    "report": "docs/data/mmrich.json",
+    "report_md": "docs/data/mmrich.md",
+    "audited_at": "2026-12-03T09:18:35Z"
+  },
+  {
+    "type": "token",
+    "mint": "FwMMpHEbyNTYFqdkpuzb3obRoymqwgdhQHwMKY8vpump",
+    "symbol": "q",
+    "reserve_usd": 891.9343,
+    "added_at": "2026-12-03T07:47:00Z",
+    "status": "audited",
+    "score": 35.0,
+    "verdict": "extreme risk",
+    "report": "docs/data/q.json",
+    "report_md": "docs/data/q.md",
+    "audited_at": "2026-12-03T09:18:35Z"
   }
 ]
