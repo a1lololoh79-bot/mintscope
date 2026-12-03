@@ -43,6 +43,8 @@ def deepseek_balance() -> dict:
                                      headers={"Authorization": f"Bearer {key}"})
         d = json.loads(urllib.request.urlopen(req, timeout=20).read())
         usd = cny = None
+        # DeepSeek keeps two independent wallets. The USD figure sitting still while the
+        # CNY figure falls means the calls are billing against CNY, so both are recorded.
         for info in (d.get("balance_infos") or []):
             cur = (info.get("currency") or "").upper()
             val = float(info.get("total_balance") or 0)
@@ -180,7 +182,26 @@ def main() -> int:
         with LEDGER.open("a") as f:
             f.write(json.dumps(row) + "\n")
 
-    print(f"deepseek  ${ds.get('usd')} {'(' + str(ds.get('reason')) + ')' if ds.get('reason') else ''}")
+    print(f"deepseek  ${ds.get('usd')} usd / Y{ds.get('cny')} cny"
+          f"{'  (' + str(ds.get('reason')) + ')' if ds.get('reason') else ''}")
+    prev = None
+    if LEDGER.exists():
+        for line in reversed(LEDGER.read_text().splitlines()):
+            if line.strip():
+                try:
+                    row_prev = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if row_prev.get("kind") == "snapshot" and row_prev.get("captured_at") != row.get("captured_at"):
+                    prev = row_prev
+                    break
+    if prev and isinstance(prev.get("deepseek_cny"), (int, float)) and isinstance(ds.get("cny"), (int, float)):
+        d_cny = round(prev["deepseek_cny"] - ds["cny"], 2)
+        d_usd = (round(prev.get("deepseek_usd") - ds.get("usd"), 2)
+                 if isinstance(prev.get("deepseek_usd"), (int, float)) and isinstance(ds.get("usd"), (int, float)) else "unknown")
+        print(f"spend     since {str(prev.get('captured_at'))[:16]}Z: CNY {d_cny:.2f}, USD {d_usd}")
+        if abs(d_cny) > 0.01 and d_usd == 0:
+            print("NOTE: spend is landing on the CNY wallet while USD is unchanged. Budget in CNY.")
     print(f"x credits ${x.get('total')}  paid={x.get('paid')} free={x.get('free')}"
           f"{'  (' + str(x.get('reason')) + ')' if x.get('reason') else ''}")
     print(f"audits    {c['audits']}   x posts {c['x_posts']}")
