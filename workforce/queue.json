@@ -519,21 +519,39 @@
     "mint": "9U8HjVecyLcWfJYL1fNk4CjhbiNYQff8XoZxTR9Ppump",
     "symbol": "QNTM",
     "reserve_usd": 51.9212,
-    "added_at": "2026-12-03T09:49:20Z"
+    "added_at": "2026-12-03T09:49:20Z",
+    "status": "audited",
+    "score": 35.0,
+    "verdict": "extreme risk",
+    "report": "docs/data/QNTM.json",
+    "report_md": "docs/data/QNTM.md",
+    "audited_at": "2026-12-03T10:21:03Z"
   },
   {
     "type": "token",
     "mint": "BpJvSQbzxAD5Zx4QJiDAwDV6sVZAjnzyS3CBnpkkpump",
     "symbol": "GLV",
     "reserve_usd": 2703.48924083174,
-    "added_at": "2026-12-03T09:49:20Z"
+    "added_at": "2026-12-03T09:49:20Z",
+    "status": "audited",
+    "score": 35.0,
+    "verdict": "extreme risk",
+    "report": "docs/data/GLV.json",
+    "report_md": "docs/data/GLV.md",
+    "audited_at": "2026-12-03T10:21:03Z"
   },
   {
     "type": "token",
     "mint": "ATGPooBnGwVBp7vVqVeagCGecCABErKnMeFt9EBAWSJK",
     "symbol": "kittylick",
     "reserve_usd": 1462.6805,
-    "added_at": "2026-12-03T09:49:20Z"
+    "added_at": "2026-12-03T09:49:20Z",
+    "status": "audited",
+    "score": 35.0,
+    "verdict": "extreme risk",
+    "report": "docs/data/ATGPooBn.json",
+    "report_md": "docs/data/ATGPooBn.md",
+    "audited_at": "2026-12-03T10:21:03Z"
   },
   {
     "type": "token",
