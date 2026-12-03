@@ -207,7 +207,9 @@ that regresses to B will say so instead of hiding it.</p>
 {rows}
 </table></div>
 {AFFILIATE}
-<p class="muted">Machine-readable: <a href="tokens.json">tokens.json</a> &middot; the growing
+<p class="muted">Figures as of the newest audit below ({entries[0]["generated_at"] if entries else "n/a"});
+on-chain data changes every block, so re-run the audit before acting.
+Machine-readable: <a href="tokens.json">tokens.json</a> &middot; the growing
 <a href="data/watch-archive.jsonl">watch archive</a> (one timestamped line per token per cycle,
 which is the thing a clone cannot copy). Re-run any audit yourself with the
 <a href="https://github.com/a1lololoh79-bot/mintscope">open-source CLI</a>. Not investment advice.</p>

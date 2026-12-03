@@ -29,6 +29,9 @@ NOT_ADVICE = re.compile(r"not investment advice", re.I)
 PROHIBITED = ("guaranteed", "risk-free", "will make you", "can't lose", "cannot lose", "guaranteed funded")
 JURISDICTION = re.compile(r"restricted (jurisdiction|countr)|not available in|geoblock", re.I)
 SOURCE_LINK = re.compile(r"(github\.com/[^\"']*(data|blob)|docs/data/|source)", re.I)
+# A figure without a date is a claim with an expiry nobody can see.
+DATED = re.compile(r"20\d\d-\d\d-\d\d")
+STALENESS_NOTICE = re.compile(r"(as of|changes every block|re-run (the )?(audit|before acting))", re.I)
 MALAYSIA = re.compile(r"malaysia", re.I)
 FIGURES = re.compile(r"(\$\s?[\d,]{2,}|\d+(\.\d+)?%)")
 
@@ -89,6 +92,11 @@ def check_page(path: Path) -> dict:
     # C7 sourced figures
     if FIGURES.search(text) and not SOURCE_LINK.search(html):
         findings.append(("C7", "figures present without a source/dataset link"))
+
+    # C9 dated figures: a number that never expires is a number nobody can check
+    if FIGURES.search(text) and not (DATED.search(text) and STALENESS_NOTICE.search(text)):
+        findings.append(("C9", "figures without a date and a staleness notice "
+                               "(\"as of <timestamp> ... data changes every block\")"))
 
     return {"page": str(path), "affiliate_links": affiliate, "findings": findings,
             "verdict": "pass" if not findings else "fail"}
