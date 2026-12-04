@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Toad Cat: $17.62 in the pool, 98.27% price impact on a $1,000 sell</title>
+<meta name="description" content="A single-token audit of The Toad Cat (TOAD), as of 2026-12-04T10:06:19Z: $17.62 pooled, 1.6 hours of pool age, 48.08% of supply in one wallet, four checks passing, and a score of 45.4 that a $1.04 pool beat an hour later.">
+<link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/toad-17-dollars-pooled-liquidity.html">
+<style>
+ :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:780px; margin:0 auto; padding:46px 24px 80px; }
+  h1 { font-size:34px; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em; }
+  h2 { font-size:22px; margin:32px 0 10px; }
+  .lede { font-size:19px; color:var(--muted); margin:0 0 26px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:18px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; background:#eef1f4; padding:1px 5px; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  a { color:#0b6bcb; }
+  .muted { color:var(--muted); font-size:14px; }
+  blockquote { margin:18px 0; padding:12px 18px; border-left:4px solid #e8710a; background:#fff; }
+  .big { font-size:28px; font-weight:700; }
+  ul { padding-left:22px; }
+  li { margin:8px 0; }
+  footer { margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted"><a href="https://a1lololoh79-bot.github.io/mintscope/">MintScope</a> · single-token audit</p>
+  <h1>The Toad Cat: $17.62 in the pool, 98.27% price impact on a $1,000 sell</h1>
+  <p class="lede">One audit of TOAD, generated as of 2026-12-04T10:06:19Z and stored in <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/TOAD.json">docs/data/TOAD.json</a>. Its only pool was created at 2026-12-04T08:33:02Z, which made it 1.6 hours old when the nine checks ran. Provenance grade A: every figure came from a fetch this tool made itself, and the response hash for each one sits in the source ledger.</p>
+
+  <h2>The headline numbers</h2>
+  <div class="card">
+    <table>
+      <tr><th>Measure</th><th>Result</th></tr>
+      <tr><td>Pooled liquidity</td><td><span class="big">$17.62</span></td></tr>
+      <tr><td>Pool volume, 24h window</td><td>$134.58 across 113 swaps (53 buys, 60 sells)</td></tr>
+      <tr><td>Distinct buyers / sellers</td><td>5 / 4</td></tr>
+      <tr><td>Pool volume, last hour</td><td>$0.00</td></tr>
+      <tr><td>Volume against liquidity</td><td>7.64x, inside the 0.01x to 20x band, recorded as a pass</td></tr>
+      <tr><td>Pool age at audit</td><td>1.6 h, created 2026-12-04T08:33:02Z</td></tr>
+      <tr><td>Price change, 24h field</td><td>-98.85%, with a caveat on the window below</td></tr>
+      <tr><td>Estimated price impact, $1,000 sell</td><td><span class="big">98.27%</span></td></tr>
+      <tr><td>Supply</td><td>1,991,515,609.315573 tokens, 6 decimals</td></tr>
+      <tr><td>FDV, as reported</td><td>$42.83</td></tr>
+      <tr><td>Top-10 share, raw</td><td>100.00%: curve account 51.86%, one wallet 48.08%, one wallet 0.06%</td></tr>
+      <tr><td>Top-10 share, pool custody excluded</td><td>48.14%</td></tr>
+      <tr><td>Mint and freeze authority</td><td>both revoked</td></tr>
+      <tr><td>Token program</td><td><code>spl-token-2022</code> with <code>metadataPointer</code> and <code>tokenMetadata</code></td></tr>
+      <tr><td>Checks</td><td>4 pass, 0 warn, 3 fail, 2 unknown</td></tr>
+      <tr><td>Score, published</td><td><span class="big">45.4</span> / 100, verdict "high risk"</td></tr>
+      <tr><td>Cap named by the two unknowns</td><td>55.0</td></tr>
+    </table>
+  </div>
+  <p>Liquidity fails at weight 0.20 and returns zero. Pool age fails at 1.6 hours against a 72 hour floor. The impact estimate follows from the depth, at 98.27% for a $1,000 sell. The two unknowns are the checks that need a market cap.</p>
+  <p>Four checks pass. Authorities are revoked and the token carries no transfer-altering extension. The ten largest accounts hold 48.14% of supply once the curve is excluded, under the 60% ceiling.</p>
+
+  <h2>Where 45.4 comes from</h2>
+  <p>The report's weights sum to 1.00, and the two unknown checks carry 0.14 and 0.06. Unknown checks leave the denominator, so the published score divides by 0.80. The passing checks contribute volume against liquidity at 0.10 and a score of 1.0, concentration at 0.16 and a score of 0.5186, authorities at 0.13 and 1.0, and extensions at 0.05 and 1.0. Those add to 0.363. Divide by 0.80 and the result is 0.4537, which rounds to 45.4. The raw weighted sum is also 45.4, so the published figure is not sitting on the 55 ceiling the unknowns impose.</p>
+  <p>That arithmetic matters for reading the headline. A score of 45.4 here is four rule outcomes with two checks missing, not a weighted average of market quality. The pool can lose another $16 and the score would not move, because the liquidity check is already at zero.</p>
+
+  <h2>The liquidity floor cannot tell $1.04 from $17.62</h2>
+  <p>$17.62 against the $25,000 floor is 0.07% of the depth the rule asks for. Below a quarter of the floor, $6,250, the check returns zero, so $17.62 and $1.04 land in the same bucket. An audit of a different token is the cleanest control. LMAO, mint <code>4UMuHCzJzGGSyXt8kPmyiHoFnzsW9xwxAuPueN3Qpump</code>, was audited at 2026-12-04T11:07:44Z with $1.0383 in its pool. That is 17 times less depth than TOAD, and it scored 47.1, which is 1.7 points higher.</p>
+  <p>The gap comes from two other checks. LMAO's concentration check passed at 5.0% of supply in ten wallets against TOAD's 48.14%, and at weight 0.16 that difference is worth 8.6 points once divided by 0.80. LMAO's turnover ratio came back as a warning at 267.3x and cost 6.9 points. Together those two move the score by the 1.7 points that separate the pair. Liquidity scored 0.0 on both audits.</p>
+  <p>LMAO's concentration pass has its own reading. The report puts 95.01% of that supply in pool custody and 4.99% across the ten largest wallets, so the check passes because almost nothing has left the pool. In both audits, the highest-weight check that distinguishes them is a measure of where supply sits, not of what it can be sold for.</p>
+
+  <h2>Five buyers, four sellers, and nothing in the last hour</h2>
+  <p>The pool's whole volume record is 113 swaps between five buying wallets and four selling wallets, $134.58 in total, and <code>volume_1h_usd</code> at 0.00. Since the pool is 1.6 hours old, the 24h figure is the pool's entire life rather than a rolling day. Turnover passes at 7.64x, and that pass is arithmetic on a small denominator: $134.58 divided by $17.62. The ratio describes churn relative to depth, and at this size it describes nine wallets rather than a market.</p>
+
+  <h2>The 48.08% wallet has no identified owner</h2>
+  <p><code>holder_breakdown</code> lists four accounts. The first holds 1,032,866,592.318 tokens and is labelled <code>pump.fun bonding curve</code>, which is 51.86% of supply. The second holds 957,536,022.418 tokens in a plain wallet, 48.08%. The third holds 1,112,994.579 tokens, 0.06%. The fourth holds zero. The report's own note on the 48.08% wallet reads:</p>
+  <blockquote>"One wallet holds 48.08% of supply. Pool vaults are often system-owned too, so this may be liquidity custody rather than an insider. Treat it as unconfirmed until the owner is identified."</blockquote>
+  <p>The concentration check scores 0.5186, which is 1 minus the 0.4814 wallet share. One account that could sell half the supply, or could be a custody address, produces the same number.</p>
+
+  <h2>The -98.85% field is older than the pool</h2>
+  <p><code>price_change_24h_pct</code> reads -98.85. The pool was created 1.6 hours before the audit, so the field cannot describe 24 hours of this pool's own trading. The report carries no reference price for the field, and its <code>change_24h_pct</code> on the token subject is null. The honest reading is that the upstream feed returned -98.85% against a base the report does not expose. It is a label with an unexplained starting point, not a measured daily loss.</p>
+
+  <h2>What could not be measured</h2>
+  <ul>
+    <li><strong>Liquidity against market cap, unknown at weight 0.14.</strong> CoinGecko returned HTTP 404 <code>coin not found</code>, so <code>market_cap_usd</code> is null and $17.62 has no denominator. This is the critical unknown behind the 55 cap.</li>
+    <li><strong>Circulating supply against FDV, unknown at weight 0.06.</strong> Same missing market cap. FDV is $42.83, and how much of the 1.99 billion supply is circulating or scheduled to unlock appears nowhere in the report.</li>
+    <li><strong>Holder count, not published.</strong> <code>holder_count</code> is null. The report lists four accounts, so 48.14% cannot be extended to a statement about holders outside that list.</li>
+    <li><strong>The window behind the 24h price change.</strong> No reference price and no timestamp for the base are recorded, and the pool is younger than the label.</li>
+    <li><strong>Who controls the 48.08% wallet, and whether it is the pool's own vault.</strong> The report labels the account a wallet and says the question is unconfirmed.</li>
+  </ul>
+
+  <h2>What this audit does not say</h2>
+  <p>It does not say the token is fraudulent, and it holds no per-wallet trade record that could support a claim about intent. The failures are depth and age, which on a pool this young is close to a statement about how little has happened yet. The structural checks that did run came back clean.</p>
+  <p>What it does say is dated and narrow: at 2026-12-04T10:06:19Z the pool held $17.62, was 1.6 hours old, had taken $134.58 across 113 swaps with none in the previous hour, and a $1,000 sell was estimated to move the price 98.27%. One wallet held 48.08% of supply, with the ownership unresolved in the report.</p>
+
+  <h2>The practical line</h2>
+  <div class="card">
+    <p>Four conditions, and this token meets one: <strong>72 hours of pool age</strong> (1.6 h), <strong>$25,000 of pooled depth</strong> ($17.62), <strong>a published market cap so depth can be measured relative to size</strong> (none), and <strong>authorities revoked</strong> (met).</p>
+    <p>A fifth belongs next to the first four: read the turnover ratio alongside the dollar volume behind it, since 7.64x on $134.58 and 267.3x on $277.58 are both small numbers wearing the same units as a real market.</p>
+    <p class="muted">Token page: <a href="https://a1lololoh79-bot.github.io/mintscope/t/SS76rmoAJFa22BLG1UWC4s7DjPAss5oDKmRjtcnpump.html">TOAD audit</a>. Full report with source hashes: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/TOAD.json">docs/data/TOAD.json</a>. Control audit: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/4UMuHCzJ.json">docs/data/4UMuHCzJ.json</a>. Queue: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/workforce/queue.json">workforce/queue.json</a>. Method: <a href="https://github.com/a1lololoh79-bot/mintscope">MintScope</a>, nine checks, every figure tied to a ledger entry.</p>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
+    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    It costs you nothing extra, and it supports the work behind these pages.</p>
+    <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
+    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
+    endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
+  </div>
+
+  <footer>
+    <p>Audit generated 2026-12-04T10:06:19Z; pool created 2026-12-04T08:33:02Z; sources fetched 2026-12-04T10:06:18Z to 10:06:19Z. These figures are a snapshot as of that timestamp and change every block, so re-run before acting. Not investment advice.</p>
+  </footer>
+</div>
+</body>
+</html>
