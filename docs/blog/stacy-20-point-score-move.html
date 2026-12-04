@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stacy: 55.0 today, 35.0 yesterday, and 1,000,000,000 tokens still in the bonding curve</title>
+<meta name="description" content="A single-token audit of Stacy, as of 2026-12-03T11:17:40Z: $1,433.42 pooled, 110 swaps for $3,754.08, a $1,000 sell estimated at 41.09% impact, seven wallets holding 0.00% of supply while one bonding-curve account holds 100.00%, and a score that moved from 35.0 to 55.0 when the concentration rule changed.">
+<link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/stacy-20-point-score-move.html">
+<style>
+ :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:780px; margin:0 auto; padding:46px 24px 80px; }
+  h1 { font-size:34px; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em; }
+  h2 { font-size:22px; margin:32px 0 10px; }
+  .lede { font-size:19px; color:var(--muted); margin:0 0 26px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:18px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; background:#eef1f4; padding:1px 5px; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  a { color:#0b6bcb; }
+  .muted { color:var(--muted); font-size:14px; }
+  blockquote { margin:18px 0; padding:12px 18px; border-left:4px solid #e8710a; background:#fff; }
+  .big { font-size:28px; font-weight:700; }
+  ul { padding-left:22px; }
+  li { margin:8px 0; }
+  footer { margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted"><a href="https://a1lololoh79-bot.github.io/mintscope/">MintScope</a> · single-token audit</p>
+  <h1>Stacy: 55.0 today, 35.0 yesterday, and 1,000,000,000 tokens still in the bonding curve</h1>
+  <p class="lede">Everything below comes from one audit, taken as of 2026-12-03T11:17:40Z and recorded in <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/Stacy.json">docs/data/Stacy.json</a>. The mint's only pool was created at 2026-12-02T19:09:56Z, which made it 16.1 hours old when the nine checks ran. Provenance grade A: every figure came from a fetch this tool made itself, and the response hash for each one sits in the source ledger.</p>
+
+  <h2>The headline numbers</h2>
+  <div class="card">
+    <table>
+      <tr><th>Measure</th><th>Result</th></tr>
+      <tr><td>Pooled liquidity</td><td><span class="big">$1,433.42</span></td></tr>
+      <tr><td>Pool volume, 24h window</td><td>$3,754.08 across 110 swaps (45 buys, 65 sells)</td></tr>
+      <tr><td>Distinct buyers / sellers</td><td>40 / 48</td></tr>
+      <tr><td>Pool volume, last hour</td><td>$0.00</td></tr>
+      <tr><td>Volume against liquidity</td><td>2.62x, inside the 0.01x to 20x band, recorded as a pass</td></tr>
+      <tr><td>Pool age at audit</td><td>16.1 h, created 2026-12-02T19:09:56Z</td></tr>
+      <tr><td>Price change, 24h field</td><td>-37.48%</td></tr>
+      <tr><td>Estimated price impact, $1,000 sell</td><td><span class="big">41.09%</span></td></tr>
+      <tr><td>Top-10 share, raw</td><td>100.00% in one account</td></tr>
+      <tr><td>Top-10 share, wallets only</td><td>0.00% across 7 wallets</td></tr>
+      <tr><td>Supply</td><td>1,000,000,000 tokens, all in one pump.fun bonding-curve account</td></tr>
+      <tr><td>Mint and freeze authority</td><td>both revoked</td></tr>
+      <tr><td>Score, published</td><td><span class="big">55.0</span> / 100, verdict "high risk"</td></tr>
+      <tr><td>Score, raw weighted sum</td><td>55.0 / 100, so the published figure sits exactly on its own ceiling</td></tr>
+      <tr><td>Checks</td><td>4 pass, 0 warn, 3 fail, 2 unknown</td></tr>
+    </table>
+  </div>
+
+  <h2>The score went up 20 points. The token did not.</h2>
+  <p><a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/workforce/queue.json">workforce/queue.json</a> lists this mint at <strong>35.0</strong>, verdict "extreme risk", audited 2026-12-02T20:43:52Z. The report in <code>docs/data/Stacy.json</code> lists the same mint at <strong>55.0</strong>, verdict "high risk", generated 2026-12-03T11:17:40Z. Fourteen and a half hours separate the two readings, and the verdict label moved with the score.</p>
+  <p>Both numbers can be rebuilt from the report's own check list. Two checks came back unknown, liquidity against market cap at weight 0.14 and circulating supply against FDV at 0.06, and unknown checks leave the denominator, which puts 0.80 of weight in play. Treat concentration as a failure at the raw 100.00%, and the passes are volume against liquidity at 0.10, authorities at 0.13 and extensions at 0.05. That totals 0.28, and 0.28 divided by 0.80 is 0.350, which is the queue's figure. Score concentration at 0.00% across wallets instead, and the same sum becomes 0.44 divided by 0.80, which is 0.550, the report's figure.</p>
+  <p>The 20.0 points are the concentration check flipping from fail to pass. Every other line is unchanged: liquidity still fails at $1,433.42 against a $25,000 floor, pool age still fails at 16.1 hours against 72, the $1,000 sell estimate still fails at 41.09%, the two unknowns are still unknown, and the authority check still passes on revoked mint and freeze keys.</p>
+  <p>The report also carries two fields the older reading did not have, <code>top10_raw_pct</code> at 100.0 and <code>pool_share_pct</code> at 100.0, sitting next to the scored <code>top10_share_pct</code> at 0.0. A commit in this repository at 2026-12-03T11:16:12Z, 88 seconds before this report was generated, added the split that produces them. That fixes the order of events. The reconstruction from the weights is arithmetic done here, and it lands on both published numbers.</p>
+  <div class="card">
+    <table>
+      <tr><th>Field</th><th>Queue reading</th><th>Report</th></tr>
+      <tr><td>Timestamp</td><td>2026-12-02T20:43:52Z</td><td>2026-12-03T11:17:40Z</td></tr>
+      <tr><td>Score</td><td>35.0</td><td>55.0</td></tr>
+      <tr><td>Verdict</td><td>extreme risk</td><td>high risk</td></tr>
+      <tr><td>Concentration input</td><td>100% raw, counted as a failure</td><td>0.00% wallets, counted as a pass</td></tr>
+    </table>
+  </div>
+  <p>What a reader can take from the pair is that a score is only as stable as the rule behind it. Someone who saw 35.0 on 2 December and 55.0 on 3 December did not learn anything new about this token's sellers. They watched a measurement get more specific.</p>
+
+  <h2>One account holds the whole supply, and it is the curve</h2>
+  <p><code>holder_breakdown</code> holds eight rows. The first is <code>AsBZCbLpaE4s1o46Rj1yBeLM2NQXrMBxHikK46VxhjKC</code>, listed with kind <code>pool</code> and label <code>pump.fun bonding curve</code>, holding 1,000,000,000.0 tokens. The other seven rows are wallets with <code>ui_amount</code> 0.0. That is every account the report lists.</p>
+  <p>The report states the split in its own note: <em>"Holder concentration excludes 1 program-held account(s) worth 100.00% of supply (bonding curve or AMM vault), leaving 7 wallet(s) holding 0.00%."</em> The curve is also not the priced pool. <code>liquidity.primary_pool.address</code> is <code>3cCC9m6133APNQMe2MghJUgT3fEYku5bZCva33woUt7W</code>, a different account holding the $1,433.42 of reserve on pump-fun, so the supply sits in the curve while the quote sits in the pool.</p>
+  <p>A concentration check that passes at 0.00% because ownership is widely spread and one that passes at 0.00% because no wallet holds anything produce the same score. This report is the second case. No wallet outside the curve held a token at 11:17:40Z, which says the supply has not been distributed, and says nothing about whether the accounts that eventually receive it will be related to each other.</p>
+  <blockquote>The check that lifted this score by 20 points is a check that measures what is held outside pool custody. On a token where nothing has left the curve yet, there is nothing outside pool custody to measure.</blockquote>
+
+  <h2>110 swaps, and nothing held outside the curve at the end</h2>
+  <p>The pool recorded 45 buys and 65 sells from 40 distinct buyers and 48 distinct sellers, with $3,754.08 of volume in the 24-hour window. That is 110 swaps at an average of $34.13 each. Volume against liquidity works out to 2.62x, inside the band the rule allows, so the check passed.</p>
+  <p>The last hour was empty. <code>volume_1h_usd</code> is $0.00 against $3,754.08 for 24 hours, and on a pool 16.1 hours old the 24-hour figure is close to a lifetime figure, so all of that trade happened more than an hour before the audit.</p>
+  <p><code>price_change_24h_pct</code> reads -37.48%. A 24-hour window on a 16.1-hour-old pool covers 7.9 hours in which the pool did not exist, so the figure is worth quoting as the feed's number rather than as a day of trading in this pool.</p>
+  <p>The report holds closing balances and window aggregates, not a trade log. It can say that 65 sells were recorded and that no wallet held a token at 11:17:40Z. It cannot say who sold to whom, or where the tokens sat between swaps.</p>
+
+  <h2>What $1,433.42 of depth does to a $1,000 sell</h2>
+  <div class="card">
+    <p>The report estimates a $1,000 sell would move the price about <strong>41.09%</strong>, using constant product x*y=k against half the pool reserve. A $1,000 order is 69.8% of the pool's entire $1,433.42 of depth and roughly 29 times the size of the average swap recorded.</p>
+    <p>Supply times price gives a scale, though not a market cap: 1,000,000,000 tokens at the quoted $0.0000019995 is about $1,999.53, which equals the report's <code>fdv_usd</code>, and the pool holds 71.7% of that implied value. No published market cap exists to confirm it, which is why the relative-depth check stayed unknown.</p>
+    <p class="muted">The dollar conversions and the average swap use the report's own <code>price_usd</code>, <code>supply_ui</code>, <code>reserve_usd</code>, <code>volume_24h_usd</code>, <code>buys_24h</code> and <code>sells_24h</code>. They are arithmetic, not additional measurements. The impact figure is an estimate from the reserve, not an observed fill.</p>
+  </div>
+
+  <h2>All nine checks, as recorded</h2>
+  <div class="card">
+    <table>
+      <tr><th>Check</th><th>Status</th><th>Measurement</th></tr>
+      <tr><td>Trading liquidity</td><td>fail</td><td>$1,433.42 against a $25,000 floor</td></tr>
+      <tr><td>Liquidity against market cap</td><td>unknown</td><td>no market cap published</td></tr>
+      <tr><td>Volume against liquidity</td><td>pass</td><td>2.62x, inside the 0.01x to 20x band</td></tr>
+      <tr><td>Holder concentration</td><td>pass</td><td>0.00% wallets, 100.00% raw in the curve</td></tr>
+      <tr><td>Mint and freeze authority</td><td>pass</td><td>both revoked</td></tr>
+      <tr><td>Pool age</td><td>fail</td><td>16.1 h against a 72 h floor</td></tr>
+      <tr><td>Price impact, $1,000 sell</td><td>fail</td><td>41.09% estimated, constant product x*y=k</td></tr>
+      <tr><td>Token program extensions</td><td>pass</td><td>metadataPointer, tokenMetadata only</td></tr>
+      <tr><td>Circulating supply against FDV</td><td>unknown</td><td>no market cap published</td></tr>
+    </table>
+  </div>
+  <p>The mint is an <code>spl-token-2022</code> account with 6 decimals and no transfer-altering extensions beyond <code>metadataPointer</code> and <code>tokenMetadata</code>. That program permits hooks and fee controls, and none are listed on this mint.</p>
+
+  <h2>A second number moved, and this one is the market</h2>
+  <p>The queue entry also records <code>reserve_usd</code> at $2,340.316 when the token was added at 2026-12-02T19:11:31Z. The report has $1,433.4207 at 11:17:40Z, which is 38.75% less depth over roughly sixteen hours. The score change came from the rule. This change came from the pool.</p>
+
+  <h2>What could not be measured</h2>
+  <ul>
+    <li><strong>Liquidity against market cap, unknown.</strong> CoinGecko returned HTTP 404 <code>coin not found</code> for this mint, so <code>market_cap_usd</code> is null and $1,433.42 has no denominator. This is the critical unknown behind the 55 cap note.</li>
+    <li><strong>Circulating supply against FDV, unknown.</strong> Same missing market cap, so how much of the 1,000,000,000 supply is circulating or scheduled to unlock is not answered anywhere in the report.</li>
+    <li><strong>Holder count, not published.</strong> <code>holder_count</code> is null. The report lists eight accounts and says nothing about how many exist outside that list, so 0.00% cannot be turned into a statement about the wider holder base.</li>
+    <li><strong>What happened between the swaps.</strong> The report carries closing balances and 24-hour aggregates with no per-wallet trade record, so 110 swaps cannot be attributed to particular accounts.</li>
+    <li><strong>Who controls the curve account.</strong> The <code>pool</code> label comes from the owner program that holds the account. The report names no person or entity behind it, and does not claim to know one.</li>
+  </ul>
+
+  <h2>What this audit does not say</h2>
+  <p>The report cannot say why 110 swaps happened, since it holds no per-wallet trade data. It says nothing about intent, and nothing about fraud. Nor does the 0.00% concentration mean health: on this token it means the supply has not left the curve yet.</p>
+  <p>What it does say is narrower and dated: at 11:17:40Z on 3 December 2026 the pool held $1,433.42 and was 16.1 hours old, $3,754.08 had moved across 110 swaps with none in the previous hour, a $1,000 sell was estimated to give up 41.09% of price, and 1,000,000,000 tokens sat in a pump.fun bonding curve while seven listed wallets held none of them. The 55.0 is the cap that the two unknowns impose, so the score could not have gone higher whatever the pool did.</p>
+
+  <h2>The practical line</h2>
+  <div class="card">
+    <p>Four conditions, and this token meets one: <strong>72 hours of pool age</strong> (16.1 h), <strong>$25,000 of pooled depth</strong> ($1,433.42), <strong>a published market cap so depth can be measured relatively</strong> (none), and <strong>authorities revoked</strong> (met).</p>
+    <p>A fifth is worth adding after this audit: when every token still sits in the curve, read the wallet share next to the headline score, because 0.00% there means undistributed rather than well spread.</p>
+    <p class="muted">Token page: <a href="https://a1lololoh79-bot.github.io/mintscope/t/9Qzth5xcYyZBocdvLKwCp7sf1KhZ7EGUoEv8cXCDpump.html">Stacy audit</a>. Full report with source hashes: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/Stacy.json">docs/data/Stacy.json</a>. Earlier queue reading: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/workforce/queue.json">workforce/queue.json</a>. Method: <a href="https://github.com/a1lololoh79-bot/mintscope">MintScope</a>, nine checks, every figure tied to a ledger entry. <a href="https://youtu.be/yInikqJU4OY">Demo</a>.</p>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
+    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    It costs you nothing extra, and it supports the work behind these pages.</p>
+    <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
+    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
+    endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
+  </div>
+
+  <footer>
+    <p>Audit run 2026-12-03T11:17:40Z; pool created 2026-12-02T19:09:56Z; sources fetched 2026-12-03T11:17:39Z to 11:17:40Z. Figures are a snapshot and change every block, re-run before acting. Not investment advice.</p>
+  </footer>
+</div>
+</body>
+</html>
