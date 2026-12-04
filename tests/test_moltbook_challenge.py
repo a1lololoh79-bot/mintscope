@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from post_moltbook import parse, solve, _value
+from post_moltbook import SUBTRACT, parse, solve, _value, window_match
 
 
 class RealChallengeTests(unittest.TestCase):
@@ -58,6 +58,29 @@ class RealChallengeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse("nO nUmBeRs hErE")
 
+    def test_tens_and_unit_split_into_separate_tokens_are_one_number(self):
+        # The live challenge that failed verification on 2026-12-04: "tW/eN tY
+        # tHrEe" reads as 20 then 3, and "lObSt" (out of "lobster") scored 0.889
+        # against "lost", so 23 + 7 came out as 20 - 3 = 17.
+        c = ("] A lO^bSt-Er S[wImS um lIkE] vElAwCiTeE aT tW/eN tY tHrEe cE nTiMeTeRs "
+             "]pEr sEcOnD- aNd^ aCcElErAtEs bY sEvEn, wHaT sIs tHe nEw sPeEd?")
+        self.assertEqual(parse(c)[:2], ([23, 7], "add"))
+        self.assertEqual(solve(c), "30.00")
+
+    def test_decimal_written_out_and_a_star_for_multiply(self):
+        # The live challenge of 2026-12-04: 35 newtons times "two point five".
+        # The star is the only multiply signal and "FiVee" carries a doubled
+        # letter, so this failed as 35 x 2 = 70.
+        c = ("A] LoOobssT- ErRr'S ClAw^ ExErTs- ThIrTy FiVee ] NeW- ToNs * TwO PoInT FiVee "
+             "/ MeTeRs PeR SeCoNd, HoW/ MuCh ImPuLsE DoEs ThEe Lo.b st Errr GeNerAte?")
+        self.assertEqual(parse(c)[:2], ([35, 2.5], "multiply"))
+        self.assertEqual(solve(c), "87.50")
+
+    def test_a_sentence_word_is_not_an_operation(self):
+        # "lobster" is not "lost", and swallowing it as a subtraction flips the
+        # sign of the answer without any parsing error to show for it.
+        self.assertIsNone(window_match("lobst", set(SUBTRACT)))
+        self.assertEqual(window_match("slo" + "ws", set(SUBTRACT)), "slows")
 
 if __name__ == "__main__":
     unittest.main()

@@ -36,6 +36,12 @@ DIVIDE = ("divided", "half", "split")
 # Order matters: "and" is filler in "swims at twenty and slows by five", so a
 # subtraction word has to win over a conjunction.
 OP_PRIORITY = (("multiply", MULTIPLY), ("divide", DIVIDE), ("subtract", SUBTRACT), ("add", ADD))
+# A mangled operation word is matched fuzzily only when the fragment is nearly
+# the word. "lObSt" (from "lobster") scored 0.889 against "lost" and turned a
+# 23 + 7 challenge into a subtraction, so the bar is 0.92 and the length may
+# differ by at most two letters.
+OP_FUZZY_CUTOFF = 0.92
+OP_FUZZY_LEN_GAP = 2
 # A mangled number is a letter run that is exactly a number word, or close enough
 # to one. "for" scores 0.857 against "four" and was being read as 4, which is how
 # 26 times 32 came out as 4 times 20. The fix is that only joined fragments are
@@ -104,7 +110,15 @@ def _value(chunk: str, fuzzy: bool = True) -> tuple[int, float] | None:
     35 plus 22 was answered as 35 plus 20.
     """
     if not fuzzy:
-        return (WORDS[chunk], 1.0) if chunk in WORDS else None
+        # A token on its own is still allowed a doubled letter ("FiVee"). The
+        # equal-length rule after collapsing doubles keeps "for" out of "four"
+        # and "then" out of "ten".
+        best = None
+        for word in WORDS:
+            hit = _spelling(word, chunk, cutoff=0.85)
+            if hit and (best is None or hit[1] > best[1]):
+                best = hit
+        return best
 
     whole = None
     for word in WORDS:
@@ -132,7 +146,7 @@ def _value(chunk: str, fuzzy: bool = True) -> tuple[int, float] | None:
     return whole
 
 
-def _candidates(toks: list[str]) -> list[tuple[int, int, int]]:
+def _candidates(toks: list[str]) -> list[tuple[int, int, float]]:
     """Every number in the token stream as (start, span, value), without reusing tokens."""
     out = []
     i = 0
@@ -147,7 +161,56 @@ def _candidates(toks: list[str]) -> list[tuple[int, int, int]]:
                 break
         else:
             i += 1
-    return out
+    return _merge_units(toks, out)
+
+
+def _merge_units(toks: list[str], cands: list[tuple[int, int, float]]) -> list[tuple[int, int, float]]:
+    """Join numbers that were split across tokens.
+
+    Two shattering patterns need this. "tW/eN tY tHrEe" arrives as four tokens,
+    three of which join to "twenty" and one that reads "three", so left alone
+    they are two numbers, 20 and 3, and a challenge asking 23 + 7 was answered
+    as 17. "TwO PoInT FiVee" arrives as 2, the word "point", and 5, which is
+    2.5. Adjacency is what separates a composite from two operands: "fifteen
+    and adds seven" has words in between.
+    """
+    merged: list[tuple[int, int, float]] = []
+    for start, span, val in cands:
+        if merged:
+            s0, sp0, v0 = merged[-1]
+            gap = toks[s0 + sp0:start]
+            if s0 + sp0 == start and v0 in TENS.values() and val in UNITS.values():
+                merged[-1] = (s0, sp0 + span, v0 + val)
+                continue
+            if (gap == ["point"] and isinstance(v0, int) and val in UNITS.values()
+                    and s0 + sp0 + 1 == start):
+                merged[-1] = (s0, sp0 + span + 1, v0 + val / 10)
+                continue
+        merged.append((start, span, val))
+    return merged
+
+
+def window_match(chunk: str, words: AbstractSet[str]) -> str | None:
+    """The operation word a joined token window stands for, or None.
+
+    Case and punctuation are already stripped, so a word broken across
+    fragments ("SlO" + "wS") joins back exactly. Fuzzy matching is left for a
+    word whose letters arrived jumbled, and only when the fragment is nearly
+    the whole word: "lobst", the front of "lobster", scores 0.889 against
+    "lost" and must not become a subtraction.
+    """
+    if chunk in words:
+        return chunk
+    cn = _norm(chunk)
+    best = None
+    for word in words:
+        wn = _norm(word)
+        if abs(len(cn) - len(wn)) > OP_FUZZY_LEN_GAP:
+            continue
+        ratio = difflib.SequenceMatcher(None, cn, wn).ratio()
+        if ratio >= OP_FUZZY_CUTOFF and (best is None or ratio > best[1]):
+            best = (word, ratio)
+    return best[0] if best else None
 
 
 def _op(toks: list[str]) -> tuple[str, int | None]:
@@ -159,8 +222,7 @@ def _op(toks: list[str]) -> tuple[str, int | None]:
     def matches(chunk: str, span: int, words: AbstractSet[str]) -> bool:
         if span == 1:
             return chunk in words
-        return chunk in words or any(
-            difflib.SequenceMatcher(None, _norm(chunk), w).ratio() >= 0.85 for w in words)
+        return bool(window_match(chunk, words))
 
     for kind, words in OP_PRIORITY:
         vocab = set(words)
@@ -173,7 +235,7 @@ def _op(toks: list[str]) -> tuple[str, int | None]:
     return "add", None
 
 
-def parse(challenge: str) -> tuple[list[int], str, float]:
+def parse(challenge: str) -> tuple[list[float], str, float]:
     """Recover the numbers and the operation from a deliberately mangled word problem.
 
     The text arrives with alternating caps, punctuation mid word, and words broken
@@ -181,7 +243,7 @@ def parse(challenge: str) -> tuple[list[int], str, float]:
     numbers that matter are the ones either side of the operation word: a stray
     match elsewhere in the sentence must not become an operand.
     """
-    clean = re.sub(r"[^A-Za-z\s]", " ", challenge).lower()
+    clean = re.sub(r"[^A-Za-z\s]", " ", re.sub(r"\s\*\s", " times ", challenge)).lower()
     toks = clean.split()
     cands = _candidates(toks)
     if len(cands) < 2:
