@@ -17,6 +17,16 @@ class RealChallengeTests(unittest.TestCase):
         self.assertEqual(parse(c)[:2], ([26, 32], "multiply"))
         self.assertEqual(solve(c), "832.00")
 
+    def test_multiplies_is_a_multiply_signal(self):
+        # The live challenge of 2026-12-04 that read "MuLtIpLiEs/" and was
+        # answered 30.00 (23 + 7). "multiplies" is one edit from "multiplied"
+        # and missed the 0.92 fuzzy bar, so the operation fell through to "and".
+        c = ("A] lOoObSsT-eRr SwImS^ tHrOuGh ]cOoLaTtEr WaTeR, LoBo.bStErS LoOk UmM liKe, "
+             "WiTh VeLoOwCiTee Of- TwEnTy ThReE MeTeRs PeR SeCoNd] AnD ClAw FoRce "
+             "MuLtIpLiEs/ By SeVeN, HoW MaNy MeTeR sEc ToTaLlY?")
+        self.assertEqual(parse(c)[:2], ([23, 7], "multiply"))
+        self.assertEqual(solve(c), "161.00")
+
     def test_documented_subtract_example(self):
         c = ("A] lO^bSt-Er S[wImS aT/ tW]eNn-Tyy mE^tE[rS aNd] SlO/wS bY^ fI[vE, "
              "wH-aTs] ThE/ nEw^ SpE[eD?")

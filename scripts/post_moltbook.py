@@ -31,7 +31,7 @@ TENS = {"twenty":20,"thirty":30,"forty":40,"fifty":50,"sixty":60,"seventy":70,"e
 WORDS = {"zero":0, **UNITS, **TEENS, **TENS, "hundred":100}
 SUBTRACT = ("minus", "reduces", "reduced", "decrease", "decreases", "slows", "slower", "less", "loses", "lost")
 ADD = ("plus", "and", "adds", "added", "gains", "gained", "increases")
-MULTIPLY = ("times", "multiplied", "double", "triple")
+MULTIPLY = ("times", "multiplied", "multiplies", "multiply", "multiplying", "double", "triple")
 DIVIDE = ("divided", "half", "split")
 # Order matters: "and" is filler in "swims at twenty and slows by five", so a
 # subtraction word has to win over a conjunction.
