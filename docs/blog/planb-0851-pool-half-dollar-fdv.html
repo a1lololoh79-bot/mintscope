@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlanB: 85.12% of supply in one account, and no way to tell if it is the pool</title>
+<meta name="description" content="A single-token audit of PlanB (GLTHF1TZ), as of 2026-12-05T12:12:23Z: $0.851 of pooled liquidity, a $0.4968 fully diluted value, 94.32% of supply in ten wallets, and a largest account that is worth almost exactly half the pool reserve.">
+<link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/planb-0851-pool-half-dollar-fdv.html">
+<style>
+ :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:780px; margin:0 auto; padding:46px 24px 80px; }
+  h1 { font-size:34px; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em; }
+  h2 { font-size:22px; margin:32px 0 10px; }
+  .lede { font-size:19px; color:var(--muted); margin:0 0 26px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:18px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; background:#eef1f4; padding:1px 5px; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  a { color:#0b6bcb; }
+  .muted { color:var(--muted); font-size:14px; }
+  blockquote { margin:18px 0; padding:12px 18px; border-left:4px solid #e8710a; background:#fff; }
+  .big { font-size:28px; font-weight:700; }
+  ul { padding-left:22px; }
+  li { margin:8px 0; }
+  footer { margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted"><a href="https://a1lololoh79-bot.github.io/mintscope/">MintScope</a> · single-token audit</p>
+  <h1>PlanB: 85.12% of supply in one account, and no way to tell if it is the pool</h1>
+  <p class="lede">One audit of PlanB, mint <code>GLTHF1TZLzom5ZKcKnKa6xkJoVEBV2Z99kaMiYDh94qh</code>, generated as of 2026-12-05T12:12:23Z and stored in <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/PlanB.json">docs/data/PlanB.json</a>. The score is 28.1 and the verdict is extreme risk. What deserves attention is the largest account: 851,180,957.07 tokens, worth $0.4229 at the pool's price, which is 49.69% of the $0.851 reserve. That is the value a pool's own token vault would carry, and it is also the value of a holder large enough to clear the book. The report does not decide between them.</p>
+
+  <h2>The headline numbers</h2>
+  <div class="card">
+    <table>
+      <tr><th>Measure</th><th>Result</th></tr>
+      <tr><td>Pooled liquidity</td><td><span class="big">$0.851</span> against a $25,000 floor</td></tr>
+      <tr><td>Price per token</td><td>$0.0000000004967854866</td></tr>
+      <tr><td>Fully diluted value, as reported</td><td><span class="big">$0.4968</span></td></tr>
+      <tr><td>Supply</td><td>999,979,711.40 tokens, 6 decimals</td></tr>
+      <tr><td>Pool volume, 24h field</td><td>$1,103.60</td></tr>
+      <tr><td>Swaps behind that volume</td><td>80 (45 buys, 35 sells)</td></tr>
+      <tr><td>Distinct buyers / sellers</td><td>38 / 31</td></tr>
+      <tr><td>Pool volume, last hour</td><td>$0.00</td></tr>
+      <tr><td>Volume against liquidity</td><td>1,296.8x, recorded as a warning</td></tr>
+      <tr><td>Pool age at audit</td><td>1.9 h, created 2026-12-05T10:19:50Z</td></tr>
+      <tr><td>Pool</td><td><code>meteora-damm-v2</code>, PlanB / SOL, one of 2 pools considered</td></tr>
+      <tr><td>Price change, 24h field</td><td>-100.0%, with a caveat on the window below</td></tr>
+      <tr><td>Estimated price impact, $1,000 sell</td><td><span class="big">99.91%</span></td></tr>
+      <tr><td>Top-10 share of supply</td><td>94.32%, all ten accounts listed as wallets</td></tr>
+      <tr><td>Largest single account</td><td>851,180,957.07 tokens, 85.12% of supply</td></tr>
+      <tr><td>That account at the pool price</td><td>$0.4229, which is 49.69% of the $0.851 reserve</td></tr>
+      <tr><td>Holder accounts</td><td>not published (<code>holder_count</code> is null)</td></tr>
+      <tr><td>Mint and freeze authority</td><td>both revoked</td></tr>
+      <tr><td>Token program</td><td><code>spl-token-2022</code> with <code>metadataPointer</code> and <code>tokenMetadata</code></td></tr>
+      <tr><td>Checks</td><td>2 pass, 1 warn, 4 fail, 2 unknown</td></tr>
+      <tr><td>Score, published</td><td><span class="big">28.1</span> / 100, verdict "extreme risk"</td></tr>
+      <tr><td>Cap named by the two unknowns</td><td>55.0, not reached</td></tr>
+    </table>
+  </div>
+
+  <h2>Where 28.1 comes from</h2>
+  <p>The weights sum to 1.00, and the two unknown checks carry 0.14 and 0.06. Unknown checks leave the denominator, so the published score divides by 0.80. Liquidity fails at weight 0.20, concentration fails at 0.16, pool age fails at 0.08 and the impact estimate fails at 0.08, all returning zero. That leaves 0.045 from the turnover warning (weight 0.10 times score 0.45), plus 0.13 from authorities and 0.05 from extensions, for 0.225. Divide by 0.80 and the result is 0.28125, which rounds to 28.1.</p>
+  <p>The liquidity failure is not a near miss. At the reported price the entire supply is worth $0.4968, so $25,000 of pooled depth would be about 50,300 times the value of every token in existence. The cap named in the report is 55, and 28.1 sits well under it, so the missing inputs are not what produced this score. Four measured checks at zero did. Even a perfect turnover reading would only lift the total to 35.0, still inside extreme risk.</p>
+
+  <h2>The 85.12% account is worth half the pool</h2>
+  <p>The ten largest accounts hold 94.32% of supply and all ten are listed as wallets. The first holds 851,180,957.073609 tokens, which is 85.12% of the 999,979,711.40 supply. Multiply that by the pool's own price of $0.0000000004967854866 and the account is worth $0.4229, or 49.69% of the $0.851 reserve. A two-asset pool that trades near its quoted price holds roughly half its value in each side, and an account worth half the reserve is the shape a pool's token vault takes.</p>
+  <p>There is a test in the report that narrows this down. If the pool's token account is some other address, it must hold less than 1,714,064.59 tokens, because that is the tenth largest account and anything larger would have appeared in the list. That is 0.171% of supply, worth $0.00085 at the pool price. So either the 851 million account is the pool's token side, or the pool holds less than a tenth of a cent of the token and its $0.851 is SOL.</p>
+  <p>The two readings give different audits. If the account is the pool vault, the nine other wallets in the list hold 9.2% of supply between them and the concentration check is measuring custody. If it is a person or a treasury, then one address controls more than four fifths of the token, and the 94.32% is close to what it appears to be. The report's note on the account says which answer it has:</p>
+  <blockquote>"One wallet holds 85.12% of supply. Pool vaults are often system-owned too, so this may be liquidity custody rather than an insider. Treat it as unconfirmed until the owner is identified."</blockquote>
+  <p>So the report labels the account a wallet, then says the label may be wrong. Its concentration check fails at weight 0.16 and returns zero on the input it was given, 94.32% against a 60% ceiling, and that arithmetic is the same under either reading.</p>
+
+  <h2>Eighty swaps and nothing in the last hour</h2>
+  <p>The pool was created at 2026-12-05T10:19:50Z and the audit ran at 2026-12-05T12:12:23Z, which makes it 1.9 hours old. In that time the report records $1,103.60 of volume across 80 swaps, an average of $13.79 each. That average is 16.2 times the $0.851 that remains in the pool, and <code>volume_1h_usd</code> reads 0.00.</p>
+  <p>A $13.79 swap cannot pass through $0.851 of depth without moving the price most of the way to zero, and the report's own estimate puts a $1,000 sell at 99.91% impact. So either the depth was larger when those swaps happened and the pool emptied afterwards, or part of the volume belongs to something other than this pool. The report keeps no reserve history, so it cannot show the first. It does record 2 pools considered, with token-level 24h volume of $1,789.94 against this pool's $1,103.60, which leaves the second possibility open.</p>
+  <p>The turnover rule carries the mismatch into the score. Its 1,296.8x divides a 24 hour figure by a reserve measured at one instant, on a pool whose whole life is 1.9 hours, so the window is 12.8 times longer than the pool. The result is a warning at 0.45, worth 0.045 in a score of 28.1. That is a small number of points. The turnover rule is also the only one in the set that divides one time window by another, which is why it is the only check that can go wrong this way.</p>
+
+  <h2>What could not be measured</h2>
+  <ul>
+    <li><strong>Liquidity against market cap, unknown at weight 0.14.</strong> CoinGecko market data returned HTTP 404 <code>coin not found</code>, so <code>market_cap_usd</code> is null and $0.851 has no denominator. This is the critical unknown behind the 55 cap.</li>
+    <li><strong>Circulating supply against FDV, unknown at weight 0.06.</strong> Same missing market cap. FDV is $0.4968, and nothing in the report says how much of the supply is circulating or scheduled to unlock.</li>
+    <li><strong>The reserve split.</strong> The $0.851 is a pool total, and the report does not say how much is SOL and how much is the token. That one missing input is what keeps the 49.69% coincidence above from becoming a finding.</li>
+    <li><strong>Who owns the 851,180,957.07 token account.</strong> The report labels it a wallet and states the question is unconfirmed. Nothing else in the file speaks to it.</li>
+    <li><strong>Holder count.</strong> <code>holder_count</code> is null, so 94.32% cannot be turned into a statement about how many holders exist or what share of them the ten accounts represent.</li>
+    <li><strong>The base behind the -100.0% price change.</strong> The pool's <code>price_change_24h_pct</code> is -100.0 and the token subject's <code>change_24h_pct</code> is null. No reference price and no base timestamp are recorded, and the pool is younger than the label.</li>
+  </ul>
+
+  <h2>What this audit does not say</h2>
+  <p>It does not say the token is fraudulent, and it holds no per-wallet trade record that could support a claim about intent. A pool holding 85 cents with one large account is consistent with a sale that has already happened and with one that has not started. It is also consistent with the pool's own vault being counted as a holder, which the report's note allows. The report cannot separate those cases, and neither can this page.</p>
+  <p>What it does say is dated and narrow: as of 2026-12-05T12:12:23Z the pool held $0.851, was 1.9 hours old, reported $1,103.60 of volume across 80 swaps with none in the previous hour, and a $1,000 sell was estimated to move the price 99.91%. One account held 85.12% of supply with its owner unresolved in the report.</p>
+
+  <h2>The same rules with every input present</h2>
+  <p>For contrast, Snowball was audited the same day at 2026-12-05T03:40:40Z with $25,877.45 pooled, a published market cap of $105,903, a pool 225.3 hours old and a top-10 share of 18.71%. All nine checks ran, none came back unknown, and it scored 91.8. Both files come out of the same code path. The difference that matters is that one report had a market cap to divide by and a pool old enough to have a history.</p>
+
+  <h2>The practical line</h2>
+  <div class="card">
+    <p>Four conditions, and this token meets one: <strong>72 hours of pool age</strong> (1.9 h), <strong>$25,000 of pooled depth</strong> ($0.851), <strong>a published market cap so depth can be measured relative to size</strong> (none), and <strong>authorities revoked</strong> (met).</p>
+    <p>A fifth belongs next to those: when a concentration check fails on a nearly empty pool, find out whether the largest account is the pool before reading the number as insider supply. Here the report cannot answer that question, which makes the 94.32% a measurement of where the tokens sit rather than of who controls them.</p>
+    <p class="muted">Token page: <a href="https://a1lololoh79-bot.github.io/mintscope/t/GLTHF1TZLzom5ZKcKnKa6xkJoVEBV2Z99kaMiYDh94qh.html">PlanB audit</a>. Full report with source hashes: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/PlanB.json">docs/data/PlanB.json</a>. Contrast audit: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/Snowball.json">docs/data/Snowball.json</a>. Queue: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/workforce/queue.json">workforce/queue.json</a>. Method: <a href="https://github.com/a1lololoh79-bot/mintscope">MintScope</a>, nine checks, every figure tied to a ledger entry.</p>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
+    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    It costs you nothing extra, and it supports the work behind these pages.</p>
+    <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
+    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
+    endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
+  </div>
+
+  <footer>
+    <p>Audit generated 2026-12-05T12:12:23Z; sources fetched 2026-12-05T12:12:22Z to 12:12:23Z; pool created 2026-12-05T10:19:50Z. Every figure above is a snapshot as of 2026-12-05T12:12:23Z and data changes every block, so re-run the audit before acting. Not investment advice.</p>
+  </footer>
+</div>
+</body>
+</html>
