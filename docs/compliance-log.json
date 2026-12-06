@@ -122040,6 +122040,63 @@
         }
       ],
       "verdict": "pass"
+    },
+    {
+      "reviewed_at": "2026-12-06T01:38:51.217651Z",
+      "rules_version": "2026-12-02.1",
+      "pages": [
+        {
+          "page": "docs/blog/planb-0851-pool-half-dollar-fdv.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/GLTHF1TZLzom5ZKcKnKa6xkJoVEBV2Z99kaMiYDh94qh.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "reviewed_at": "2026-12-06T01:40:24.535197Z",
+      "rules_version": "2026-12-02.1",
+      "pages": [
+        {
+          "page": "docs/blog/snowball-25877-pool-918-score.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "reviewed_at": "2026-12-06T01:40:26.493660Z",
+      "rules_version": "2026-12-02.1",
+      "pages": [
+        {
+          "page": "docs/blog/snowball-25877-pool-918-score.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        }
+      ],
+      "verdict": "pass"
     }
   ]
 }
