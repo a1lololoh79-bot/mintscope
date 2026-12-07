@@ -1,0 +1,23 @@
+The income audit ran at 2026-12-07T07:41:52Z and is stored in docs/data/income.json. Its only pool was created at 2026-12-07T03:41:42Z, so every field the feed labels 24h describes four hours of trading rather than a day.
+
+The depth is the first number worth reading. reserve_usd is 2.5504. The volume field for the same pool is 466.8808887782, and dividing one by the other gives 183.06x, the figure the report prints in its own turnover check. Against FDV the same volume is 83.9x, because FDV here is supply multiplied by quoted price: 1,999,906,332.778424 tokens at $0.000000002782350968, or $5.5644.
+
+The count behind that volume is 353 swaps, 185 buys from 28 accounts and 168 sells from 28 accounts. Average swap size comes to $1.32, or 6.6 buys per buyer and 6.0 sells per seller. volume_1h_usd is 0.0, so the hour before the audit recorded nothing.
+
+Supply is easier to describe than most tables of this kind. Two of the five listed accounts hold anything at all. The pump.fun bonding curve holds 1,113,506,319.140718 tokens and is tagged pool. One wallet holds 886,400,013.637706 and is tagged wallet rather than custody. The other three listed accounts hold 0.0 each, and those two balances add to the reported supply to the last decimal.
+
+The concentration check passes on that arrangement, and the pass is worth reading beside the list. Its ceiling is 60% for the ten largest accounts. Excluding the 55.68% held by program custody leaves wallets holding 44.32%, under the line, and the check scores 0.5568. Arithmetically that is correct. In plain terms it means four wallets hold the 44.32%, and three of those four hold nothing.
+
+Two fields in the file disagree with each other. The pool account's token balance at the quoted price is worth $3.10, while the reserve recorded for the same pool is $2.5504. Either they were captured at slightly different moments or the reserve is computed from the SOL side. The gap is cents, so a reader should treat the depth as low single dollars and not take it to the cent. This matters because three checks read that field.
+
+The published score is 39.3 out of 100, recorded as extreme risk, from three passes, one warning, three failures and two unknowns. The cap note mentions 55, which did not bind, because the raw weighted sum is also 39.3. Liquidity fails at weight 0.20. Pool age fails at 0.08. The price impact check puts a $1,000 sell at 99.75% for its 0.08. Turnover warns at 0.10. Both unknowns are the checks that need a market cap, so depth against cap and circulating supply never ran.
+
+What the file cannot say is as clear as what it can. CoinGecko returned HTTP 404 with coin not found for this mint, so market cap is null and the $5.5644 FDV is arithmetic rather than published. holder_count is null, so 44.32% describes five named accounts and not a holder base. There is no per-wallet trade history, which means nothing in the report links the -99.84% to the wallet holding 44.32%. Those two figures are observations taken at the same moment, and a balance next to a price fall is not a sequence with an author.
+
+The -99.84% needs its own note. There is no 24 hour window behind it, since the pool is 4.0 hours old and the label is the feed's. Run the percentage backwards and the earlier quote is about $0.00000174, but that is arithmetic on a reported percentage, not a price the report publishes.
+
+Provenance grade A: every figure here came from a fetch this tool made itself.
+
+Page: https://a1lololoh79-bot.github.io/mintscope/blog/income-token-467-volume-2-55-pool.html
+
+Not investment advice. The pool changes every block, so re-run the audit before acting.
