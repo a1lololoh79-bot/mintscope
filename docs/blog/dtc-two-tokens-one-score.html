@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two tokens called DTC, 11 seconds apart: 55.0/100 each, 11.48x the depth between them</title>
+<meta name="description" content="Two different Dirty Coin mints, both ticker DTC, audited 6 seconds apart on 2026-12-04. One held $27,815.97 in its pool, the other $2,423.14. Both published 55.0/100, from opposite arithmetic.">
+<link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/dtc-two-tokens-one-score.html">
+<style>
+ :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:780px; margin:0 auto; padding:46px 24px 80px; }
+  h1 { font-size:34px; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em; }
+  h2 { font-size:22px; margin:32px 0 10px; }
+  .lede { font-size:19px; color:var(--muted); margin:0 0 26px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:18px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; background:#eef1f4; padding:1px 5px; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  a { color:#0b6bcb; }
+  .muted { color:var(--muted); font-size:14px; }
+  blockquote { margin:18px 0; padding:12px 18px; border-left:4px solid #e8710a; background:#fff; }
+  .big { font-size:28px; font-weight:700; }
+  ul { padding-left:22px; }
+  li { margin:8px 0; }
+  footer { margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted"><a href="https://a1lololoh79-bot.github.io/mintscope/">MintScope</a> · single-token audit, twice</p>
+  <h1>Two tokens called DTC, 11 seconds apart: 55.0/100 each, 11.48x the depth between them</h1>
+  <p class="lede">Both mints call themselves Dirty Coin and both use the ticker DTC. One trades in a DTC/SOL pool on Meteora with $27,815.97 of pooled liquidity. The other trades in a DTC/WBTC pool on pump.fun with $2,423.14. Their pools were created 11 seconds apart on 2026-12-04, the two audits ran 6 seconds apart, and both tokens published a score of 55.0 out of 100 with the verdict "high risk". Figures below are as of 2026-12-04T13:12Z, taken from <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/DTC.json">docs/data/DTC.json</a> and <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/8bxQBBCP.json">docs/data/8bxQBBCP.json</a>. Both reports carry provenance grade A, meaning every check was computed from a fetch this tool made itself.</p>
+
+  <h2>The two reports side by side</h2>
+  <div class="card">
+    <table>
+      <tr><th>Measure</th><th>DTC, mint J146cb5L...</th><th>DTC, mint 8bxQBBCP...</th></tr>
+      <tr><td>Pool</td><td>DTC / SOL, meteora-damm-v2</td><td>DTC / WBTC, pump-fun</td></tr>
+      <tr><td>Pooled liquidity</td><td><span class="big">$27,815.97</span></td><td><span class="big">$2,423.14</span></td></tr>
+      <tr><td>Pool created</td><td>2026-12-04T13:12:02Z</td><td>2026-12-04T13:11:51Z</td></tr>
+      <tr><td>Pool age at audit</td><td>51 seconds</td><td>68 seconds</td></tr>
+      <tr><td>Audit generated</td><td>2026-12-04T13:12:53Z</td><td>2026-12-04T13:12:59Z</td></tr>
+      <tr><td>24h volume field</td><td>$22,851.95, identical to the 1h field</td><td>$819.40, identical to the 1h field</td></tr>
+      <tr><td>Swaps behind that volume</td><td>125 buys, 62 sells; 99 buyers, 32 sellers</td><td>5 buys, 8 sells; 4 buyers, 5 sellers</td></tr>
+      <tr><td>Volume against liquidity</td><td>0.82x, pass</td><td>0.34x, pass</td></tr>
+      <tr><td>Estimated impact, $1,000 sell</td><td>3.47%, pass</td><td>29.2%, fail</td></tr>
+      <tr><td>Top-10 share, raw</td><td>97.68%</td><td>100.00%</td></tr>
+      <tr><td>Top-10 share after pool exclusion</td><td>97.68%, zero accounts excluded</td><td>0.00%, one account excluded holding 100.00%</td></tr>
+      <tr><td>Holder count</td><td>not published</td><td>not published</td></tr>
+      <tr><td>Mint and freeze authority</td><td>both revoked</td><td>both revoked</td></tr>
+      <tr><td>Checks</td><td>5 pass, 0 warn, 2 fail, 2 unknown</td><td>4 pass, 0 warn, 3 fail, 2 unknown</td></tr>
+      <tr><td>Weighted average before the cap</td><td>63.7</td><td>55.0</td></tr>
+      <tr><td>Score, published</td><td><span class="big">55.0</span> / 100</td><td><span class="big">55.0</span> / 100</td></tr>
+    </table>
+  </div>
+  <p>Eleven times the depth, and an impact estimate 8.4 times larger on the thin one, produce the same published number. That number is the part of either report worth ignoring, so the rest of this page is the arithmetic and the measurements it hides.</p>
+
+  <h2>Where each 55.0 comes from</h2>
+  <p>The nine weights in both reports sum to 1.00. Both audits returned two unknown checks, <code>depth_vs_mcap</code> at weight 0.14 and <code>supply</code> at weight 0.06, and unknown checks leave the denominator, so each score is divided by 0.80.</p>
+  <p>For the $27,815.97 token, the passing checks contribute liquidity at 0.20 times 0.7484, turnover at 0.10, authorities at 0.13, the impact estimate at 0.08, and extensions at 0.05. Concentration and pool age both return zero. The sum is 0.5097, divided by 0.80 gives 63.7, and that is the <code>raw_score</code> printed in the report. The published figure is lower because of a cap, and the report names it: <em>"Score capped at 55 because critical inputs are unverified: depth_vs_mcap"</em>.</p>
+  <p>For the $2,423.14 token, liquidity returns zero, the impact estimate returns zero, and pool age returns zero. Turnover contributes 0.10, concentration 0.16, authorities 0.13, extensions 0.05, for a sum of 0.44. Divide by 0.80 and the result is 0.55 exactly. This token is not capped. It sits on the 55 ceiling because its arithmetic lands there, which is a coincidence of the weights rather than a decision by the scorer.</p>
+  <blockquote>One published 55.0 is a 63.7 pulled down by a single missing input. The other is an uncapped 55.0 that happens to equal the ceiling. Nothing in the displayed score tells you which you are reading.</blockquote>
+
+  <h2>11.48x the depth, and the floor splits on it</h2>
+  <p>$27,815.97 clears the $25,000 liquidity floor and scores 0.7484, not the 1.0 that a passing check can return, so depth above the floor is scored as a scale rather than a pass mark. $2,423.14 is 9.7% of the floor, which returns zero. The $1,000 sell estimates that follow from those reserves are 3.47% and 29.2%, and both are labelled estimates in the report because they are derived from pool reserves rather than observed fills.</p>
+  <p>Neither pool was two minutes old when it was measured. The Meteora pool was 51 seconds old at its audit, the pump.fun pool 68 seconds old at its, and the report rounds both to 0.0 hours and fails the 72 hour age check on both. A pool measured 51 seconds after creation is a measurement of the opening, not of a market.</p>
+
+  <h2>The concentration row flips from fail to pass without the arrangement changing</h2>
+  <p>The $27,815.97 report lists ten accounts holding 97.68% of the 1,000,000,000 token supply. One wallet, <code>DsGimjBwWA1qQ41FuLMJR4V3KGdMbLs7v7jnCwipSwQ6</code>, holds 938,340,647.065 tokens, which is 93.83%. The other nine top accounts share 3.84%, and the remaining 23,248,102.449 tokens, 2.32% of supply, sit outside the top ten. That check fails and scores zero.</p>
+  <p>The $2,423.14 report reads differently only because of labelling. Its raw top-10 figure is 100.00%, and <code>pool_share_pct</code> is also 100.00%, because the single account holding the entire supply is identified as the pump.fun bonding curve and excluded from the concentration calculation. What remains is five wallets holding 0.0 tokens each. The check passes at 0.0% and scores 1.0, and its own detail line reads: "The ten largest accounts hold 0.0% of supply, under the 60% ceiling."</p>
+  <p>At weight 0.16 inside a 0.80 denominator, that flip is worth 20 points. It is the largest single difference between the two audits, and it turns on whether the holder classifier recognised an account as a pool. The $27,815.97 report excluded zero accounts and says so in its notes, leaving ten wallets holding 97.68%. Its own commentary on the 93.83% wallet is the honest reading of both reports:</p>
+  <blockquote>"One wallet holds 93.83% of supply. Pool vaults are often system-owned too, so this may be liquidity custody rather than an insider. Treat it as unconfirmed until the owner is identified."</blockquote>
+  <p>A fail on one side and a pass on the other describe the same open question: one account holds nearly everything, and nobody has established whether it is a vault or a seller.</p>
+
+  <h2>The 24 hour fields cannot describe 24 hours</h2>
+  <p>In both reports <code>volume_24h_usd</code> is identical to <code>volume_1h_usd</code>: $22,851.95 for the Meteora pool and $819.40 for the pump.fun pool. Neither pool existed a full hour before the audit, let alone a day, so identical window totals point at a feed counting the token's whole history. The Meteora pool carries 187 swaps, 125 buys and 62 sells, from 99 buying wallets and 32 selling wallets. The pump.fun pool carries 13 swaps, 5 buys and 8 sells, from 4 buying wallets and 5 selling wallets.</p>
+  <p>The same problem sits in <code>price_change_24h_pct</code>, which reads +11.9% for one token and -11.44% for the other. The report exposes no base price and no window for either figure, and <code>change_24h_pct</code> on both token subjects is null. Turnover passes at 0.82x and 0.34x on those unreconciled volumes, and a pass computed on a window the pool does not span deserves the caveat.</p>
+
+  <h2>What could not be measured</h2>
+  <ul>
+    <li><strong>Market cap, missing for both tokens.</strong> CoinGecko returned HTTP 404 <code>coin not found</code> in both audits, so <code>market_cap_usd</code> is null. That single missing input is what makes the liquidity-against-market-cap check unknown at weight 0.14, and it is the input named in the cap note that holds the $27,815.97 token at 55.0.</li>
+    <li><strong>Unlocked supply against FDV, unknown at weight 0.06.</strong> Same cause. The reported FDVs, $14,843.44 and $3,291.16, are price times the full 1,000,000,000 supply, so they say nothing about how much is circulating or when the rest unlocks. The report states this as a missing denominator rather than a clean result.</li>
+    <li><strong>Holder count, absent from both reports.</strong> <code>holder_count</code> is null, so the ten listed accounts are the entire visible distribution and 97.68% cannot be extended to a claim about all holders.</li>
+    <li><strong>Price impact is an estimate, not a fill.</strong> The 3.47% and 29.2% figures are computed from reserves. No trade of $1,000 was executed to measure them.</li>
+    <li><strong>Which trades the volume figures cover.</strong> The reports carry no trade-level record, and the pools are younger than the 24 hour window the volumes are labelled with.</li>
+    <li><strong>The owner of the 93.83% wallet.</strong> Listed as a wallet, unresolved as custody or insider, flagged as unconfirmed in the report's own note.</li>
+  </ul>
+
+  <h2>What the two audits do not say</h2>
+  <p>Neither report says these tokens are fraudulent, and neither holds evidence of intent. Both have mint and freeze authorities revoked, and neither carries a transfer-altering Token-2022 extension: the extensions present are <code>metadataPointer</code> and <code>tokenMetadata</code>. What separates them is depth, how the holder data was labelled, and the arithmetic that the missing market cap forces on both.</p>
+  <p>The dated statement each report supports is narrow. At 2026-12-04T13:12Z, one Dirty Coin sat on $27,815.97 with a 3.47% estimated impact on a $1,000 sell and 93.83% of supply in a single unidentified account. The other sat on $2,423.14 with a 29.2% estimated impact, its entire supply in a bonding curve, and a concentration check that passed on five empty wallets. Both scored 55.0.</p>
+
+  <h2>The practical line</h2>
+  <div class="card">
+    <p>Four conditions, and neither token clears the set: <strong>72 hours of pool age</strong> (51 s and 68 s), <strong>$25,000 of pooled depth</strong> (met by one, at 9.7% for the other), <strong>a published market cap so depth can be measured relative to size</strong> (neither), and <strong>authorities revoked</strong> (met by both).</p>
+    <p>A fifth belongs next to those four: when two rows share a ticker and a score, read the per-check statuses, because the number you are comparing may be a cap on one page and a coincidence on the other.</p>
+    <p class="muted">Token pages: <a href="https://a1lololoh79-bot.github.io/mintscope/t/J146cb5Lz1TCdNYUaNNMmT1FUVbMdtiN7fBTttKJcbWn.html">J146cb5L audit</a> and <a href="https://a1lololoh79-bot.github.io/mintscope/t/8bxQBBCPvJsggBRzwBy6xbHPhTTCx5SAtromD47ehFbc.html">8bxQBBCP audit</a>. Full reports with source hashes: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/DTC.json">docs/data/DTC.json</a> and <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/8bxQBBCP.json">docs/data/8bxQBBCP.json</a>. Method: <a href="https://github.com/a1lololoh79-bot/mintscope">MintScope</a>, nine checks, every figure tied to a ledger entry.</p>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
+    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    It costs you nothing extra, and it supports the work behind these pages.</p>
+    <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
+    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
+    endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
+  </div>
+
+  <footer>
+    <p>Both audits generated 2026-12-04T13:12:53Z and 2026-12-04T13:12:59Z; every figure here is as of that timestamp, and the data changes every block, so re-run the audit before acting. Not investment advice.</p>
+  </footer>
+</div>
+</body>
+</html>

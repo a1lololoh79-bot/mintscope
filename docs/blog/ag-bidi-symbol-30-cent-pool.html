@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AG: $0.3049 of pooled liquidity under a name that is stored backwards</title>
+<meta name="description" content="A single-token audit of a Solana mint whose symbol begins with U+202E RIGHT-TO-LEFT OVERRIDE, as of 2026-12-05T13:14:44Z: $0.3049 pooled, 100.0% of supply in ten wallets, 99.97% estimated impact on a $1,000 sell, and a 28.1 score.">
+<link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/ag-bidi-symbol-30-cent-pool.html">
+<style>
+ :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:780px; margin:0 auto; padding:46px 24px 80px; }
+  h1 { font-size:34px; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em; }
+  h2 { font-size:22px; margin:32px 0 10px; }
+  .lede { font-size:19px; color:var(--muted); margin:0 0 26px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:18px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; background:#eef1f4; padding:1px 5px; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  a { color:#0b6bcb; }
+  .muted { color:var(--muted); font-size:14px; }
+  blockquote { margin:18px 0; padding:12px 18px; border-left:4px solid #e8710a; background:#fff; }
+  .big { font-size:28px; font-weight:700; }
+  ul { padding-left:22px; }
+  li { margin:8px 0; }
+  footer { margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted"><a href="https://a1lololoh79-bot.github.io/mintscope/">MintScope</a> · single-token audit</p>
+  <h1>AG: $0.3049 of pooled liquidity under a name that is stored backwards</h1>
+  <p class="lede">Everything below comes from one audit, taken as of 2026-12-05T13:14:44Z and recorded in <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/FfD68CrP.json">docs/data/FfD68CrP.json</a>. The mint is <code>FfD68CrPDHBSRDgTNvaqq92WwfGvT9gyGum3cmUHaRfx</code>. Its primary pool was created at 2026-12-05T12:44:47Z, which makes it 30 minutes old at the moment the checks ran. Provenance grade A: every figure came from a fetch this tool made itself, with the response hash written into the source ledger. These numbers are a snapshot. Token data changes every block, so re-run the audit before you rely on any of it.</p>
+
+  <h2>The headline numbers</h2>
+  <div class="card">
+    <table>
+      <tr><th>Measure, as of 2026-12-05T13:14:44Z</th><th>Result</th></tr>
+      <tr><td>Pooled liquidity, primary pool (meteora-damm-v2)</td><td><span class="big">$0.3049</span></td></tr>
+      <tr><td>Pool as a share of the $25,000 floor</td><td>0.00122%</td></tr>
+      <tr><td>Estimated price impact, $1,000 sell</td><td><span class="big">99.97%</span></td></tr>
+      <tr><td>$1,000 order measured against the whole reserve</td><td>3,279.76x</td></tr>
+      <tr><td>Swap count, 24h window</td><td>34 (27 buys, 7 sells)</td></tr>
+      <tr><td>Pool volume, 24h window</td><td>$7.3842, or $0.2172 per swap</td></tr>
+      <tr><td>Token-level 24h volume, all pools</td><td>$627.5848</td></tr>
+      <tr><td>Top-10 holder share</td><td><span class="big">100.0%</span> across 10 wallets</td></tr>
+      <tr><td>Largest single account</td><td>67.05% of supply</td></tr>
+      <tr><td>Mint and freeze authority</td><td>both revoked</td></tr>
+      <tr><td>Score, published</td><td><span class="big">28.1</span> / 100, verdict "extreme risk"</td></tr>
+      <tr><td>Checks</td><td>2 pass, 1 warn, 4 fail, 2 unknown</td></tr>
+    </table>
+  </div>
+
+  <h2>The symbol does not read the way it prints</h2>
+  <p>The first codepoint of <code>subject.symbol</code> is U+202E, RIGHT-TO-LEFT OVERRIDE. The two characters after it are G and A. An override character tells every renderer downstream to lay out the text that follows in the opposite direction, so a wallet or a block explorer displays the pair as <strong>AG</strong> while the bytes say GA. The name field carries the same control character, and the rest of it is <code>gnaG ahplA</code>, which is "Alpha Gang" written one character at a time in reverse order.</p>
+  <p>This matters for lookup before it matters for anything else. If you search by the string you see, you are searching for a sequence that the mint does not contain. Two tokens can render identically on screen while holding different underlying strings, and a tool that matches on the raw bytes will sort them into different buckets. The report records no link between this mint and any other project, so it cannot tell you whether a separate "Alpha Gang" token exists, or what that one holds. It can tell you the stored string was built to render as something it is not.</p>
+  <blockquote>A character that reverses display order costs nothing to insert. It also hides nothing from anyone who opens the JSON.</blockquote>
+
+  <h2>Thirty cents is the entire priced side of the market</h2>
+  <p>The report's <code>liquidity.reserve_usd</code> is <strong>0.3049</strong>. That is the number the $25,000 floor is compared against, and it puts the pool at 0.00122% of the floor. The same report's prose line for the liquidity check reads "$0 of pooled liquidity is far below the $25,000 floor", because at that scale the dollar formatter drops the cents. The input field is the figure to trust. Thirty cents is the pool.</p>
+  <p>Price impact was estimated at 99.97% for a $1,000 sell, computed with constant product arithmetic against half the reserve. A $1,000 order is 3,279.76 times the entire pool. The check is an estimate rather than an observed fill, and at this depth the difference between the estimate and a real fill is not going to be in your favour.</p>
+  <p>Fully diluted value is <strong>$0.2278927682</strong> across a supply of 999,999,999.999538 tokens at a price of 0.0000000002279 per token. The largest single account holds 670,525,533.55 tokens, which at the pool price is worth <strong>$0.1528</strong>. There is no version of this token where a large nominal holding converts into money at the quoted price.</p>
+
+  <h2>34 swaps moved $0.2172 each, and the volume figure belongs somewhere else</h2>
+  <p>The 24h window contains 27 buys and 7 sells from 12 distinct buyers and 5 distinct sellers. Total pool volume is $7.3842, an average of $0.2172 per swap. Volume against liquidity divides out to 24.218x, which is outside the 0.01x to 20x band the rule allows, so turnover came back as a warn with a partial score of 0.45 rather than a pass or a fail.</p>
+  <p>The token-level record reports <code>volume_24h_usd</code> of <strong>$627.5848</strong> for the same mint. That is 84.99 times the pool figure the audit scores against. The difference, $620.2006, sits in volume this audit counted but did not price: <code>liquidity.pools_considered</code> is 2 and only the primary pool is detailed. Where the rest of the volume sits, and what that venue holds, is not in the JSON.</p>
+  <p>The pool's 24h price change is recorded as <strong>-99.64%</strong>. The pool was 30 minutes old when the audit ran, so that change is measured over a window the pool did not exist for. Read it as "the price collapsed after launch" and it is probably right. Read it as a 24-hour statistic and it is measuring the wrong thing.</p>
+
+  <h2>100.0% in ten wallets, and the biggest one is not the pool</h2>
+  <p><code>top10_share_pct</code> is <strong>100.0</strong> against a 60.0 ceiling. Every account in the holder breakdown is tagged <code>wallet</code>, <code>pool_share_pct</code> is 0.0, and no program-held account was excluded from the sum. The largest address, <code>45ryJs1gGWDdnyewKh8NGnWTd64NQw2ynieCfgP1m8cm</code>, is not the primary pool address <code>4kMmhWn7a5DnNBENbDkMvD3NPdQtBBFG5f1XwszrtzGF</code>.</p>
+  <div class="card">
+    <table>
+      <tr><th>Account</th><th>Share of supply</th><th>Value at pool price</th></tr>
+      <tr><td><code>45ryJs1g…P1m8cm</code></td><td>67.05%</td><td>$0.1528</td></tr>
+      <tr><td><code>FV2N81qg…C6Yep7dZ</code></td><td>16.81%</td><td>$0.0383</td></tr>
+      <tr><td><code>2dDKpbQV…4UtRw1M</code></td><td>5.89%</td><td>$0.0134</td></tr>
+      <tr><td>Seven further wallets</td><td>10.26% between them</td><td>$0.0234</td></tr>
+      <tr><td>Total, ten largest</td><td>100.0%</td><td>$0.2279</td></tr>
+    </table>
+    <p class="muted">Shares computed from <code>ui_amount</code> in the report's holder breakdown against <code>supply_ui</code> of 999,999,999.999538. Values computed at the pool price of 0.0000000002279.</p>
+  </div>
+  <p>Holder count is null in this report, so 100.0% is a statement about ten addresses with no denominator behind it. What can be said is narrower: the top two accounts hold 83.86%, the top three hold 89.75%, and none of them is the pool vault. A token where ten wallets hold everything and the pool holds thirty cents is a token whose sell side is already decided.</p>
+
+  <h2>Where 28.1 comes from</h2>
+  <div class="card">
+    <p>The nine checks carry weights summing to 1.00. Two came back unknown (liquidity against market cap at 0.14, circulating supply against FDV at 0.06) and unknown checks leave the denominator instead of scoring zero, so 0.80 of weight was in play.</p>
+    <p>Earned weight: authorities 0.13 at a full pass, token program extensions 0.05 at a full pass, volume against liquidity 0.10 at 0.45. That totals <strong>0.225</strong>.</p>
+    <p><strong>0.225 / 0.80 = 0.28125, published as 28.1.</strong></p>
+  </div>
+  <p>The <code>cap_note</code> reads "Score capped at 55 because critical inputs are unverified: depth_vs_mcap". That ceiling never bound, since 28.1 sits far below it. Four checks scored zero: liquidity, holder concentration, pool age at 0.5h against a 72h floor, and price impact. Unknowns only cost this token weight, not points.</p>
+  <p>The two passes it did earn are cheap. Revoked authorities cost nothing and say nothing about whether anyone will buy. A plain <code>spl-token</code> mint with no extensions is the default case, and the report records an empty extension list. Neither of those tells you what the token is worth, which is why 28.1 is a low number built mostly from checks that had nothing to measure.</p>
+
+  <h2>What could not be measured</h2>
+  <ul>
+    <li><strong>Liquidity against market cap, unknown.</strong> CoinGecko returned HTTP 404 <code>coin not found</code> for this mint, so <code>market_cap_usd</code> is null and the $0.3049 has no denominator. This is the unknown named in the 55 cap note.</li>
+    <li><strong>Circulating supply against FDV, unknown.</strong> Same missing market cap. The report holds an FDV of $0.2278927682 and no circulating figure, so the share of supply that is actually liquid cannot be computed.</li>
+    <li><strong>Holder count, not published.</strong> <code>holder_count</code> is null. Ten addresses are listed and they sum to 100.0%, but how many accounts exist in total is absent, so the concentration figure cannot be translated into "N holders share the rest".</li>
+    <li><strong>The second pool.</strong> Two pools were counted, one was described. Its depth, its age and its share of the $627.5848 token-level volume are not in the report.</li>
+    <li><strong>Whether the reversed name imitates a real project.</strong> No name-matching or impersonation check exists in this tool. The audit shows what the stored string contains and what it renders as, and stops there.</li>
+    <li><strong>Who controls the ten wallets.</strong> Addresses are listed with amounts and nothing else. No ownership data, and nothing about off-chain custody.</li>
+  </ul>
+
+  <h2>What this audit does not say</h2>
+  <p>It does not say the token is a fraud, and it does not say the override character was placed to deceive you. It does not say the 34 swaps were wash trades, because there is no per-wallet trade data to separate a bot from a buyer. It does not say the 67.05% holder intends to sell, or that they can sell at any price worth having.</p>
+  <p>It does say that at 13:14:44Z on 5 December 2026, this mint's primary pool held $0.3049, was 30 minutes old, had moved $7.3842 across 34 swaps, would give up 99.97% of its price on a $1,000 sell, and sat under a supply that ten wallets hold in full. A 28.1 on that evidence is not a cautious reading. It is the arithmetic of 0.225 weight earned out of 0.80 measurable.</p>
+
+  <h2>The practical line</h2>
+  <div class="card">
+    <p>Four conditions, and this token meets one: <strong>72 hours of pool age</strong> (0.5 h), <strong>$25,000 of pooled depth</strong> ($0.3049), <strong>a published market cap</strong> (none), <strong>authorities revoked</strong> (met). A fifth belongs on the list after this audit: confirm the ticker you are reading matches the bytes in the mint, because an override character can make two different strings print the same way.</p>
+    <p class="muted">Token page: <a href="https://a1lololoh79-bot.github.io/mintscope/t/FfD68CrPDHBSRDgTNvaqq92WwfGvT9gyGum3cmUHaRfx.html">AG audit</a>. Full report with source hashes: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/FfD68CrP.json">docs/data/FfD68CrP.json</a>. Method: <a href="https://github.com/a1lololoh79-bot/mintscope">MintScope</a>, nine checks, every figure tied to a ledger entry. <a href="https://youtu.be/yInikqJU4OY">Demo</a>.</p>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
+    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    It costs you nothing extra, and it supports the work behind these pages.</p>
+    <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
+    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
+    endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
+  </div>
+
+  <footer>
+    <p>Audit run 2026-12-05T13:14:44Z; pool created 2026-12-05T12:44:47Z; sources fetched 2026-12-05T13:14:43Z to 13:14:44Z. Figures are a snapshot that changes every block, so re-run the audit before acting on any of them. Not investment advice.</p>
+  </footer>
+</div>
+</body>
+</html>

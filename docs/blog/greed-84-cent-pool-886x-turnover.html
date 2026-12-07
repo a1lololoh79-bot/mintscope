@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GREED: $0.84 in the pool, $747.60 of volume against it in 20.9 hours</title>
+<meta name="description" content="A single-token audit of GREED, as of 2026-12-07T02:23:48Z: $0.8432 pooled liquidity, $747.5959568207 of 24h volume at 886.618x turnover, 452 swaps averaging $1.65, and a score of 42.2 that sits 9.7 points above a pool 2,170 times deeper.">
+<link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/greed-84-cent-pool-886x-turnover.html">
+<style>
+ :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:780px; margin:0 auto; padding:46px 24px 80px; }
+  h1 { font-size:34px; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em; }
+  h2 { font-size:22px; margin:32px 0 10px; }
+  .lede { font-size:19px; color:var(--muted); margin:0 0 26px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:18px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; background:#eef1f4; padding:1px 5px; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  a { color:#0b6bcb; }
+  .muted { color:var(--muted); font-size:14px; }
+  blockquote { margin:18px 0; padding:12px 18px; border-left:4px solid #e8710a; background:#fff; }
+  .big { font-size:28px; font-weight:700; }
+  ul { padding-left:22px; }
+  li { margin:8px 0; }
+  footer { margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted"><a href="https://a1lololoh79-bot.github.io/mintscope/">MintScope</a> · single-token audit</p>
+  <h1>GREED: $0.84 in the pool, $747.60 of volume against it in 20.9 hours</h1>
+  <p class="lede">One audit of GREED, generated as of 2026-12-07T02:23:48Z and stored in <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/GREED.json">docs/data/GREED.json</a>. Its only pool, a pump.fun pool at <code>BVA3pD5Gxiy8WHtPKD5axZiWx3pWeEwpDYUB42TvKijV</code>, was created at 2026-12-06T05:30:03Z, so the 24 hour volume window covers the pool's whole life rather than a rolling day. Provenance grade A: every figure below came from a fetch this tool made itself, and each response hash sits in the source ledger.</p>
+
+  <h2>The headline numbers</h2>
+  <div class="card">
+    <table>
+      <tr><th>Measure</th><th>Result</th></tr>
+      <tr><td>Pooled liquidity</td><td><span class="big">$0.8432</span></td></tr>
+      <tr><td>Pool volume, 24h field</td><td><span class="big">$747.5959568207</span> across 452 swaps (230 buys, 222 sells)</td></tr>
+      <tr><td>Volume against liquidity</td><td>886.618x, recorded as a warning at score 0.45</td></tr>
+      <tr><td>Distinct buyers / sellers</td><td>34 / 31</td></tr>
+      <tr><td>Average trade size (derived)</td><td>$1.65, which is the reported volume divided by the 452 swaps</td></tr>
+      <tr><td>Pool volume, last hour</td><td>$0.00</td></tr>
+      <tr><td>Pool age at audit</td><td>20.9 h, created 2026-12-06T05:30:03Z</td></tr>
+      <tr><td>Estimated price impact, $1,000 sell</td><td>99.92%, a model output rather than an observed fill</td></tr>
+      <tr><td>Price at audit</td><td>$0.000000000723</td></tr>
+      <tr><td>Price change, 24h field</td><td>-99.96%</td></tr>
+      <tr><td>FDV, as reported</td><td>$1.4462</td></tr>
+      <tr><td>Supply read from chain</td><td>1,888,651,020.27 tokens, 6 decimals</td></tr>
+      <tr><td>Top-10 share, raw</td><td>100.00%: curve account 70.53%, one wallet 28.75%, two wallets 0.72% between them</td></tr>
+      <tr><td>Top-10 share, pool custody excluded</td><td>29.47% across 4 wallets</td></tr>
+      <tr><td>Largest wallet</td><td>542,937,338.88 tokens, 28.75% of supply</td></tr>
+      <tr><td>Mint and freeze authority</td><td>both revoked</td></tr>
+      <tr><td>Token program</td><td><code>spl-token-2022</code> with <code>metadataPointer</code> and <code>tokenMetadata</code></td></tr>
+      <tr><td>Checks</td><td>3 pass, 1 warn, 3 fail, 2 unknown</td></tr>
+      <tr><td>Score, published</td><td><span class="big">42.2</span> / 100, verdict "high risk"</td></tr>
+      <tr><td>Cap named by the unknowns</td><td>55.0</td></tr>
+    </table>
+  </div>
+
+  <h2>Where 42.2 comes from</h2>
+  <p>The nine checks carry fixed weights that sum to 1.00. The two unknown checks carry 0.14 and 0.06 and drop out of the denominator, so the published score divides by 0.80. Four checks contribute: turnover at 0.10 times 0.45 gives 0.045, concentration at 0.16 times 0.7053 gives 0.1128, authorities at 0.13 times 1.0 gives 0.13, extensions at 0.05 times 1.0 gives 0.05. Those add to 0.3378. Divided by 0.80 the result is 0.4223, which prints as 42.2.</p>
+  <p>Three checks return zero and none of them is a small miss. Liquidity at 0.20, pool age at 0.08 and price impact at 0.08 all score zero, so 0.36 of the total weight is already gone before the missing inputs are counted. What is left is a score built on where supply sits and what the token contract can do, not on whether anyone can sell into it.</p>
+
+  <h2>886x is a warning, not a failure</h2>
+  <p>The turnover rule compares 24h volume to pooled reserves and passes anything between 0.01x and 20x. GREED reports $747.5959568207 of volume against $0.8432 in the pool, a ratio of 886.618. That is 44 times the top of the band, and the rule records it as a warning with a score of 0.45 rather than a failure. At weight 0.10 the check is worth 12.5 points of the published score once the two unknowns leave the denominator; the warning keeps 5.6 of them and a pass would have added 6.9 more. The report's own wording on the finding reads:</p>
+  <blockquote>"24h volume is 886.6x the pooled liquidity, a level that often means wash or incentive-driven churn rather than steady demand."</blockquote>
+  <p>The wallet counts put a size on that churn. 452 swaps across 34 buying wallets and 31 selling wallets is about 7 swaps per wallet, and the average swap is $1.65. Each distinct buyer accounts for $21.99 of the day's volume on average. <code>volume_1h_usd</code> is 0.00, so nothing has traded in the last hour, and the price field reads -99.96% for the window.</p>
+  <p>A $747 day through an $0.84 pool means the reserves were refilled and drained repeatedly, or that the volume total counts trades the reserves at audit time no longer reflect. The report holds a pool snapshot and a volume total, and nothing that ties the two together trade by trade.</p>
+
+  <h2>The concentration pass comes from supply that never left the curve</h2>
+  <p>Holder concentration passes at 0.7053, which is 1 minus the 0.2947 share held outside pool custody. The ten largest accounts hold 100.00% of supply when the curve account is included, and the curve account holds 1,332,084,736.303139 tokens, or 70.53%. That leaves four wallets: 542,937,338.881331 tokens (28.75%), 11,517,838.911032 (0.61%), 2,111,106.17304 (0.11%), and one account at zero.</p>
+  <p>So the check passes because most of the supply is sitting in the venue that issued it. A token where one wallet holds 28.75% and the pool holds 70.53% cannot score well on a distribution measure, and the rule does not pretend otherwise: it scores the wallets that hold, and 29.47% against a 60% ceiling is a pass. The report's only note on the split reads:</p>
+  <blockquote>"Holder concentration excludes 1 program-held account(s) worth 70.53% of supply (bonding curve or AMM vault), leaving 4 wallet(s) holding 29.47%."</blockquote>
+  <p>That exclusion is the whole pass. Whether the 70.53% is really locked in a curve or controlled by someone with a withdrawal function is not something the balance list can answer, and the report does not try to.</p>
+
+  <h2>A 42.2 next to a 32.5 on a pool 2,170 times deeper</h2>
+  <p>sxxxy, mint <code>8ay7QB6zVrG92DJHSPnwQMjdPUK9umpL9mfbeNmZpump</code>, was audited five seconds earlier at 2026-12-07T02:23:43Z, from the same run of the same feed. Its pool held $1,829.701, which is about 2,170 times GREED's $0.8432. It scored 32.5, which is 9.7 points below GREED.</p>
+  <p>Both audits score zero on liquidity, because $1,830 and $0.84 are on the same side of the $6,250 line where the check stops distinguishing depth. The gap comes from two other checks. GREED keeps 0.045 of turnover by warning at 886.618x, while sxxxy fails that check at 0.004x with the market described as effectively dormant. GREED also keeps 0.1128 of concentration against sxxxy's 0.0799, since sxxxy's ten largest wallets hold 50.04% against GREED's 29.47%. Add the two differences, divide by 0.80, and the 9.7 points are accounted for.</p>
+  <p>The lesson is not that GREED is safer. It is that this score answers a narrow question about rule outcomes, and a pool with $1,830 of depth and no trading can produce a lower number than a pool with 84 cents that traded all day.</p>
+
+  <h2>What could not be measured</h2>
+  <ul>
+    <li><strong>Liquidity against market cap, unknown at weight 0.14.</strong> CoinGecko returned HTTP 404 <code>coin not found</code>, so <code>market_cap_usd</code> is null and $0.8432 has no denominator. This unknown is critical and it is the one named in the 55 cap.</li>
+    <li><strong>Circulating supply against FDV, unknown at weight 0.06.</strong> Same missing market cap. FDV is reported as $1.4462 while price times the on-chain supply gives $1.3657, a gap of 5.6% that the report does not explain. The reported FDV implies a supply of 2,000,000,000, which is 111,348,979.73 tokens more than the accounts on chain add up to.</li>
+    <li><strong>Holder count.</strong> <code>holder_count</code> is null. The report lists 5 accounts, one of them empty, so "29.47% across 4 wallets" is a statement about those accounts and not about a holder base.</li>
+    <li><strong>Whether a $1,000 sell would actually clear.</strong> The 99.92% figure is constant-product arithmetic against half the reserve. The average swap was $1.65, so no fill anywhere near $1,000 is recorded.</li>
+    <li><strong>Who owns the 28.75% wallet.</strong> The report labels it a wallet and leaves the question open. Pool custody and an insider position produce the same balance.</li>
+    <li><strong>The base for the -99.96% price change.</strong> <code>price_change_24h_pct</code> on the pool carries no reference price and no start time, and <code>change_24h_pct</code> on the token subject is null, so the field is a label with an unexposed starting point.</li>
+    <li><strong>What produced the 886.618x ratio.</strong> The report holds totals, not a trade ledger, so a bot loop and a burst of retail interest look identical in it.</li>
+  </ul>
+
+  <h2>What this audit does not say</h2>
+  <p>It does not say the token is fraudulent, and it holds no per-wallet record that could support a claim about intent. The name reads GREED and the price field reads -99.96%, and neither is evidence. What the report measures is a pool that held 84 cents at 2026-12-07T02:23:48Z after a day in which $747.60 was reported as volume, with no trades in the final hour.</p>
+  <p>It also does not say the token is finished. Both authorities are revoked and the token contract carries no transfer-altering extension. A pool can be refilled at any block.</p>
+
+  <h2>The practical line</h2>
+  <div class="card">
+    <p>Four conditions, and this token meets one: <strong>72 hours of pool age</strong> (20.9 h), <strong>$25,000 of pooled depth</strong> ($0.8432), <strong>a published market cap so depth can be measured relative to size</strong> (none), and <strong>authorities revoked</strong> (met).</p>
+    <p>A fifth belongs next to the first four: read the turnover ratio alongside the dollar amount behind it. 886.618x sounds like a busy market and it is $747.60, moved in $1.65 slices, through a pool that held 0.84% of a single $100 sell.</p>
+    <p class="muted">Token page: <a href="https://a1lololoh79-bot.github.io/mintscope/t/EJ3HGnRBYqwqBUj5WYzGpohVNKWfFHQxAPxRbxdJpump.html">GREED audit</a>. Full report with source hashes: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/GREED.json">docs/data/GREED.json</a>. Comparison audit: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/sxxxy.json">docs/data/sxxxy.json</a>. Queue: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/workforce/queue.json">workforce/queue.json</a>. Method: <a href="https://github.com/a1lololoh79-bot/mintscope">MintScope</a>, nine checks, every figure tied to a ledger entry.</p>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
+    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    It costs you nothing extra, and it supports the work behind these pages.</p>
+    <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
+    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
+    endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
+  </div>
+
+  <footer>
+    <p>Audit generated 2026-12-07T02:23:48Z; pool created 2026-12-06T05:30:03Z; sources fetched 2026-12-07T02:23:47Z to 02:23:48Z. Every figure above is a snapshot as of that timestamp and changes every block, so re-run the audit before acting. Not investment advice.</p>
+  </footer>
+</div>
+</body>
+</html>

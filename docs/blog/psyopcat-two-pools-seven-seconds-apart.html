@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two tokens named psyopcat opened seven seconds apart: $40,874.73 in the queue, $0.0000148 in the report</title>
+<meta name="description" content="Pair audit as of 2026-12-04: psyopcat and pSyOp, pools created seven seconds apart, $845.19 of volume against $64,927.41, 100.00% of one supply still in a bonding curve, 93.06% of the other in a single wallet, and a reserve figure of $0.0000148 that turns into a 4,373,077,004.4x turnover ratio.">
+<link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/psyopcat-two-pools-seven-seconds-apart.html">
+<style>
+ :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:780px; margin:0 auto; padding:46px 24px 80px; }
+  h1 { font-size:34px; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em; }
+  h2 { font-size:22px; margin:32px 0 10px; }
+  .lede { font-size:19px; color:var(--muted); margin:0 0 26px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:18px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; background:#eef1f4; padding:1px 5px; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  a { color:#0b6bcb; }
+  .muted { color:var(--muted); font-size:14px; }
+  blockquote { margin:18px 0; padding:12px 18px; border-left:4px solid #e8710a; background:#fff; }
+  .big { font-size:28px; font-weight:700; }
+  ul { padding-left:22px; }
+  li { margin:8px 0; }
+  footer { margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted"><a href="https://a1lololoh79-bot.github.io/mintscope/">MintScope</a> · pair audit</p>
+  <h1>Two tokens named psyopcat opened seven seconds apart. One was found with $40,874.73 of liquidity and audited with $0.0000148.</h1>
+  <p class="lede">Every figure below is a snapshot, as of 2026-12-04T02:52:42Z for <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/psyopcat.json">docs/data/psyopcat.json</a> and 2026-12-04T03:54:31Z for <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/pSyOp.json">docs/data/pSyOp.json</a>. Token data changes every block, so re-run the audit before acting on any of it. Both reports carry provenance grade A, meaning each number came from a fetch MintScope made itself and the response hash sits in the source ledger.</p>
+
+  <h2>The pair, side by side</h2>
+  <div class="card">
+    <table>
+      <tr><th>Measure</th><th>psyopcat</th><th>pSyOp</th></tr>
+      <tr><td>Mint</td><td><code>5fxWP9TR…npV5</code></td><td><code>BdJP6XKw…sfCR</code></td></tr>
+      <tr><td>Primary pool created</td><td>2026-12-04T02:19:47Z</td><td>2026-12-04T02:19:40Z</td></tr>
+      <tr><td>DEX</td><td>pump-fun</td><td>meteora-damm-v2</td></tr>
+      <tr><td>Reserve, queue record at 02:21:33Z</td><td>$1,756.49</td><td>$40,874.73</td></tr>
+      <tr><td>Reserve in the report</td><td><span class="big">$1,563.52</span></td><td><span class="big">$0.0000148</span></td></tr>
+      <tr><td>Volume, 24h window</td><td>$845.19</td><td>$64,927.41</td></tr>
+      <tr><td>Volume, last hour</td><td>$845.19</td><td>$0.00</td></tr>
+      <tr><td>Swaps, 24h</td><td>15 (6 buys, 9 sells)</td><td>453 (298 buys, 155 sells)</td></tr>
+      <tr><td>Distinct buyers / sellers</td><td>6 / 6</td><td>184 / 45</td></tr>
+      <tr><td>Pool age at audit</td><td>0.5 h</td><td>1.6 h</td></tr>
+      <tr><td>Top-10 share, raw</td><td>100.00% in one account</td><td>97.90%</td></tr>
+      <tr><td>Top-10 share, wallets only</td><td>0.00% across 2 wallets</td><td>97.90% across 10 wallets</td></tr>
+      <tr><td>Largest wallet</td><td>none, all supply on the curve</td><td>930,567,227.54 tokens, 93.06%</td></tr>
+      <tr><td>Estimated $1,000 sell impact</td><td>39.01%</td><td>100.0%</td></tr>
+      <tr><td>Price change, 24h field</td><td>-13.98%</td><td>+9.72%</td></tr>
+      <tr><td>Score</td><td>55.0 / 100, high risk</td><td>28.1 / 100, extreme risk</td></tr>
+      <tr><td>Checks</td><td>4 pass, 0 warn, 3 fail, 2 unknown</td><td>2 pass, 1 warn, 4 fail, 2 unknown</td></tr>
+    </table>
+  </div>
+  <p>Both tokens were picked up in the same queue batch at 2026-12-04T02:21:33Z. Their pools were created seven seconds apart. Their names differ only in letter case, <code>psyopcat</code> against <code>pSyOp</code>. Their scores differ by 26.9 points, and the reserves the two reports record differ by a factor of about 105 million.</p>
+
+  <h2>Seven seconds, and nothing that ties them together</h2>
+  <p>The two are separate mints on separate contracts. Neither report carries a field that ties one to the other, such as the deployer or the wallet that funded each pool. A seven second gap is unusual enough to notice and too thin to conclude anything from. Two unrelated deployers can watch the same feed.</p>
+  <p>What the chain facts do show is how little separates them mechanically. Both are <code>spl-token-2022</code> accounts with 6 decimals, both carry the same two extensions, <code>metadataPointer</code> and <code>tokenMetadata</code>, and neither lists a transfer hook or a fee control. Mint and freeze authorities are revoked on both. psyopcat's supply is exactly 1,000,000,000. pSyOp's is 999,975,406.256139, which is 24,593.74 tokens short of a round billion.</p>
+
+  <h2>The pool that reports no money</h2>
+  <p>The pSyOp audit selected one pool, <code>DRyciFexj6tzqWc6vFnnhez5vCksBVGAKFnBs2N2vzWQ</code> on meteora-damm-v2, and recorded <code>reserve_usd</code> at <strong>1.48470778e-05</strong>. That is about one and a half thousandths of a cent, or 14.8 micro-dollars. The same pool recorded 298 buys, 155 sells, and $64,927.41 of volume inside a 1.6 hour life.</p>
+  <p>Those two figures cannot both describe a working market. A pool holding $0.0000148 cannot absorb 453 swaps worth $64,927.41, and the audit's own <code>price_impact</code> check says so indirectly: run a $1,000 sell against half that reserve with constant product <code>x*y=k</code> and the estimated impact comes back as 100.0%, which is the formula saturating on a reserve that small rather than a price observation.</p>
+  <p>The queue makes the gap wider. At 02:21:33Z, an hour and a half before the report, the same mint was recorded with <code>reserve_usd</code> of <strong>40,874.7331010725</strong>. The queue entry carries no pool address, so there is no way to tell from the record whether that figure described this pool, a second pool for the same mint, or something the discovery feed got wrong. The audit considered one pool and reported one. The difference between the two readings is a factor of 2.75 billion.</p>
+  <blockquote>A check that reads $0.0000148 as $0.0000148 reports a 4,373,077,004.4x turnover ratio. A check that reads it as bad data reports nothing at all. This audit took the first path, and the resulting warning lands on the token rather than on the input.</blockquote>
+
+  <h2>What that does to the score</h2>
+  <p>The 28.1 is arithmetic a reader can rebuild. Weights run 0.20 liquidity, 0.14 depth against market cap, 0.10 turnover, 0.16 concentration, 0.13 authorities, 0.08 pool age, 0.08 price impact, 0.05 extensions, 0.06 supply against FDV. The two unknowns, depth and supply, leave the denominator, so 0.80 of weight is in play.</p>
+  <p>pSyOp passes authorities at 0.13 and extensions at 0.05, and takes 0.45 of the turnover weight, which is 0.045. Liquidity, concentration, pool age and price impact all score zero. That sums to 0.225, and 0.225 divided by 0.80 is 0.28125, which is the published 28.1.</p>
+  <p>Give the same token a passing liquidity check and the sum becomes 0.425, which is 53.1. The whole $0.0000148 reading is worth 25 points. Give the turnover warning a pass as well and the sum reaches 0.48, or 60.0, which the 55 cap would cut back down. So even a pSyOp with real depth in its pool could not have scored above 55 while CoinGecko had no market cap for it.</p>
+  <p>The turnover warning itself costs 6.9 points: 0.045 against a full 0.10 is a difference of 0.055, and 0.055 over 0.80 is 0.06875. Read the report as it stands and the token loses those points to a measurement that says "wash or incentive-driven churn" while resting on a reserve figure of fourteen micro-dollars.</p>
+
+  <h2>The wallet holding 93.06%</h2>
+  <p>Ten wallets hold 97.90% of pSyOp's supply. The largest, <code>4Z9TmSK6LHJv5tvGTJpKX8M2fYwCT2zcZfD9nvbEzixf</code>, holds 930,567,227.543032 tokens. The second holds 27,225,270.439222, which is 2.72%. From there the list falls off to 1,988,100.400547 at tenth place.</p>
+  <p>The report is careful about what that means, and its own note is worth quoting in full: <em>"One wallet holds 93.06% of supply. Pool vaults are often system-owned too, so this may be liquidity custody rather than an insider. Treat it as unconfirmed until the owner is identified."</em> It also records <code>pool_share_pct</code> at 0.0, so no program-held vault was excluded from the count, and <code>holder_count</code> is null, so the report cannot say how many accounts exist beyond the ten it lists.</p>
+  <p>What the audit does establish is narrower: at 03:54:31Z, 93.06% of this supply sat in a single wallet whose owner the report does not name. Whether that wallet is pool custody or a holder is outside what the record answers.</p>
+
+  <h2>The quieter of the two</h2>
+  <p>psyopcat looks asleep by comparison. Fifteen swaps in 0.5 hours, six distinct buyers, six distinct sellers, $845.19 of volume. That entire amount sits inside the last hour: <code>volume_1h_usd</code> equals <code>volume_24h_usd</code> exactly, so every swap the feed recorded happened in the hour before the audit. Price on the 24h field reads -13.98%.</p>
+  <p>Its 100.00% concentration is not distribution either. One account, labelled <code>pump.fun bonding curve</code>, holds the whole 1,000,000,000 supply, and the report's note says the concentration check excludes it, "leaving 2 wallet(s) holding 0.00%." The pass at 0.00% means nothing has left the curve yet, not that ownership is spread. A $1,000 sell against $1,563.52 of depth is estimated at 39.01% impact, and $1,000 is 64.0% of the pool.</p>
+  <p>Its 55.0 is a cap, not a score the pool earned: 0.44 of 0.80 in play, which is 0.55. The same 55 ceiling that binds pSyOp binds this one, for the same missing market cap.</p>
+  <p>One small discrepancy is worth flagging because it shows how the report is assembled. The subject block quotes psyopcat at $0.0000019824 and an FDV of $1,982.37, while the pool block, fetched one second later, quotes $0.0000021250 and an FDV of $2,125.01. That is a 7.2% spread between two endpoints describing the same token. The pSyOp pair of quotes differ by 0.15%, so this is not a house-wide offset, just two feeds sampled at almost the same moment.</p>
+
+  <h2>What could not be measured</h2>
+  <ul>
+    <li><strong>Market cap, both tokens.</strong> CoinGecko returned HTTP 404 <code>coin not found</code> for each mint, so <code>market_cap_usd</code> is null. Two checks depend on it, liquidity against market cap at weight 0.14 and circulating supply against FDV at 0.06, and both came back unknown. That is the cap note on both reports.</li>
+    <li><strong>The pSyOp reserve figure.</strong> There is one pool in the report and one reserve value, with no second endpoint to cross-check it. The queue's $40,874.73 an hour and a half earlier cannot be matched to a pool address. A reader can see that the two disagree and cannot see which one is wrong.</li>
+    <li><strong>Holder counts.</strong> <code>holder_count</code> is null in both reports. Ten wallets hold 97.90% of pSyOp, and how many more exist outside the top ten is not in the record.</li>
+    <li><strong>Who owns the 930,567,227.54 tokens.</strong> The report names an address and stops there. Its own note says the wallet may be pool custody.</li>
+    <li><strong>Trade attribution.</strong> Both reports hold window aggregates, not a trade log. 453 swaps on pSyOp and 15 on psyopcat cannot be assigned to particular wallets, so nothing here speaks to who bought from whom.</li>
+    <li><strong>Whether the two deploys are related.</strong> No field in either report covers the deployer, the funder, or wallet overlap between the two tokens.</li>
+  </ul>
+
+  <h2>What this audit does not say</h2>
+  <p>The audit does not call either token fraudulent, and a shared name is evidence of a shared name. The wash-churn warning is not a finding about intent, since the input behind it is the same input that looks broken. On the 93.06% wallet, the report's own note declines to name an owner.</p>
+  <p>What it says is dated and checkable. At 03:54:31Z on 4 December 2026, one pSyOp pool was 1.6 hours old, recorded $0.0000148 of reserves next to $64,927.41 of volume, estimated a $1,000 sell at 100.0% impact, and listed ten wallets holding 97.90% of supply with 93.06% in the first. At 02:52:42Z, one psyopcat pool was 0.5 hours old, held $1,563.52, had recorded 15 swaps all inside the previous hour, and had its entire supply sitting in a pump.fun bonding curve.</p>
+
+  <h2>The practical line</h2>
+  <div class="card">
+    <p>Neither token meets the bar for a decision: <strong>72 hours of pool age</strong> (0.5 h and 1.6 h), <strong>$25,000 of pooled depth</strong> ($1,563.52, and a pSyOp figure that cannot be trusted), <strong>a published market cap</strong> (none, both), and <strong>revoked authorities</strong> (met, both).</p>
+    <p>A fifth condition earns its place after this pair: when a reserve figure is small enough to be a rounding artifact, treat the checks built on it as unknown rather than failed. The difference here is 25 points on a token whose owner concentration is the part a reader should actually weigh.</p>
+    <p class="muted">Token pages: <a href="https://a1lololoh79-bot.github.io/mintscope/t/5fxWP9TRhmzhusE6aDkvJrz4hGoDaxCoUCgTHVhcnpV5.html">psyopcat</a> and <a href="https://a1lololoh79-bot.github.io/mintscope/t/BdJP6XKwuYjcWxixfyfUejM6cPCiVfcJLWPT2tfxsfCR.html">pSyOp</a>. Full reports with source hashes: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/psyopcat.json">psyopcat.json</a> and <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/pSyOp.json">pSyOp.json</a>. Queue records: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/workforce/queue.json">workforce/queue.json</a>. Method: <a href="https://github.com/a1lololoh79-bot/mintscope">MintScope</a>, nine checks, every figure tied to a ledger entry. <a href="https://youtu.be/yInikqJU4OY">Demo</a>.</p>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
+    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    It costs you nothing extra, and it supports the work behind these pages.</p>
+    <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
+    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
+    endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
+  </div>
+
+  <footer>
+    <p>Reports generated 2026-12-04T02:52:42Z (psyopcat) and 2026-12-04T03:54:31Z (pSyOp); pools created 2026-12-04T02:19:47Z and 2026-12-04T02:19:40Z; sources fetched 02:52:41Z to 03:54:31Z. Figures are a snapshot and change every block, so re-run the audit before acting. Not investment advice.</p>
+  </footer>
+</div>
+</body>
+</html>

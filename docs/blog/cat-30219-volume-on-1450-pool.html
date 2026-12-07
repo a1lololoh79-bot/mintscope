@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cat: $30,219.45 of volume on $1,450.96 of depth, from 428 buyers in 96 minutes</title>
+<meta name="description" content="A single-token audit of cat (BdHpauVdLobw3GvW34WYALLrg4P78Xrgmm2L5tfspump), as of 2026-12-04T19:24:27Z: $1,450.96 pooled, 1,333 swaps by 428 buying wallets in the pool's first 96 minutes, 97.90% of supply still in the bonding curve, and a score of 47.7.">
+<link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/cat-30219-volume-on-1450-pool.html">
+<style>
+ :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:780px; margin:0 auto; padding:46px 24px 80px; }
+  h1 { font-size:34px; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em; }
+  h2 { font-size:22px; margin:32px 0 10px; }
+  .lede { font-size:19px; color:var(--muted); margin:0 0 26px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:18px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; background:#eef1f4; padding:1px 5px; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  a { color:#0b6bcb; }
+  .muted { color:var(--muted); font-size:14px; }
+  blockquote { margin:18px 0; padding:12px 18px; border-left:4px solid #e8710a; background:#fff; }
+  .big { font-size:28px; font-weight:700; }
+  ul { padding-left:22px; }
+  li { margin:8px 0; }
+  footer { margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted"><a href="https://a1lololoh79-bot.github.io/mintscope/">MintScope</a> · single-token audit</p>
+  <h1>cat: $30,219.45 of volume on $1,450.96 of depth, from 428 buyers in 96 minutes</h1>
+  <p class="lede">One audit of a token called cat, generated as of 2026-12-04T19:24:27Z and stored in <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/cat.json">docs/data/cat.json</a>. Its single pump-fun pool was created at 2026-12-04T17:49:22Z, so the pool was 1.6 hours old when the nine checks ran. Provenance grade A: every figure below came from a fetch this tool made itself, and each response hash is recorded in the source ledger.</p>
+
+  <h2>The headline numbers</h2>
+  <div class="card">
+    <table>
+      <tr><th>Measure</th><th>Result</th></tr>
+      <tr><td>Pooled liquidity</td><td><span class="big">$1,450.96</span></td></tr>
+      <tr><td>Pool volume, 24h field</td><td>$30,219.45 across 1,333 swaps (720 buys, 613 sells)</td></tr>
+      <tr><td>Distinct buyers / sellers</td><td>428 / 424</td></tr>
+      <tr><td>Pool volume, last hour</td><td>$22.59</td></tr>
+      <tr><td>Volume against liquidity</td><td>20.83x, above the 20x band ceiling, recorded as a warning</td></tr>
+      <tr><td>Pool age at audit</td><td>1.6 h, created 2026-12-04T17:49:22Z</td></tr>
+      <tr><td>Price change, 24h field</td><td>-43.38%, with a caveat on the window below</td></tr>
+      <tr><td>Estimated price impact, $1,000 sell</td><td><span class="big">40.8%</span></td></tr>
+      <tr><td>Supply</td><td>999,873,029.745 tokens, 6 decimals</td></tr>
+      <tr><td>FDV, as reported</td><td>$1,832.34</td></tr>
+      <tr><td>Market cap</td><td>null: CoinGecko returned HTTP 404 <code>coin not found</code></td></tr>
+      <tr><td>Top-10 share, raw</td><td>100.00%: curve account 97.90%, nine wallets 2.10%</td></tr>
+      <tr><td>Largest non-pool account</td><td>9,779,035.834 tokens, 0.978% of supply</td></tr>
+      <tr><td>Mint and freeze authority</td><td>both revoked</td></tr>
+      <tr><td>Token program</td><td><code>spl-token-2022</code> with <code>metadataPointer</code> and <code>tokenMetadata</code></td></tr>
+      <tr><td>Checks</td><td>3 pass, 1 warn, 3 fail, 2 unknown</td></tr>
+      <tr><td>Score, published</td><td><span class="big">47.7</span> / 100, verdict "high risk"</td></tr>
+      <tr><td>Cap named by the unknowns</td><td>55.0</td></tr>
+    </table>
+  </div>
+  <p>Read the two dollar figures together. $30,219.45 is 20.83 times the $1,450.96 that was actually available to trade against, and the pool had been open for 96 minutes when the audit ran. That ratio is why the turnover check returned a warning where a smaller number would have passed.</p>
+
+  <h2>Where 47.7 comes from</h2>
+  <p>Unknown checks leave the denominator, so the published score divides by 0.80 rather than 1.00. The per-check arithmetic, taken from the report's own weights and scores:</p>
+  <div class="card">
+    <table>
+      <tr><th>Check</th><th>Status</th><th>Score</th><th>Weight</th><th>Contribution</th></tr>
+      <tr><td>Liquidity, $25,000 floor</td><td>fail</td><td>0.00</td><td>0.20</td><td>0.0000</td></tr>
+      <tr><td>Volume against liquidity</td><td>warn</td><td>0.45</td><td>0.10</td><td>0.0450</td></tr>
+      <tr><td>Holder concentration</td><td>pass</td><td>0.979</td><td>0.16</td><td>0.1566</td></tr>
+      <tr><td>Mint and freeze authority</td><td>pass</td><td>1.00</td><td>0.13</td><td>0.1300</td></tr>
+      <tr><td>Pool age, 72h floor</td><td>fail</td><td>0.00</td><td>0.08</td><td>0.0000</td></tr>
+      <tr><td>Price impact, $1,000 sell</td><td>fail</td><td>0.00</td><td>0.08</td><td>0.0000</td></tr>
+      <tr><td>Token-2022 extensions</td><td>pass</td><td>1.00</td><td>0.05</td><td>0.0500</td></tr>
+      <tr><td>Liquidity against market cap</td><td>unknown</td><td>none</td><td>0.14</td><td>excluded</td></tr>
+      <tr><td>Circulating supply against FDV</td><td>unknown</td><td>none</td><td>0.06</td><td>excluded</td></tr>
+    </table>
+  </div>
+  <p>The four checks that earned credit add to 0.381645. Divide by 0.80 and the result is 0.4771, which the report publishes as 47.7. The 55 cap that the missing market cap imposes never binds here: the score is already below it, so nothing about this number was clipped by the ceiling.</p>
+  <p>That also fixes what a higher score would require. Turning the turnover warning into a pass is worth 6.875 points: 0.055 of weighted credit divided by 0.80. Getting the score above the cap would take more than a penalty reversal, because the number can only reach 55 while the depth check is unscored, and that check needs a market cap before it produces anything at all.</p>
+
+  <h2>The turnover warning lands just past the 20x line</h2>
+  <p>The band runs from 0.01x to 20x of pooled liquidity. The ratio here is 20.83x, which is $30,219.45 divided by $1,450.96 and about 4.1% over the ceiling. The report's wording for the warning is specific:</p>
+  <blockquote>"24h volume is 20.8x the pooled liquidity, a level that often means wash or incentive-driven churn rather than steady demand."</blockquote>
+  <p>The report holds no per-wallet trade record, so it cannot tell 428 distinct buying wallets from a smaller group of addresses cycling the same tokens, and it does not claim to. What it can measure is the shape of the participation: 720 buys and 613 sells, $22.67 of average trade size, 428 buyer addresses and 424 seller addresses. A $22.67 average trade on a $1,450.96 pool is not the signature of a single large actor moving size through thin depth. It is consistent with many small trades, which is also what incentive-driven churn looks like at this scale.</p>
+  <p>Nearly all of the volume landed early. The pool is 1.6 hours old, so the 24h field describes its entire life, and <code>volume_1h_usd</code> at $22.59 leaves $30,196.86 traded between the pool's creation at 17:49:22Z and the hour before the audit closed. Both numbers come from the same snapshot of the same pool.</p>
+
+  <h2>428 buyers, ten token accounts</h2>
+  <p>Participation and retention are different measures, and this audit shows the gap. 428 addresses bought at some point in the pool's first 96 minutes. At audit time, the entire supply sits in ten token accounts: the pump-fun curve with 978,907,805.400 tokens, and nine wallets holding a combined 2.10%.</p>
+  <div class="card">
+    <table>
+      <tr><th>Account</th><th>Tokens</th><th>Share of supply</th></tr>
+      <tr><td>pump.fun bonding curve</td><td>978,907,805.400</td><td>97.9032%</td></tr>
+      <tr><td>wallet 1</td><td>9,779,035.834</td><td>0.9780%</td></tr>
+      <tr><td>wallet 2</td><td>5,124,774.679</td><td>0.5125%</td></tr>
+      <tr><td>wallet 3</td><td>5,114,004.020</td><td>0.5115%</td></tr>
+      <tr><td>wallets 4 to 9, combined</td><td>947,408.656</td><td>0.0948%</td></tr>
+    </table>
+  </div>
+  <p>The ten accounts sum to 99.9999999% of supply, which means anything outside the list holds less than the smallest listed balance, 11,603.995 tokens or 0.0012%. The concentration check therefore passes at 0.979, and the report states why in its notes:</p>
+  <blockquote>"Holder concentration excludes 1 program-held account(s) worth 97.90% of supply (bonding curve or AMM vault), leaving 9 wallet(s) holding 2.10%."</blockquote>
+  <p>Excluding the curve is the right call for a token that has not graduated, but it changes what the 2.10% means. The number describes how little supply has been distributed, not how widely it is held. On the raw measure that includes the curve, the top ten hold 100.00%.</p>
+
+  <h2>The pool lost most of its depth before the audit ran</h2>
+  <p>The queue entry for this mint was written at 2026-12-04T17:51:29Z with a recorded reserve of $3,797.44. The audit, run 93 minutes later at 19:24:27Z, measured $1,450.96 for the token's primary pool, which is 61.79% lower. The queue record names no pool address, so those are two snapshots of the same token's depth rather than a like-for-like comparison of one pool. Both figures are in the repository: the first in <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/workforce/queue.json">workforce/queue.json</a>, the second in the audit report.</p>
+  <p>The report's <code>price_change_24h_pct</code> field reads -43.38, and that label is older than the pool. The pool was created 96 minutes before the audit, so the field cannot describe 24 hours of this pool's trading, and the report records no reference price for it. The token's own <code>change_24h_pct</code> is null. The honest reading is that the upstream feed returned a decline against a base the report does not expose.</p>
+
+  <h2>What could not be measured</h2>
+  <ul>
+    <li><strong>Liquidity against market cap, unknown at weight 0.14.</strong> CoinGecko returned HTTP 404 <code>coin not found</code>, and <code>market_cap_usd</code> is null in both the market record and the onchain overview. The rule divides pooled liquidity by market cap, so $1,450.96 has no denominator to be measured against. This is the critical unknown behind the 55 cap.</li>
+    <li><strong>Circulating supply against FDV, unknown at weight 0.06.</strong> Same missing market cap. FDV is reported as $1,832.34, but nothing in the report says how much of the 999,873,029.745 supply is circulating or scheduled to unlock.</li>
+    <li><strong>Holder count.</strong> <code>holder_count</code> is null. The report lists the ten largest accounts, and how many wallet accounts exist beneath that cutoff is not recorded anywhere in it.</li>
+    <li><strong>Who owns the nine wallets.</strong> They carry the label <code>wallet</code> and nothing else. Nothing in the report ties any of them to the deployer, and none carries a custody label. One holds 0.978% of supply and the audit cannot say whose it is.</li>
+    <li><strong>Whether the $30,219.45 is wash volume.</strong> The turnover check flags the possibility and the report keeps no trade-level record that would confirm or dismiss it. The 428 buyer and 424 seller counts argue for broad participation, and they cannot separate genuine retail churn from coordinated round trips.</li>
+    <li><strong>The base behind -43.38%.</strong> No reference price and no timestamp for the starting point, and the window the field claims is longer than the pool's life.</li>
+  </ul>
+
+  <h2>What this audit does not say</h2>
+  <p>It does not say the token is fraudulent, and it holds nothing that could support a claim about anyone's intent. The failures are depth and age: $1,450.96 against a $25,000 floor, and 1.6 hours against a 72 hour floor. Both measure how little history exists, which is all a pool this young can offer, and the structural checks that did run came back clean. Authorities are revoked. No transfer-altering Token-2022 extension is present.</p>
+  <p>One ratio can be computed from these figures that the score had no use for: $1,450.96 of pooled liquidity is 79.19% of the reported $1,832.34 FDV. On paper that is an unusually thick pool for the token's size. The depth rule could not score it, because the ratio it computes runs against market cap and that field is null, and both of these numbers are small enough that the ratio describes a thin market against a thin valuation.</p>
+
+  <h2>The practical line</h2>
+  <div class="card">
+    <p>Four conditions, and this token meets one: <strong>72 hours of pool age</strong> (1.6 h), <strong>$25,000 of pooled depth</strong> ($1,450.96), <strong>a published market cap so depth can be measured relative to size</strong> (none), and <strong>authorities revoked</strong> (met).</p>
+    <p>A fifth belongs beside them: read the turnover ratio next to the dollar volume that produced it. 20.83x here is $30,219.45 of trading in 96 minutes, and the report's own caveat is that the pattern is also what churn looks like.</p>
+    <p class="muted">Token page: <a href="https://a1lololoh79-bot.github.io/mintscope/t/BdHpauVdLobw3GvW34WYALLrg4P78Xrgmm2L5tfspump.html">cat audit</a>. Full report with source hashes: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/cat.json">docs/data/cat.json</a>. Markdown version: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/cat.md">docs/data/cat.md</a>. Queue entry: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/workforce/queue.json">workforce/queue.json</a>. Method: <a href="https://github.com/a1lololoh79-bot/mintscope">MintScope</a>, nine checks, every figure tied to a ledger entry.</p>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
+    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    It costs you nothing extra, and it supports the work behind these pages.</p>
+    <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
+    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
+    endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
+  </div>
+
+  <footer>
+    <p>Audit generated 2026-12-04T19:24:27Z; pool created 2026-12-04T17:49:22Z; sources fetched 2026-12-04T19:24:25Z to 19:24:27Z. Every figure above is a snapshot as of that timestamp and data changes every block, so re-run the audit before acting. Not investment advice.</p>
+  </footer>
+</div>
+</body>
+</html>
