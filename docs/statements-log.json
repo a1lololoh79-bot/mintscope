@@ -623,6 +623,15 @@
       "evidence": "https://a1lololoh79-bot.github.io/mintscope/blog/income-token-467-volume-2-55-pool.html",
       "findings": [],
       "verdict": "approved"
+    },
+    {
+      "reviewed_at": "2026-12-08T03:32:48.689035Z",
+      "rules_version": "2026-12-02.1",
+      "platform": "x",
+      "text": "$466.88 of volume ran through a $2.55 pool in its first four hours, 183.06x the deposited depth. The last recorded hour had none. https://a1lololoh79-bot.github.io/mintscope/blog/income-token-467-volume-2-55-pool.html Not investment advice.",
+      "evidence": "https://a1lololoh79-bot.github.io/mintscope/blog/income-token-467-volume-2-55-pool.html",
+      "findings": [],
+      "verdict": "approved"
     }
   ]
 }
