@@ -25,8 +25,8 @@ One strong video can win.
 
 - Project: MintScope — https://github.com/a1lololoh79-bot/mintscope
 - Live site: https://a1lololoh79-bot.github.io/mintscope/
-- Video 1 "The check I couldn't run" (1:44): post link TBD
-- Video 2 "Make the tool say what it doesn't know" (1:19): post link TBD
+- Video 1 "The check I couldn't run" (1:44): https://x.com/A1lololoh79/status/2130204382860083619
+- Video 2 "Make the tool say what it doesn't know" (1:19): https://x.com/A1lololoh79/status/2130204430427738519 (reply in the same thread)
 - Captions: `docs/stvn/CAPTIONS.md`
 - Public evidence page ("Anything Else"): https://a1lololoh79-bot.github.io/mintscope/stvn/
 
@@ -56,8 +56,9 @@ One strong video can win.
 - [x] Listing qualified, rubric mapped, field checked (2026-12-08)
 - [x] Scripts written (`docs/stvn/SCRIPT.md`), voice-over generated (edge TTS, en-US-AndrewNeural)
 - [x] Cards rendered from real report data (`docs/stvn/make_cards.py`)
-- [ ] Videos rendered + verified with ffprobe
-- [ ] Posted publicly with @SuperteamVN / @solana / #WinterChallenge #RaceUpdates
-- [ ] Public evidence page published
+- [x] Videos rendered + verified with ffprobe (v1 102.4s, v2 76.9s, 1920x1080 h264/aac, burned-in ASS subs)
+- [x] Posted publicly 2026-12-08T07:34Z with @SuperteamVN / @solana / #WinterChallenge #RaceUpdates
+- [x] Public evidence page published: https://a1lololoh79-bot.github.io/mintscope/stvn/
+- [ ] Native video upload: X media upload answers 403 (token lacks media.write) — posts carry the video links instead
 - [ ] Earn entry filed
 - [ ] Winner announcement checked (2027-01-22)
