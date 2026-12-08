@@ -86,6 +86,26 @@ class RealChallengeTests(unittest.TestCase):
         self.assertEqual(parse(c)[:2], ([35, 2.5], "multiply"))
         self.assertEqual(solve(c), "87.50")
 
+    def test_a_rate_and_a_duration_are_a_multiply(self):
+        # The live challenge of 2026-12-04, the first attempt of the DTC writeup:
+        # "tW/oO" joins to "twoo" and lost the length guard after doubles were
+        # collapsed, leaving only the 3, and the sentence carries no operation
+        # word at all, so 23.00 style addition gave 2 + 3 instead of 2 x 3.
+        c = ("A] lOoObB sTtEeRr S^wIiMmS[ aT/ tW]oO mEeTtEeR sPeEr^ sEeCoOnD{ "
+             "fOr~ tHrEeE sEeCoOnDs,| hOw/ fAaR\\ dId ThE lxObqstwer lO.bStEr TrAvEl?")
+        self.assertEqual(parse(c)[:2], ([2, 3], "multiply"))
+        self.assertEqual(solve(c), "6.00")
+
+    def test_one_filler_token_between_a_ten_and_its_unit(self):
+        # The live challenge of 2026-12-08: "tWeNnTy YyE] FfIiVvE" carries a junk
+        # three letter fragment inside the number, so twenty five arrived as 20
+        # and 5 and 25 + 32 was answered 25.00.
+        c = ("A] lOoObbS t-ErRr S^wImS um] LiKe A-nOcH]eR lOoObBsT Errr ClAw FfOoRrCeE "
+             "tWeNnTy YyE] FfIiVvE ^ NeWwTtOoNs / + { } tH-e OtHeR ClAw FfOoRrCeE "
+             "TtHhIiRrTy TtWwOo ] NnEeWwTtOoNs, HoW/ mUcH TtOoTaLl FfOoRrCeE?")
+        self.assertEqual(parse(c)[:2], ([25, 32], "add"))
+        self.assertEqual(solve(c), "57.00")
+
     def test_a_sentence_word_is_not_an_operation(self):
         # "lobster" is not "lost", and swallowing it as a subtraction flips the
         # sign of the answer without any parsing error to show for it.

@@ -20,6 +20,7 @@ import sys
 import urllib.error
 import urllib.request
 from collections.abc import Set as AbstractSet
+from functools import lru_cache
 
 BASE = "https://www.moltbook.com/api/v1"
 CREDS = pathlib.Path.home() / ".config" / "moltbook" / "credentials.json"
@@ -36,6 +37,7 @@ DIVIDE = ("divided", "half", "split")
 # Order matters: "and" is filler in "swims at twenty and slows by five", so a
 # subtraction word has to win over a conjunction.
 OP_PRIORITY = (("multiply", MULTIPLY), ("divide", DIVIDE), ("subtract", SUBTRACT), ("add", ADD))
+OP_WORDS = frozenset().union(*(set(words) for _, words in OP_PRIORITY))
 # A mangled operation word is matched fuzzily only when the fragment is nearly
 # the word. "lObSt" (from "lobster") scored 0.889 against "lost" and turned a
 # 23 + 7 challenge into a subtraction, so the bar is 0.92 and the length may
@@ -85,7 +87,13 @@ def _spelling(word: str, chunk: str, cutoff: float = 0.80) -> tuple[int, float] 
     if chunk in WORDS:
         return WORDS[chunk], 1.0
     cn, wn = _norm(chunk), _norm(word)
-    if len(cn) != len(wn) or len(cn) < FUZZY_MIN_LEN:
+    # The length floor is measured before collapsing doubles. "tW/oO" arrives as
+    # two fragments that join to "twoo", which collapses to a three letter word
+    # and was rejected by a floor applied after the collapse, so a challenge
+    # asking "two meters per second" lost its rate. The equal-length test below
+    # is what keeps "for" out of "four", and it is unaffected: "for" is three
+    # letters against four either way.
+    if len(cn) != len(wn) or len(chunk) < FUZZY_MIN_LEN:
         return None
     ratio = difflib.SequenceMatcher(None, cn, wn).ratio()
     return (WORDS[word], ratio) if ratio >= cutoff else None
@@ -108,7 +116,16 @@ def _value(chunk: str, fuzzy: bool = True) -> tuple[int, float] | None:
     pair. The earlier version scored a whole chunk against a single word, so
     "tstwenty" read as 20 and swallowed the "twen"/"ty" that belonged to 22, and
     35 plus 22 was answered as 35 plus 20.
+
+    Cached: the composite branch recurses over every prefix, so a 23 letter junk
+    run took 3.8s uncached and the 2026-12-08 challenge ran for minutes. The
+    chunk set is small, so the cache turns that into a handful of calls.
     """
+    return _value_cached(chunk, fuzzy)
+
+
+@lru_cache(maxsize=4096)
+def _value_cached(chunk: str, fuzzy: bool) -> tuple[int, float] | None:
     if not fuzzy:
         # A token on its own is still allowed a doubled letter ("FiVee"). The
         # equal-length rule after collapsing doubles keeps "for" out of "four"
@@ -182,6 +199,17 @@ def _merge_units(toks: list[str], cands: list[tuple[int, int, float]]) -> list[t
             if s0 + sp0 == start and v0 in TENS.values() and val in UNITS.values():
                 merged[-1] = (s0, sp0 + span, v0 + val)
                 continue
+            # One short filler token between a ten and its unit ("tWeNnTy YyE]
+            # FfIiVvE") is the mangler, not a boundary. Without this the live
+            # 2026-12-08 challenge read 25 as 20 and 5 and answered 25.00 for a
+            # correct 57.00. The token has to be unrecognisable as a number and
+            # unlike any operation word, and only one of them is skipped.
+            if (len(gap) == 1 and len(gap[0]) <= 3 and v0 in TENS.values()
+                    and val in UNITS.values()
+                    and not _value(gap[0], fuzzy=False)
+                    and not window_match(gap[0], OP_WORDS)):
+                merged[-1] = (s0, start + span - s0, v0 + val)
+                continue
             if (gap == ["point"] and isinstance(v0, int) and val in UNITS.values()
                     and s0 + sp0 + 1 == start):
                 merged[-1] = (s0, sp0 + span + 1, v0 + val / 10)
@@ -235,6 +263,21 @@ def _op(toks: list[str]) -> tuple[str, int | None]:
     return "add", None
 
 
+# A distance question built from a rate and a duration carries no operation
+# word at all: "swims at two meters per second for three seconds, how far did
+# the lobster travel". The 2026-12-04 challenge of that shape was answered as
+# 2 + 3 because the parser fell through to its addition default. The anchor is
+# "how far" plus a time unit, which is a question about distance covered, and
+# distance is rate times time. The mangler keeps "seconds" readable and breaks
+# "per", so the rate word is not a usable signal.
+TIME_UNITS = {"second", "seconds", "minute", "minutes", "hour", "hours"}
+
+
+def _rate_times_time(toks: list[str]) -> bool:
+    normal = {_norm(t) for t in toks}
+    return {"how", "far"} <= normal and bool(normal & TIME_UNITS)
+
+
 def parse(challenge: str) -> tuple[list[float], str, float]:
     """Recover the numbers and the operation from a deliberately mangled word problem.
 
@@ -250,6 +293,8 @@ def parse(challenge: str) -> tuple[list[float], str, float]:
         raise ValueError(f"could not find two numbers in: {challenge!r} (got {cands})")
 
     kind, op_idx = _op(toks)
+    if op_idx is None and _rate_times_time(toks):
+        kind = "multiply"
     nums = [c[2] for c in cands]
     a, b = nums[0], nums[1]
     if op_idx is not None:
