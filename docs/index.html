@@ -1,13 +1,4 @@
-<!d
-  <div class="card" style="margin-top:28px">
-    <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
-    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
-    It costs you nothing extra, and it supports the work behind these pages.</p>
-    <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
-    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
-    endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
-  </div>
-octype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -79,6 +70,15 @@ python3 -m mintscope audit &lt;mint&gt; --md report.md --html report.html</pre>
   <h2>Why the ledger matters</h2>
   <p>Most token "scores" are a number with no ancestry. MintScope's report ends with every fetch it made: URL, HTTP status, time read, and a hash of the response body. If a source published nothing, the report says <em>not published</em> and the check goes UNKNOWN: and unverified critical inputs cap the score, so a blind spot can never read as a clean bill of health.</p>
 
+  <h2>Where to trade</h2>
+  <div class="card" style="margin-top:28px">
+    <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
+    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    It costs you nothing extra, and it supports the work behind these pages.</p>
+    <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
+    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
+    endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
+  </div>
   <footer>
     <p>Built for the Long Tail hackathon (Coingecko API × Superteam), AI Agents track. Code MIT licensed. Not investment advice.</p>
     <p>Writing: <a href="/mintscope/blog/check-solana-token-before-buying.html">How to check a Solana token before you buy it</a> ·
@@ -86,7 +86,7 @@ python3 -m mintscope audit &lt;mint&gt; --md report.md --html report.html</pre>
     <a href="/mintscope/blog/top10-holder-share.html">How to read a token's top-10 holder number</a> ·
     <a href="/mintscope/blog/newest-pools-batch.html">We audited the 20 newest Solana pools</a> ·
     <a href="/mintscope/tokens.html">Browse every token we have audited</a></p>
-    <p><a href="https://github.com/a1lololoh79-bot/mintscope">GitHub</a></p>
+    <p><a href="https://github.com/a1lololoh79-bot/mintscope">GitHub</a> · <a href="/mintscope/stvn/">Winter Challenge build record (December 2026)</a></p>
   <p class="muted">Figures in the examples on this page were measured on 2026-12-02; on-chain data changes every block, so re-run the audit before acting on any of them.</p>
   </footer>
 </div>
