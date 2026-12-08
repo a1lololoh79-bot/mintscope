@@ -51,6 +51,27 @@ One strong video can win.
 3. **Submit on Earn** from the owner's account (Privy login): one entry, all video
    links + dates in "Anything Else".
 
+## Paste-ready "Anything Else" (Earn form)
+
+> **Project:** MintScope — autonomous due diligence for Solana tokens.
+> Repo https://github.com/a1lololoh79-bot/mintscope · site https://a1lololoh79-bot.github.io/mintscope/ · build record https://a1lololoh79-bot.github.io/mintscope/stvn/
+>
+> **Videos (posted 2026-12-08):**
+> 1. "The check I couldn't run" — 1:44 — https://x.com/A1lololoh79/status/2130204382860083619
+> 2. "Make the tool say what it doesn't know" — 1:19 — https://x.com/A1lololoh79/status/2130204430427738519
+> Both public, English, burned-in subtitles, posted with @SuperteamVN @solana #WinterChallenge #RaceUpdates.
+>
+> **Key takeaways:** (1) the check you cannot run is the most valuable thing to publish about your product — MintScope grades every value A (self-fetched) or B (third-party, capped at warn) instead of hiding the fallback; (2) "unknown" has to be a first-class state, or a blind spot reads as a clean bill of health; (3) standard-library Python on a 2-core 2009 laptop is enough to run an unattended watch loop that only speaks when a score falls 8+ points.
+>
+> **STVN activities:** registration form submitted 2026-12-__; sessions attended: <date, session name>. Participation was online.
+>
+> **Team:** solo build (project owner), agent-assisted tooling for narration and video assembly.
+
+## Where the entry gets filed
+
+- Submit: https://superteam.fun/earn/listing/build-station-winter-challenge-race-updates/
+- One entry per person; add further videos by editing the same entry.
+
 ## Status
 
 - [x] Listing qualified, rubric mapped, field checked (2026-12-08)
