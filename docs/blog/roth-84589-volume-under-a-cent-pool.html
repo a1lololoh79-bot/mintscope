@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RothSol traded $84,589 against a pool the report prices at $0.006</title>
+<meta name="description" content="A single-token audit of RothSol (Roth), as of 2026-12-07T18:05:44Z: $84,589.09 of 24h volume against $0.006 of pooled liquidity, a 14,098,180.8x turnover ratio, +977.7% on the 24h field, and a score of 45.5.">
+<link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/roth-84589-volume-under-a-cent-pool.html">
+<style>
+ :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:780px; margin:0 auto; padding:46px 24px 80px; }
+  h1 { font-size:34px; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em; }
+  h2 { font-size:22px; margin:32px 0 10px; }
+  .lede { font-size:19px; color:var(--muted); margin:0 0 26px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:18px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; background:#eef1f4; padding:1px 5px; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  a { color:#0b6bcb; }
+  .muted { color:var(--muted); font-size:14px; }
+  blockquote { margin:18px 0; padding:12px 18px; border-left:4px solid #e8710a; background:#fff; }
+  .big { font-size:28px; font-weight:700; }
+  ul { padding-left:22px; }
+  li { margin:8px 0; }
+  footer { margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted"><a href="https://a1lololoh79-bot.github.io/mintscope/">MintScope</a> · single-token audit</p>
+  <h1>RothSol traded $84,589 against a pool the report prices at $0.006</h1>
+  <p class="lede">One audit of Roth (RothSol), generated as of 2026-12-07T18:05:44Z and stored in <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/Roth.json">docs/data/Roth.json</a>. The only pool it found was created at 2026-12-07T14:27:18Z, which made it 3.6 hours old when the nine checks ran. Provenance grade A: every figure came from a fetch MintScope made itself, and the response hash for each one sits in the source ledger.</p>
+
+  <p>The volume figure and the reserve figure come from the same CoinGecko pool record. The token balances come from the same audit's largest-account call. They do not agree with each other, and the score sitting underneath them came out at 45.5.</p>
+
+  <h2>The headline numbers</h2>
+  <div class="card">
+    <table>
+      <tr><th>Measure</th><th>Result</th></tr>
+      <tr><td>Pool volume, 24h window</td><td><span class="big">$84,589.09</span></td></tr>
+      <tr><td>Pooled liquidity, <code>reserve_usd</code></td><td><span class="big">$0.006</span></td></tr>
+      <tr><td>Volume against liquidity</td><td>14,098,180.8x, recorded as a warning</td></tr>
+      <tr><td>Price change, 24h field</td><td>+977.7%</td></tr>
+      <tr><td>Pool age at audit</td><td>3.6 h, created 2026-12-07T14:27:18Z</td></tr>
+      <tr><td>Swaps, 24h window</td><td>1,157 buys and 420 sells</td></tr>
+      <tr><td>Distinct wallets</td><td>463 buyers and 59 sellers</td></tr>
+      <tr><td>Pool volume, last hour</td><td>$0.00</td></tr>
+      <tr><td>Estimated price impact, $1,000 sell</td><td><span class="big">100.0%</span></td></tr>
+      <tr><td>Price</td><td>$0.0001093267628</td></tr>
+      <tr><td>FDV, as reported</td><td>$109,326.76</td></tr>
+      <tr><td>Market cap</td><td>not published</td></tr>
+      <tr><td>Supply, from the mint account</td><td>1,429,652.315651 tokens, 6 decimals</td></tr>
+      <tr><td>Top-10 share, raw</td><td>100.00%, of which 86.82% sits in program-held accounts</td></tr>
+      <tr><td>Top-10 share, pool custody excluded</td><td>13.17%</td></tr>
+      <tr><td>Mint and freeze authority</td><td>both revoked</td></tr>
+      <tr><td>Token program</td><td><code>spl-token-2022</code> with <code>metadataPointer</code> and <code>tokenMetadata</code></td></tr>
+      <tr><td>Checks</td><td>3 pass, 1 warn, 3 fail, 2 unknown</td></tr>
+      <tr><td>Score, published</td><td><span class="big">45.5</span> / 100, verdict "high risk"</td></tr>
+      <tr><td>Cap named by the critical unknown</td><td>55.0</td></tr>
+    </table>
+  </div>
+  <p>Liquidity fails at weight 0.20 and returns zero. Pool age fails at 3.6 hours against a 72 hour floor. The probe trade returns 100.0% impact. Two checks came back unknown because CoinGecko has no market cap for this token, and one of those two is critical, which is where the 55.0 ceiling comes from.</p>
+
+  <h2>Where 45.5 comes from</h2>
+  <p>The weights sum to 1.00. Unknown checks leave the denominator, so the published score divides by 0.80, the combined weight of the seven checks that produced a number. Concentration runs at 0.16 weight and scores 0.8683, which contributes 0.13892. Authorities run at 0.13 and score 1.0, which contributes 0.13. Extensions run at 0.05 and score 1.0, which contributes 0.05. Turnover runs at 0.10 and scores 0.45, which contributes 0.045. Those add to 0.363921, and dividing by 0.80 gives 0.4549, which the report publishes as 45.5.</p>
+  <p>In points of the final score, concentration supplies 17.4, authorities 16.3, extensions 6.3 and turnover 5.6. The 55 ceiling never binds, because the arithmetic reached 45.5 on its own. The 40 line that separates high risk from extreme risk sits 5.5 points below the result, so the verdict word rests on the concentration pass and on the authority check.</p>
+  <p>A second audit from the same week puts the same arithmetic beside it. GNB, stored in <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/GNB.json">docs/data/GNB.json</a> and generated 2026-12-08T02:22:36Z, held $7.6611 in its pool and scored 38.7. That is 1,276.8 times more pooled depth than Roth and 6.8 points lower. Both liquidity checks returned zero, so the entire gap is concentration: GNB's adjusted top-10 share was 47.27% and scored 0.5273 against Roth's 13.17% and 0.8683. The score is not a ranking by how much money is in the pool.</p>
+
+  <h2>A pool priced at $0.006 that lists $135.63 of tokens</h2>
+  <p>The liquidity check received <code>liquidity_usd=0.006</code> and compared it with a $25,000 floor. The rule formats its output with no decimal places, so its sentence reads "$0 of pooled liquidity is far below the $25,000 floor" while the input beside it is 0.006.</p>
+  <p><code>holder_breakdown</code> in the same report labels four accounts as pools. The two largest hold 620,335.688328 and 620,219.102954 tokens. Together that is 1,240,554.791282 tokens, 86.77% of the supply the mint account reported. At the report's own price of $0.0001093267628, those tokens are worth $135.63 before the SOL side of the pair is counted at all. That is 22,604 times the $0.006 the liquidity check was given.</p>
+  <p>In a constant product pool, any sell sized against six-tenths of a cent of reserves walks the price to zero, which is why the probe trade returns 100.0%. $84,589.09 of volume through that reserve is arithmetically impossible. One figure in this report is measuring something other than what its name says, and the report does not say which.</p>
+
+  <h2>The FDV is priced on a supply the mint does not have</h2>
+  <p><code>subject.fdv_usd</code> reads 109326.762904681. Divided by <code>subject.price_usd</code> of 0.0001093267628, that is 1,000,000,000.96 tokens. The mint account, read by the same audit over Solana RPC, reported <code>supply_ui</code> of 1,429,652.315651 tokens. Priced at $0.0001093267628, that supply is worth $156.30. The reported FDV is 699.5 times the value of the supply the chain reports.</p>
+  <p>This matters for the two checks that could not run. Both would have divided by a market cap, and market cap is null because CoinGecko returned HTTP 404 <code>coin not found</code> for this mint. The FDV that survived is the one figure anchored to a supply of a billion tokens, and the chain does not show a billion tokens.</p>
+
+  <h2>14,098,180.8x, scored as a warning and nothing worse</h2>
+  <p><code>volume_24h_usd</code> divided by <code>liquidity_usd</code> is 14,098,180.844, which is the number recorded in <code>inputs.volume_to_liquidity</code>. The rule passes a ratio from 0.01x to 20x and warns above 20x, so the ratio this audit produced landed in the weaker of its two negative outcomes. A warning scores 0.45 instead of 1.0, which at weight 0.10 costs 6.9 points.</p>
+  <p>The ratio is doing what it can with the two inputs it was handed. It cannot tell a pool that genuinely churned from a pair of figures describing different things, and this report has one of those without saying so.</p>
+
+  <h2>1,157 buys, 420 sells, and nothing in the last hour</h2>
+  <p>The pool record counts 1,157 buys and 420 sells across 463 buyer wallets and 59 seller wallets, with <code>volume_1h_usd</code> at 0.00. The pool is 3.6 hours old, so the 24 hour window is longer than the pool's whole life, and every trade it lists happened more than an hour before the audit ran.</p>
+  <p>Two averages the report does not compute: $84,589.09 over 1,157 buys is $73.11, and over 463 buyer wallets it is $182.70. The report gives one volume total for the pool and no split by side, so nothing in it shows how much of the $84,589.09 the 59 selling wallets took out.</p>
+
+  <h2>Concentration passed, and the pass depends on custody</h2>
+  <p><code>top10_raw_pct</code> is 100.00. <code>pool_share_pct</code> is 86.82, so the report excludes four program-held accounts and scores the remaining share. That adjusted figure is 13.17%, under the 60% ceiling, and the rule scores it as 1 minus 0.1317, which is 0.8683.</p>
+  <p>The largest non-pool account holds 186,951.358033 tokens, 13.08% of supply, and it is most of the adjusted share on its own. The report's own note says the exclusion leaves 6 wallets holding 13.17%. So the pass is a statement about where the supply sits, in pool custody rather than in many hands, and it is also the single heaviest contribution to the 45.5 above.</p>
+
+  <h2>Plus 977.7% against a base the report never names</h2>
+  <p><code>price_change_24h_pct</code> on the pool reads 977.7, while <code>change_24h_pct</code> on the token subject is null. The pool was created at 2026-12-07T14:27:18Z and audited 3.6 hours later, so no 24 hour change can describe this pool's own history. The report carries no reference price and no timestamp for the base of that number. Read it as a label from the upstream feed with an unstated starting point rather than a measured daily gain.</p>
+
+  <h2>What could not be measured</h2>
+  <ul>
+    <li><strong>Liquidity against market cap, unknown at weight 0.14 and marked critical.</strong> CoinGecko returned HTTP 404 <code>coin not found</code>, so <code>market_cap_usd</code> is null and $0.006 has no denominator. This is the unknown behind the 55.0 cap.</li>
+    <li><strong>Circulating supply against FDV, unknown at weight 0.06.</strong> Same missing market cap. FDV exists, and it implies a supply the mint does not report.</li>
+    <li><strong>Holder count.</strong> <code>holder_count</code> is null. The report lists the ten largest accounts, so 13.17% cannot be extended to a statement about holders outside that list.</li>
+    <li><strong>The SOL side of the pool.</strong> The report carries one <code>reserve_usd</code> total and no split between the two assets, so the depth attributed to each side is not recorded anywhere.</li>
+    <li><strong>Which of $84,589.09 and $0.006 is wrong.</strong> Both are in the report. The pool's own token balances contradict the reserve figure by a factor of 22,604, and no field reconciles them.</li>
+    <li><strong>The dollar split between buyers and sellers.</strong> One volume figure for the pool, two trade counts, no per-side total.</li>
+    <li><strong>Who controls the 186,951.358033 token wallet.</strong> The report labels it a wallet and stops there.</li>
+    <li><strong>The base of the +977.7% field.</strong> No reference price and no timestamp for it, on a pool younger than the window the field claims to cover.</li>
+  </ul>
+
+  <h2>What this audit does not say</h2>
+  <p>It does not say the token is fraudulent, and it holds no wallet-level trade record that could support a claim about intent. The two liquidity failures are arithmetic on numbers that may themselves be wrong, which is why the section above is longer than the one before it.</p>
+  <p>What it does say is dated and narrow: as of 2026-12-07T18:05:44Z the report had $84,589.09 of 24h volume beside $0.006 of pooled liquidity, a 3.6 hour old pool, 13.17% of supply in ten wallets once pool custody is excluded, both authorities revoked, and a published score of 45.5.</p>
+
+  <h2>The practical line</h2>
+  <div class="card">
+    <p>Four conditions, and this token meets one: <strong>72 hours of pool age</strong> (3.6 h), <strong>$25,000 of pooled depth</strong> ($0.006), <strong>a published market cap so depth can be measured relative to size</strong> (none), and <strong>authorities revoked</strong> (met).</p>
+    <p>A fifth belongs beside them: read a turnover ratio with the dollar volume next to it. 14,098,180.8x on $84,589.09 against $0.006 describes two figures that cannot both be true, and a warning at weight 0.10 is not built to say so.</p>
+    <p class="muted">Token page: <a href="https://a1lololoh79-bot.github.io/mintscope/t/p5gnzV4jjhfA5AG2vnHxdjo7z4QdFwNfMQonWmxuKFk.html">Roth audit</a>. Full report with source hashes: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/Roth.json">docs/data/Roth.json</a>. Control audit: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/GNB.json">docs/data/GNB.json</a>. Queue: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/workforce/queue.json">workforce/queue.json</a>. Method: <a href="https://github.com/a1lololoh79-bot/mintscope">MintScope</a>, nine checks, every figure tied to a ledger entry.</p>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
+    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    It costs you nothing extra, and it supports the work behind these pages.</p>
+    <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
+    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
+    endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
+  </div>
+
+  <footer>
+    <p>Audit generated 2026-12-07T18:05:44Z; pool created 2026-12-07T14:27:18Z; sources fetched 2026-12-07T18:05:43Z to 18:05:44Z. These figures are a snapshot as of that timestamp, and token data changes every block, so re-run the audit before acting. Not investment advice.</p>
+  </footer>
+</div>
+</body>
+</html>
