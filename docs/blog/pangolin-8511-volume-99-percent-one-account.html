@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PANGOLIN: $8,511.09 of volume on a $1,349.01 pool, 99.91% of supply in one account, score 55.0</title>
+<meta name="description" content="A single-token audit of the PANGOLIN mint on Solana, as of 2026-12-08T10:04:18Z: 138 buys and 146 sells from 100 buyer addresses against $1,349.01 of pooled liquidity, a $1,000 sell estimated at 42.57%, 99.91% of supply sitting in one account labelled pump.fun bonding curve, and a score of 55.0 that ties the highest in the 24 hours around it.">
+<link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/pangolin-8511-volume-99-percent-one-account.html">
+<style>
+ :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:780px; margin:0 auto; padding:46px 24px 80px; }
+  h1 { font-size:34px; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em; }
+  h2 { font-size:22px; margin:32px 0 10px; }
+  .lede { font-size:19px; color:var(--muted); margin:0 0 26px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:18px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; background:#eef1f4; padding:1px 5px; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  a { color:#0b6bcb; }
+  .muted { color:var(--muted); font-size:14px; }
+  blockquote { margin:18px 0; padding:12px 18px; border-left:4px solid #e8710a; background:#fff; }
+  .big { font-size:28px; font-weight:700; }
+  ul { padding-left:22px; }
+  li { margin:8px 0; }
+  footer { margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted"><a href="https://a1lololoh79-bot.github.io/mintscope/">MintScope</a> · single-token audit</p>
+  <h1>PANGOLIN: $8,511.09 of volume on a $1,349.01 pool, 99.91% of supply in one account, score 55.0</h1>
+  <p class="lede">One audit of the Solana mint <code>6w5DkyByNN9kpRABNmVYkuMiMPvATUuaABjHn1TGpump</code>, run as of 2026-12-08T10:04:18Z and recorded in <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/PANGOLIN.json">docs/data/PANGOLIN.json</a>. Provenance grade A: every figure below came from a fetch this tool made itself, and the response hash for each one sits in the source ledger. The single pool it priced was created at 2026-12-08T05:06:02Z, so it was 5.0 hours old at the audit.</p>
+
+  <h2>The headline numbers</h2>
+  <div class="card">
+    <table>
+      <tr><th>Measure</th><th>Result</th></tr>
+      <tr><td>Pooled liquidity</td><td><span class="big">$1,349.01</span>, one pump-fun pool</td></tr>
+      <tr><td>Reserve against the $25,000 floor</td><td>5.40% of the floor</td></tr>
+      <tr><td>Volume, 24h field on the pool</td><td>$8,511.09</td></tr>
+      <tr><td>Volume against liquidity</td><td>6.31x, inside the 0.01x to 20x band</td></tr>
+      <tr><td>Swaps recorded</td><td>284, split 138 buys and 146 sells</td></tr>
+      <tr><td>Distinct buyers / sellers</td><td>100 / 99</td></tr>
+      <tr><td>Average swap size</td><td>$29.97</td></tr>
+      <tr><td>Volume in the last hour</td><td>$0.00</td></tr>
+      <tr><td>Price change, 24h field</td><td>-18.95%</td></tr>
+      <tr><td>Supply</td><td>999,999,905.30 tokens, 6 decimals</td></tr>
+      <tr><td>Largest single account</td><td><span class="big">99.91%</span>, labelled pump.fun bonding curve</td></tr>
+      <tr><td>Top-10 share, wallets only</td><td>0.09%, across the nine wallets the report lists</td></tr>
+      <tr><td>Mint and freeze authority</td><td>both revoked</td></tr>
+      <tr><td>Price impact, $1,000 sell</td><td>42.57% estimated</td></tr>
+      <tr><td>Score</td><td>55.0 / 100, verdict "high risk", raw score also 55.0</td></tr>
+      <tr><td>Checks</td><td>4 pass, 0 warn, 3 fail, 2 unknown</td></tr>
+    </table>
+    <p class="muted">Figures are as of 2026-12-08T10:04:18Z and change every block. Dollar values are the report's numbers rounded to cents; the JSON keeps the longer decimals. Percentages are as published.</p>
+  </div>
+
+  <h2>46 times the volume of another 55.0 token, and the same score</h2>
+  <p>Across the 46 token audits recorded in <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/workforce/queue.json">workforce/queue.json</a> between 2026-12-07T18:06:03Z and 2026-12-08T16:47:28Z, 55.0 is the highest score reached, and eight tokens share it. None went higher. PANGOLIN sits in that group with $8,511.09 of pool volume, and BOBO sits in it with $184.19.</p>
+  <p>That is 46.2 times the volume for the same score. Both pools are about the same size ($1,349.01 against $1,348.19), both pass the turnover check, both are under 12 hours old, and neither has a market cap to divide by. The trading record is real and it changes nothing about the ranking, because the three checks doing the damage are the same three in each report.</p>
+  <p>The top of the group by volume is AI, with $25,703.71 against a $2,444.40 pool, which is 10.52 times its liquidity and still inside the band. Push volume far past depth and the score falls rather than rises: Yaranaika recorded $304,569.17 of volume against a reserve recorded as $0.0000548, a ratio of 5,562,652,317.53 that the turnover rule treats as a warning, and it scored 28.1.</p>
+  <p>None of those comparisons says whether a token is worth holding. They show one scoring behaviour: below the turnover band, volume does not lift a score, and above it, volume becomes evidence against.</p>
+
+  <h2>Where the 55.0 comes from</h2>
+  <p>Seven of the nine checks produced a number. Their weights and scores are in the report: trading liquidity 0.20 at 0.00, volume against liquidity 0.10 at 1.00, holder concentration 0.16 at 0.99906, authorities 0.13 at 1.00, pool age 0.08 at 0.00, price impact 0.08 at 0.00, token extensions 0.05 at 1.00. That sums to 0.4398 of a possible 0.80, and 0.4398 divided by 0.80 is 0.5498, which the report publishes as 55.0.</p>
+  <p>Two checks produced nothing. Liquidity against market cap carries weight 0.14 and is marked unknown because <code>market_cap_usd</code> is null. Circulating supply against FDV carries 0.06 and is unknown for the same reason. Unknown checks leave the denominator, and because liquidity against market cap is critical, the cap note reads: <em>"Score capped at 55 because critical inputs are unverified: depth_vs_mcap."</em></p>
+  <p>Here the ceiling and the weighted average land on the same number, which is the detail worth keeping. <code>raw_score</code> is 55.0 and <code>score</code> is 55.0, so the cap did not remove anything on this token. The published 55.0 is what the checks add up to with two of them missing, and the cap note records the reason the ceiling applied at all.</p>
+  <p>The three zeros hold the raw sum at 55.0 rather than higher, and they are worth reading in full: one pool of $1,349.01 is 5.40% of the $25,000 floor, the pool is 5.0 hours into a 72 hour floor, and a $1,000 sell is estimated to move the price 42.57%. They do not set the published number, though. Give all three a score of 1.00 and the weighted sum becomes 0.80 of a possible 0.80, which is 100.0 raw, and the published score is still 55.0, because the critical unknown caps it. On this token the ceiling produced the headline. The failures only decide how far below the ceiling the arithmetic would otherwise sit.</p>
+
+  <h2>The concentration pass rests on an account that is not a wallet</h2>
+  <p>The check reports 0.09% and passes with a score of 0.99906, which is close to a perfect result. Read the note in the same report: <em>"Holder concentration excludes 1 program-held account(s) worth 99.91% of supply (bonding curve or AMM vault), leaving 9 wallet(s) holding 0.09%."</em></p>
+  <p>The excluded account is <code>RX9tdaf1fRea8tk3uUuvmhecspDEziZX6qP1317Yjjd</code>, labelled <code>pump.fun bonding curve</code>, holding 999,059,066.15 of the 999,999,905.30 supply. Excluding it is the right call, because tokens locked in a curve are not a whale's position. What follows from the exclusion is less comfortable. Of the nine wallets that remain, six hold zero tokens. The three that hold anything carry 795,544.10, 142,987.23 and 2,307.82 tokens, which is 0.0796%, 0.0143% and 0.0002% of supply.</p>
+  <blockquote>A concentration figure of 0.09% on a token whose supply sits in one program account does not describe how the token is distributed. It describes nine wallets, six of them empty. The pass is real and it measures almost nothing.</blockquote>
+  <p>There is a second address worth writing down. The liquidity check priced pool <code>9SWZePQuZMeHQgm9E4vT4SmPQeFdJNnkxAdPjhTS6Ex7</code>, and that address does not appear in the largest-account list at all. The report labels only the bonding curve account and does not describe how the two relate.</p>
+
+  <h2>42.57% on a $1,000 sell</h2>
+  <p>The estimate is arithmetic on the reserve in the same file: 100 x 1,000 / (1,349.01 + 1,000) = 42.57. The detail text rounds that to 42.6%, and the inputs field stores 42.57 with the method string <em>"constant product, x*y=k, one-sided trade against half the pool reserve"</em>. The rule warns above 5% and fails above 15%, so this fails by a wide margin. It is an estimate from reserves, not a fill: the audit records no executed order.</p>
+
+  <h2>138 buys, 146 sells, and a zero in the last hour</h2>
+  <p>The counts are close to balanced: 146 sells against 138 buys, from 99 seller addresses against 100 buyer addresses. The price field still reads -18.95% for the 24 hours, which is consistent with the sell side being slightly heavier, and the report carries no per-swap prices to take that further.</p>
+  <p>The field that needs a note is <code>volume_1h_usd</code>, which reads 0.0. The 24-hour field reads $8,511.09 on a pool created 5.0 hours before the audit, so that volume covers essentially the pool's whole life, and the last hour recorded none of it. The report holds aggregates and no trade log, so it cannot say when the activity stopped or whether it stopped at all.</p>
+
+  <h2>All nine checks, as recorded</h2>
+  <div class="card">
+    <table>
+      <tr><th>Check</th><th>Status</th><th>Measurement</th></tr>
+      <tr><td>Trading liquidity</td><td>fail</td><td>$1,349.01 against a $25,000 floor</td></tr>
+      <tr><td>Liquidity against market cap</td><td>unknown</td><td>no market cap published</td></tr>
+      <tr><td>Volume against liquidity</td><td>pass</td><td>6.31x, inside the 0.01x to 20x band</td></tr>
+      <tr><td>Holder concentration</td><td>pass</td><td>0.09% across nine wallets, one program account excluded</td></tr>
+      <tr><td>Mint and freeze authority</td><td>pass</td><td>both revoked</td></tr>
+      <tr><td>Pool age</td><td>fail</td><td>5.0 h against a 72 h floor</td></tr>
+      <tr><td>Price impact, $1,000 sell</td><td>fail</td><td>42.57% estimated</td></tr>
+      <tr><td>Token program extensions</td><td>pass</td><td>metadataPointer and tokenMetadata, neither alters transfers</td></tr>
+      <tr><td>Circulating supply against FDV</td><td>unknown</td><td>no market cap published</td></tr>
+    </table>
+  </div>
+  <p>The mint is a <code>spl-token-2022</code> account. The two extensions listed add metadata and do not change how a transfer behaves, so that pass is a statement about the absence of transfer fees and hooks.</p>
+
+  <h2>What could not be measured</h2>
+  <ul>
+    <li><strong>Market cap, not published.</strong> CoinGecko returned HTTP 404 <code>coin not found</code> for this mint. <code>market_cap_usd</code> is null, so the FDV of $1,699.15 has no circulating counterpart, and liquidity against market cap cannot be computed.</li>
+    <li><strong>Circulating supply against FDV, unknown.</strong> The same missing input. How much of the 999,999,905.30 supply is circulating or scheduled to unlock is not answered by the report.</li>
+    <li><strong>Holder count, not published.</strong> <code>holder_count</code> is null. The report lists ten accounts, and the nine wallets in that list are a top-ten reading rather than a count of holders. How many wallets exist beyond it is unknown.</li>
+    <li><strong>How the bonding curve account relates to the priced pool.</strong> The largest account is labelled pump.fun bonding curve and the liquidity check priced a different address. The report does not state the relationship, and this page will not guess at it.</li>
+    <li><strong>Who traded, and when.</strong> The report holds 24-hour aggregates with no per-wallet history, so 284 swaps cannot be attributed to accounts, and the 100 buyer addresses cannot be checked for overlap.</li>
+    <li><strong>What the next day looks like.</strong> Every volume figure here is a field on a pool 5.0 hours old. Nothing in the report says what happens after the first day, and the zero in the one-hour field is the only hint that the pace may have changed.</li>
+  </ul>
+
+  <h2>What this audit does not say</h2>
+  <p>It does not say the token is fraudulent. Buyers and sellers are close to balanced, volume sits inside the turnover band, authorities are revoked, and none of that is the shape of an obvious trap.</p>
+  <p>It also does not say that 55.0 describes the trading. The number is a ceiling with a weighted sum underneath it, and the two checks that scored highest, concentration at 0.99906 and turnover at 1.00, are the two a bonding curve produces mechanically when nearly all supply sits in one program account and a small pool turns over a few thousand dollars. Passing them is not evidence of distribution or of steady demand.</p>
+  <p>What it says is narrower and dated: as of 2026-12-08T10:04:18Z one pump-fun pool held $1,349.01, 284 swaps had moved $8,511.09 through it in a 5.0-hour-old pool, a $1,000 sell was estimated at 42.57%, 99.91% of supply sat in a single account labelled as the bonding curve, the nine wallets outside it held 0.09% between them, and the score was 55.0 because no market cap existed to divide by.</p>
+
+  <h2>The practical line</h2>
+  <div class="card">
+    <p>Four conditions, and this token meets one: <strong>72 hours of pool age</strong> (5.0 h), <strong>$25,000 of pooled depth</strong> ($1,349.01), <strong>a published market cap so depth can be measured relatively</strong> (none), and <strong>authorities revoked</strong> (met).</p>
+    <p>A second reading belongs next to the concentration number: put the wallet share and the pool share side by side. A top-10 figure of 0.09% on a token with 99.91% of supply in one account is a measurement of the wallets that hold nothing.</p>
+    <p class="muted">Token page: <a href="https://a1lololoh79-bot.github.io/mintscope/t/6w5DkyByNN9kpRABNmVYkuMiMPvATUuaABjHn1TGpump.html">PANGOLIN audit</a>. Full report with source hashes: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/PANGOLIN.json">docs/data/PANGOLIN.json</a>. Scoring weights and the 55 ceiling: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/mintscope/rules.py">mintscope/rules.py</a>. Every report in the dataset: <a href="https://github.com/a1lololoh79-bot/mintscope/tree/main/docs/data">docs/data</a>. Method: <a href="https://github.com/a1lololoh79-bot/mintscope">MintScope</a>, nine checks, every figure tied to a ledger entry. <a href="https://youtu.be/yInikqJU4OY">Demo</a>.</p>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
+    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    It costs you nothing extra, and it supports the work behind these pages.</p>
+    <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
+    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
+    endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
+  </div>
+
+  <footer>
+    <p>Audit run as of 2026-12-08T10:04:18Z; pool created 2026-12-08T05:06:02Z; sources fetched 2026-12-08T10:04:17Z to 10:04:18Z. Figures are a snapshot and change every block, so re-run the audit before acting. Not investment advice.</p>
+  </footer>
+</div>
+</body>
+</html>
