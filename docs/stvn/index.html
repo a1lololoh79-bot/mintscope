@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MintScope — Winter Challenge Race Updates</title>
+<meta name="description" content="The build record submitted to the Superteam Vietnam Winter Challenge Race Updates bounty: what inspired MintScope, where it got stuck, what changed.">
+<style>
+ :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; --gold:#b07708; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:820px; margin:0 auto; padding:56px 24px 80px; }
+  h1 { font-size:38px; line-height:1.15; margin:0 0 12px; letter-spacing:-.02em; }
+  h2 { font-size:23px; margin:38px 0 10px; letter-spacing:-.01em; }
+  .lede { font-size:19px; color:var(--muted); margin:0 0 26px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:18px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; background:#eef0f3; padding:1px 5px; border-radius:4px; }
+  a { color:#0b6bcb; }
+  .btn { display:inline-block; background:var(--ink); color:#fff; text-decoration:none; padding:11px 16px; border-radius:10px; font-weight:600; margin:6px 8px 6px 0; }
+  .btn.alt { background:#fff; color:var(--ink); border:1px solid var(--line); }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  .muted { color:var(--muted); font-size:14px; }
+  ul { padding-left:20px; }
+  li { margin:6px 0; }
+  footer { margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Winter Challenge: what I built, where it broke, what changed</h1>
+  <p class="lede">Build record for the Superteam Vietnam Winter Challenge (<em>Race Updates</em>). Project: MintScope, an autonomous due-diligence agent for Solana tokens, built on a 2009 laptop with two cores and three gigabytes of memory.</p>
+
+  <a class="btn" href="https://github.com/a1lololoh79-bot/mintscope">The code</a>
+  <a class="btn alt" href="https://a1lololoh79-bot.github.io/mintscope/">The live site</a>
+  <a class="btn alt" href="v1.mp4">Video 1 (1:44)</a>
+  <a class="btn alt" href="v2.mp4">Video 2 (1:19)</a>
+
+  <h2>Videos, in the order they were posted</h2>
+  <div class="card">
+    <table>
+      <tr><th>#</th><th>Title</th><th>Length</th><th>Posted</th></tr>
+      <tr><td>1</td><td><a href="v1.mp4">The check I couldn't run</a> — why MintScope exists, and the wall at holder concentration</td><td>1:44</td><td>2026-12-08</td></tr>
+      <tr><td>2</td><td><a href="v2.mp4">Make the tool say what it doesn't know</a> — provenance grading, capped scores, watch mode finding real risks</td><td>1:19</td><td>2026-12-08</td></tr>
+    </table>
+    <p class="muted">Every score quoted on this page is timestamped: the alerts were read on 2026-12-07T01:22Z, and a Solana token's liquidity and holder spread change every block, so re-audit before acting on any figure here. Both videos are public, with burned-in English subtitles. Local copies: <a href="v1.mp4">v1.mp4</a>, <a href="v2.mp4">v2.mp4</a>; subtitle files: <a href="v1.srt">v1.srt</a>, <a href="v2.srt">v2.srt</a>.</p>
+  </div>
+
+  <h2>What inspired the build</h2>
+  <div class="card">
+    <p>Two Solana tokens can look identical on a chart and be nothing alike: one has a five-figure pool, revoked authorities and a real holder spread; the other has four holders, no liquidity, and an issuer who can still mint. I am not a Solana developer, so the only way I was going to tell them apart was to make a tool that measures it and shows its work.</p>
+  </div>
+
+  <h2>Where it got stuck</h2>
+  <div class="card">
+    <p>The most useful check — how much supply sits in the ten largest wallets — was the one I could not run myself. Public Solana endpoints refuse <code>getTokenLargestAccounts</code>: 403, then 429, then endpoints that do not serve the method at all.</p>
+    <p>The honest options were to drop the check, to silently borrow a third-party number, or to make the fallback visible. I took the third.</p>
+  </div>
+
+  <h2>What changed</h2>
+  <div class="card">
+    <table>
+      <tr><th>Change</th><th>Why it mattered</th></tr>
+      <tr><td>Provenance grade A / B on every check</td><td>A value MintScope fetched itself is grade A; a third-party reading is grade B and is capped at <em>warn</em> — it can never count as a pass.</td></tr>
+      <tr><td>"not published" instead of a guess</td><td>A missing fetch lowers the score and is named in the report, so a blind spot can never read as a clean bill of health.</td></tr>
+      <tr><td>Source ledger per report</td><td>URL, HTTP status, fetch time and body hash for every input, so any number can be re-derived.</td></tr>
+      <tr><td>Watch mode</td><td>Re-audits a watchlist unattended and speaks only when a score falls more than 8 points. Tokens surfaced this way (scores as of 2026-12-07T01:22Z): one at 55/100 high risk on liquidity and price impact, another at 35/100 extreme risk on liquidity, turnover and price impact.</td></tr>
+    </table>
+  </div>
+
+  <h2>What another builder can take from it</h2>
+  <div class="card">
+    <ul>
+      <li><strong>Price the gap, don't paper over it.</strong> The check you cannot run is the most valuable thing to publish about your product, because it is the one thing a competitor's demo will never show.</li>
+      <li><strong>Make "unknown" a first-class state.</strong> A rule engine that has to distinguish pass, warn, fail and unknown is harder to write than one that scores 0–100, and it is the only version you can defend.</li>
+      <li><strong>Small hardware is a constraint, not an excuse.</strong> Standard-library Python, a few seconds per token, no GPU, no queue server — the whole thing runs on a 2-core 2009 laptop and still posts alerts on a schedule.</li>
+    </ul>
+  </div>
+
+  <h2>Honest limitations</h2>
+  <div class="card">
+    <ul>
+      <li>Every token audited so far is <strong>grade B</strong>, because the holder call falls back to a third-party reading. The site says so on its face; it is not a bug being hidden.</li>
+      <li>Tokenized-stock and trend data are read from CoinGecko endpoints; if those change shape, the affected checks turn <em>unknown</em> rather than wrong.</li>
+      <li>MintScope scores risk; it does not predict price, and nothing here is investment advice.</li>
+    </ul>
+  </div>
+
+  <h2>Program participation</h2>
+  <div class="card">
+    <table>
+      <tr><th>Item</th><th>Detail</th></tr>
+      <tr><td>Registered project</td><td>registration form queued (2026-12-08); owner submits the Google form</td></tr>
+      <tr><td>Sessions attended</td><td>to be logged after the first online session</td></tr>
+      <tr><td>Build window</td><td>December 2026 — Long Tail submission (2026-12-02) carried forward into the Winter Challenge</td></tr>
+      <tr><td>Credits</td><td>Built and maintained by the project owner; agent-assisted development (scripts, narration, video assembly)</td></tr>
+    </table>
+  </div>
+
+  <footer>
+    <p>MintScope · <a href="https://github.com/a1lololoh79-bot/mintscope">github.com/a1lololoh79-bot/mintscope</a> · <a href="https://a1lololoh79-bot.github.io/mintscope/">live site</a></p>
+    <p class="muted">Submitted to the Superteam Vietnam Winter Challenge (Race Updates), 2027-01. Not investment advice.</p>
+  </footer>
+</div>
+</body>
+</html>

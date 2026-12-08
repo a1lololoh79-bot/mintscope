@@ -1,0 +1,114 @@
+1
+00:00:00,000 --> 00:00:03,148
+Two Solana tokens can look identical on a chart.
+
+2
+00:00:03,208 --> 00:00:06,288
+One has real liquidity and revoked authorities.
+
+3
+00:00:06,348 --> 00:00:09,229
+The other can still be minted by its issuer.
+
+4
+00:00:09,289 --> 00:00:14,508
+I wanted a tool that tells me which is which — and I am not a
+Solana developer.
+
+5
+00:00:14,970 --> 00:00:20,451
+So I built MintScope on a 2009 laptop: two cores, three
+gigabytes of RAM,
+
+6
+00:00:20,511 --> 00:00:23,335
+and an AI agent as my pair programmer.
+
+7
+00:00:23,395 --> 00:00:30,697
+Give it a mint address: it reads CoinGecko market data,
+onchain pool data and Solana chain state,
+
+8
+00:00:30,757 --> 00:00:32,670
+then writes a risk report.
+
+9
+00:00:33,130 --> 00:00:36,796
+The part I thought would be easy was the most useful number:
+
+10
+00:00:36,856 --> 00:00:39,777
+how much supply sits in the ten largest wallets.
+
+11
+00:00:39,837 --> 00:00:43,006
+That single check is where most of the damage hides.
+
+12
+00:00:43,470 --> 00:00:44,985
+It was my first wall.
+
+13
+00:00:45,045 --> 00:00:50,535
+Public Solana endpoints refuse the call that returns the
+largest accounts.
+
+14
+00:00:50,595 --> 00:00:55,710
+403. Then 429. Then endpoints that would not serve the method
+at all.
+
+15
+00:00:55,770 --> 00:01:00,210
+The most important check was the one I could not run myself.
+
+16
+00:01:00,670 --> 00:01:04,845
+I could have quietly filled that gap with a third-party
+number.
+
+17
+00:01:04,905 --> 00:01:06,592
+Nobody would have noticed.
+
+18
+00:01:06,652 --> 00:01:09,684
+Instead I made provenance part of the product.
+
+19
+00:01:09,744 --> 00:01:13,986
+Grade A if I fetched it. Grade B if it came from somewhere
+else.
+
+20
+00:01:14,046 --> 00:01:18,826
+And a grade B check can never count as a pass — it is capped
+at warning.
+
+21
+00:01:19,290 --> 00:01:22,217
+That one decision changed everything downstream.
+
+22
+00:01:22,277 --> 00:01:25,453
+The report says “not published” instead of guessing.
+
+23
+00:01:25,513 --> 00:01:28,502
+The score drops when a critical input is missing.
+
+24
+00:01:28,562 --> 00:01:32,982
+Every token audited so far is honestly labelled grade B on its
+own face.
+
+25
+00:01:33,440 --> 00:01:38,617
+The gap you refuse to hide is worth more than the number you
+invent.
+
+26
+00:01:38,677 --> 00:01:41,852
+That is the whole reason MintScope exists.
+

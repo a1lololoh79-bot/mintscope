@@ -1,0 +1,72 @@
+1
+00:00:00,000 --> 00:00:04,188
+Building with a slow machine and a small budget?
+
+2
+00:00:04,248 --> 00:00:08,436
+Your limits are not the problem. Hiding them is.
+
+3
+00:00:08,900 --> 00:00:16,267
+Every number carries the URL that produced it, the status
+code, the fetch time and a hash of the body.
+
+4
+00:00:16,327 --> 00:00:21,728
+When a fetch fails, the row says “not published” — and the
+score is capped.
+
+5
+00:00:22,190 --> 00:00:24,877
+That made the product simpler, not weaker.
+
+6
+00:00:24,937 --> 00:00:32,858
+Nine weighted rules, and a verdict that can never read low
+risk while liquidity, depth, concentration or authorities
+warn.
+
+7
+00:00:33,320 --> 00:00:36,975
+Then watch mode: it re-audits a watchlist unattended
+
+8
+00:00:37,035 --> 00:00:41,119
+and only speaks when a score falls more than eight points.
+
+9
+00:00:41,179 --> 00:00:45,405
+Two cores, three gigabytes, standard-library Python, no GPU.
+
+10
+00:00:45,465 --> 00:00:48,620
+That is how this laptop still earns its keep.
+
+11
+00:00:49,080 --> 00:00:51,948
+And it started finding things.
+
+12
+00:00:52,008 --> 00:00:57,803
+One token at 55/100, high risk — liquidity and price impact.
+
+13
+00:00:57,863 --> 00:01:00,536
+Another at 35, extreme risk.
+
+14
+00:01:00,596 --> 00:01:05,220
+Those alerts run on a schedule here, unattended.
+
+15
+00:01:05,680 --> 00:01:08,612
+Make your tool say what it does not know.
+
+16
+00:01:08,672 --> 00:01:12,188
+It is the cheapest credibility you will ever buy.
+
+17
+00:01:12,248 --> 00:01:16,348
+Thanks to Superteam Vietnam for the pit crew this winter.
+

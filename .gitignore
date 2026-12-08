@@ -9,6 +9,9 @@ reports/*.html
 # Video build artifacts and local narration audio
 /docs/build/
 /docs/narration/*.mp3
+/docs/stvn/build/
+/docs/stvn/narration/*.mp3
+/docs/stvn/*.ass
 
 # Scout queue lock (queue.json itself is a working file, kept in tree)
 workforce/.queue.lock
