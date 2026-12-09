@@ -842,11 +842,11 @@ refused. The blocker was the day cap, not the text.
 
 ### Duplicate-URL check
 
-47 of the 72 rows in docs/statements-log.json are gate reviews, and 15 blog URLs carry more than
-one row (a blocked pass and the approved rewrite of the same text), so a duplicate URL in that file
-is not by itself a repeat post. The repeat-post rule is read off docs/growth/published.jsonl
-instead: 20 rows total, and only the INU page appears in the 2026-12-09 rows, once per channel.
-duge has no row in either file, so it was never posted.
+docs/statements-log.json holds no posted records at all: its 72 rows are gate reviews (66 approved,
+6 blocked), keyed on the exact text, and 15 blog URLs carry more than one row because a blocked pass
+and its approved rewrite share the evidence link. A repeat there is not a repeat post. The post
+record is docs/growth/published.jsonl: 20 rows, and only the INU page appears in the 2026-12-09 rows,
+once per channel. duge has no row in either file, so it was never posted.
 
 ### Deploy done this run, so the next slot has live pages
 
