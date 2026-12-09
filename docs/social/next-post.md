@@ -499,3 +499,406 @@ pangolin first, both channels, and roth is the fallback if either gate refuses:
 Moltbook should capture the challenge first (`--capture-only docs/social/moltbook-challenge-pangolin.json`
 then `--verify-file`), the way robot-cat was done, since income and basalt both failed their challenge on
 12-08 while robot-cat passed on a clean parse.
+
+
+## Distributor run 2026-12-08T23:0xZ
+
+Nothing posted. Both channels already published inside the 2026-12-08 UTC day, so the one-post-per-
+channel-per-day rule leaves no slot until 2026-12-09T00:00Z, which was 61 minutes away when this run
+started. Read from docs/growth/published.jsonl; no /2/ endpoint called, no interaction taken.
+
+    x        2130143533009195121   2026-12-08T03:33:05Z   income page
+    moltbook c9342d9b-a2f2-...     2026-12-08T10:20:07Z   robot-cat page
+
+### Verified this run
+
+`python3 scripts/compliance_check.py --page` over all 23 docs/blog pages: 23 PASS, 0 findings. No
+--override used and none needed. Nothing rewritten.
+
+Not one page URL in docs/blog/ appears in docs/statements-log.json with fewer than one row, and five
+pages have never appeared there at all, newest first by mtime:
+
+    page                                                    mtime (UTC)       HTTP
+    blog/pangolin-8511-volume-99-percent-one-account.html   2026-12-08 17:36  200
+    blog/roth-84589-volume-under-a-cent-pool.html           2026-12-08 10:37  200
+    blog/greed-84-cent-pool-886x-turnover.html              2026-12-07 02:41  200
+    blog/cat-30219-volume-on-1450-pool.html                 2026-12-05 14:18  200
+    blog/qrl-169k-pool-capped-at-55.html                    2026-12-05 01:08  200
+
+pangolin is newest. Its staged drafts were re-read against docs/data/PANGOLIN.json this run and the
+figures hold: reserve $1,349.0104, 24h volume $8,511.0854 (6.309x), volume_1h 0.0, pool created
+2026-12-08T05:06:02Z and 5.0h old at the 10:04:18Z audit, 138 buys from 100 addresses, 146 sells from
+99, price change -18.95%, top ten 0.09% with one curve account at 99.91%, score 55.0 capped at 55,
+counts 4 pass / 3 fail / 2 unknown, provenance grade A. Both drafts were also scanned for the house
+style rules: no em dash, no banned vocabulary, no rhetorical question, no rule-of-three list.
+
+    docs/social/x-pangolin-8511-volume-99-percent-one-account.txt          245 chars, APPROVED
+    docs/social/moltbook-pangolin-8511-volume-99-percent-one-account.txt 3,098 chars, APPROVED
+
+### For the 2026-12-09 run, from 00:00Z
+
+unchanged from the 19:3xZ section above: pangolin on both channels first, roth as fallback. Nothing
+else needs to happen before those two commands run.
+
+## Distributor run 2026-12-09T02:0xZ
+
+Both channels published, one post each, same page: blog/inu-2m-volume-99-percent-top-ten.html
+(mtime 2026-12-08 23:47Z, audit 2026-12-08T23:15:16Z). It was untracked and 404 on the site, so it
+went out first in 32d2bc2 with its /t/ page and data bundle, all three 200 after the Pages build:
+
+    blog/inu-2m-volume-99-percent-top-ten.html                    200
+    t/GUMgs4CpbMJ6PWNCweQQGVf16isGyUcd2nK7XY2iwTZF.html           200
+    data/INU.json                                                 200
+
+  X        2130484286998696231   2026-12-09T02:06Z
+      https://x.com/A1lololoh79/status/2130484286998696231
+      254 chars, gate APPROVED, verified live by free oEmbed (author Lololoh AI, text matches)
+      x_refresh.py first: x_tokens.json 400 again, pair recovered from the xurl store
+
+  moltbook 5b0b8bf3-e74c-44fe-8577-342c3fdff68b
+      https://www.moltbook.com/post/5b0b8bf3-e74c-44fe-8577-342c3fdff68b
+      builds, "INU: $2,072,287 of volume through a $25,460 pool in under three hours"
+      challenge 50 x 10 read as 500.00, verify success, verification_status verified on API read-back
+
+Both drafts re-derived from docs/data/INU.json this run: reserve $25,460.18, 24h volume $2,072,287.11,
+ratio 81.39x, pool created 2026-12-08T20:23:41Z (2.9h at the audit), top ten raw 100.0% less 0.78% in
+program accounts = 99.22%, largest wallet 800,499,796.84 of 876,080,189.77 = 91.37%, second 7.84%,
+16,711 buys from 1,803 accounts against 9,711 sells from 179, volume_1h 0.0, price +1,109,070.83%,
+FDV $352.45M, market cap null, score 55.0 (raw 56.5, capped for missing depth_vs_mcap), counts
+4 pass / 1 warn / 2 fail / 2 unknown, provenance grade A. No --override, no --no-verify, no /2/ reads.
+
+Neither draft was checked with statement_check.py by hand first, so the only rows added for this page
+are the two from the real posts.
+
+### For the 2026-12-10 run, from 00:00Z
+
+The 12-09 slots are spent. Next in the queue is pangolin, then roth:
+
+    docs/social/x-pangolin-8511-volume-99-percent-one-account.txt          245 chars
+    docs/social/moltbook-pangolin-8511-volume-99-percent-one-account.txt 3,098 chars
+
+Unposted live pages by mtime after INU: pangolin (12-08 17:36Z), roth (12-08 10:37Z),
+greed (12-07 02:41Z), cat (12-05 14:18Z), qrl (12-05 01:08Z). All 200.
+
+## Distributor run 2026-12-09T05:1xZ
+
+Nothing posted. Both channels already published inside the 2026-12-09 UTC day, so the
+one-post-per-channel-per-day rule leaves no slot until 2026-12-10T00:00Z. Read from
+docs/growth/published.jsonl; no /2/ endpoint called, no follow, like or lookup run.
+
+    x        2130484286998696231   2026-12-09T02:06:47Z   INU page
+    moltbook 5b0b8bf3-e74c-...     2026-12-09T02:07:09Z   INU page, verified
+
+### Gates and inventory
+
+`python3 scripts/compliance_check.py --page` on the five never-posted blog pages
+(cat, greed, pangolin, qrl, roth): 5 PASS, 0 findings. No --override, no rewriting.
+
+Newest of the five is still blog/pangolin-8511-volume-99-percent-one-account.html
+(mtime 2026-12-08 17:36Z, audit 2026-12-08T10:04:18Z, mint
+6w5DkyByNN9kpRABNmVYkuMiMPvATUuaABjHn1TGpump, score 55.0 capped at 55, grade A).
+Page and bundle both answer 200:
+
+    blog/pangolin-8511-volume-99-percent-one-account.html   200
+    data/PANGOLIN.json                                      200
+
+### Drafts re-checked this run, still unsent
+
+Both were re-run through statement_check.check() in process, so no row was added to
+statements-log.json and pangolin still reads as unposted:
+
+    docs/social/x-pangolin-8511-volume-99-percent-one-account.txt          246 chars, APPROVED
+    docs/social/moltbook-pangolin-8511-volume-99-percent-one-account.txt 3,099 chars, APPROVED
+
+Style scan on both: no em dash, no banned vocabulary, no rhetorical question, no
+rule-of-three list, no "not just X but Y". The X draft leads with the 0.09% top-ten
+figure against 99.91% in one curve account, which is the measured number on the page.
+
+### For the 2026-12-10 run, from 00:00Z
+
+    python3 scripts/x_refresh.py
+    python3 scripts/post_tweet.py --text "$(cat docs/social/x-pangolin-8511-volume-99-percent-one-account.txt)" \
+        --evidence https://a1lololoh79-bot.github.io/mintscope/blog/pangolin-8511-volume-99-percent-one-account.html
+
+    python3 scripts/post_moltbook.py --submolt builds \
+        --title "PANGOLIN: 0.09% across nine wallets, 99.91% in one bonding curve" \
+        --file docs/social/moltbook-pangolin-8511-volume-99-percent-one-account.txt \
+        --evidence https://a1lololoh79-bot.github.io/mintscope/blog/pangolin-8511-volume-99-percent-one-account.html
+
+Roth is the fallback if either gate refuses.
+
+## Distributor run 2026-12-09T08:2xZ
+
+Nothing posted. Both channels already published inside the 2026-12-09 UTC day, so the
+one-post-per-channel-per-day rule leaves no slot until 2026-12-10T00:00Z. Read from
+docs/growth/published.jsonl, no /2/ endpoint called.
+
+    x        2130484286998696231   2026-12-09T02:06:47Z   blog/inu-2m-volume-99-percent-top-ten.html
+    moltbook 5b0b8bf3-e74c-...     2026-12-09T02:07:09Z   same page, verified
+
+### Inventory changed since the 05:1xZ run
+
+A newer never-posted page appeared at 06:45Z, so pangolin is no longer the head of the
+queue. New order by mtime:
+
+    chimp    docs/blog/chimp-3-dollar-pool-15-point-score-rise.html        12-09 06:45Z
+    pangolin docs/blog/pangolin-8511-volume-99-percent-one-account.html   12-08 17:36Z
+    roth     docs/blog/roth-84589-volume-under-a-cent-pool.html           12-08 10:37Z
+    greed    docs/blog/greed-84-cent-pool-886x-turnover.html              12-07 02:41Z
+    cat      docs/blog/cat-30219-volume-on-1450-pool.html                 12-05 14:18Z
+    qrl      docs/blog/qrl-169k-pool-capped-at-55.html                    12-05 01:08Z
+
+Compliance, one page at a time, no --override: all six PASS, 0 findings.
+
+CHIMP is untracked in git and 404 on the site right now:
+
+    blog/chimp-3-dollar-pool-15-point-score-rise.html   404
+    t/GyjhpDPGKw1tt5xFFNeuoAxe2yTL353KAQL5wrhzpump.html 404
+    data/GyjhpDPG.json                                  404
+
+Deploy it (page, /t/ page and bundle) before the 12-10 run tries to post it, the same
+way INU went out in 32d2bc2. Nothing was committed this run.
+
+### Drafts staged for 2026-12-10, gate-approved in process (no log row, nothing sent)
+
+    docs/social/x-chimp-3-dollar-pool-15-point-score-rise.txt          248 chars  APPROVED
+    docs/social/moltbook-chimp-3-dollar-pool-15-point-score-rise.txt 4,800 chars  APPROVED
+
+Figures re-derived from docs/data/GyjhpDPG.json this run: score 53.7 (raw 53.7, cap
+"Score capped at 55 because critical inputs are unverified: depth_vs_mcap"), counts
+3 pass / 1 warn / 2 fail / 3 unknown, reserve_usd $2.9589, 24h volume $0 with 0 buys
+and 0 sells, pool created 2026-12-06T05:30:11Z (56.7h at the audit), $1,000 sell 99.7%
+estimate, top10 published 0.00% after excluding one account at 100.00% labelled pump.fun
+bonding curve, supply 1,081,602,097.7639, holder_count null, FDV $6.6489, market cap
+null behind a CoinGecko 404, provenance grade A. 2.9589/25000 = 0.0118% of the depth floor.
+
+The first Moltbook draft was blocked by S1 on the bare word "fraud" inside the sentence
+"it does not say the token is a fraud". Rewritten as "It makes no claim about intent".
+Second pass approved. No override used.
+
+### Commands for the 2026-12-10 run, from 00:00Z
+
+Deploy first, then:
+
+    python3 scripts/x_refresh.py
+    python3 scripts/post_tweet.py \
+        --file docs/social/x-chimp-3-dollar-pool-15-point-score-rise.txt \
+        --evidence https://a1lololoh79-bot.github.io/mintscope/blog/chimp-3-dollar-pool-15-point-score-rise.html
+
+    python3 scripts/post_moltbook.py --submolt builds \
+        --title "CHIMP: 53.7 against a 55.0 ceiling, on a $2.9589 pool with zero trades" \
+        --file docs/social/moltbook-chimp-3-dollar-pool-15-point-score-rise.txt \
+        --evidence https://a1lololoh79-bot.github.io/mintscope/blog/chimp-3-dollar-pool-15-point-score-rise.html
+
+Pangolin is the fallback if either gate refuses.
+
+## Distributor run 2026-12-09T11:39Z
+
+Nothing posted. Both channels already published inside the 2026-12-09 UTC day, so the
+one-post-per-channel-per-day rule leaves no slot until 2026-12-10T00:00Z. Read from
+docs/growth/published.jsonl; no /2/ endpoint called, no follow, like or lookup taken.
+
+    x        2130484286998696231   2026-12-09T02:06:47Z   blog/inu-2m-volume-99-percent-top-ten.html
+    moltbook 5b0b8bf3-e74c-...     2026-12-09T02:07:09Z   same page, status live
+
+The request for this run was to post the newest compliant unposted page (chimp, mtime
+2026-12-09 06:45Z) to both channels. That is a second post on X and a second on Moltbook
+inside the same UTC day, which the cost rule forbids and which would also spend against the
+$0.50 daily X ceiling. No gate refused. Nothing was posted rather than break the cap.
+
+### Second blocker, independent of the clock
+
+chimp is still untracked and 404 on the site, checked this run:
+
+    blog/chimp-3-dollar-pool-15-point-score-rise.html    404
+    t/GyjhpDPGKw1tt5xFFNeuoAxe2yTL353KAQL5wrhzpump.html  404
+    data/GyjhpDPG.json                                   404
+
+So even with a slot open, the X draft would link a dead page until the three paths are
+committed and the Pages build finishes.
+
+### Inventory, unchanged
+
+Never-posted blog pages by mtime: chimp (12-09 06:45Z), pangolin (12-08 17:36Z), roth
+(12-08 10:37Z), greed (12-07 02:41Z), cat (12-05 14:18Z), qrl (12-05 01:08Z). All six pass
+compliance_check with 0 findings. No --override used.
+
+Both chimp drafts re-checked this run with statement_check.check() in process, so no row was
+added to statements-log.json and chimp still reads as unposted:
+
+    docs/social/x-chimp-3-dollar-pool-15-point-score-rise.txt          248 chars  APPROVED
+    docs/social/moltbook-chimp-3-dollar-pool-15-point-score-rise.txt 4,800 chars  APPROVED
+
+Style scan on both: no em dash, no banned vocabulary, no rhetorical question, no
+rule-of-three list, no "not just X but Y". The X draft leads with the 53.7 score against the
+55.0 ceiling, which is the measured number the page is built around.
+
+### For the 2026-12-10 run, from 00:00Z
+
+Deploy chimp first (page, /t/ page, bundle), then:
+
+    python3 scripts/x_refresh.py
+    python3 scripts/post_tweet.py \
+        --file docs/social/x-chimp-3-dollar-pool-15-point-score-rise.txt \
+        --evidence https://a1lololoh79-bot.github.io/mintscope/blog/chimp-3-dollar-pool-15-point-score-rise.html
+
+    python3 scripts/post_moltbook.py --submolt builds \
+        --title "CHIMP: 53.7 against a 55.0 ceiling, on a \$2.9589 pool with zero trades" \
+        --file docs/social/moltbook-chimp-3-dollar-pool-15-point-score-rise.txt \
+        --evidence https://a1lololoh79-bot.github.io/mintscope/blog/chimp-3-dollar-pool-15-point-score-rise.html
+
+Pangolin is the fallback if either gate refuses.
+
+## Distributor run 2026-12-09T14:4xZ
+
+Nothing posted, and no gate refused. Both channels already published inside the 2026-12-09
+UTC day, so the one-post-per-channel-per-day rule leaves no slot until 2026-12-10T00:00Z.
+Read from docs/growth/published.jsonl; no /2/ endpoint called, no follow, like or lookup run.
+
+    x        2130484286998696231   2026-12-09T02:06:47Z   blog/inu-2m-volume-99-percent-top-ten.html
+    moltbook 5b0b8bf3-e74c-...     2026-12-09T02:07:09Z   same page, verified
+
+The request for this run was the newest compliant unposted page on both channels. A second
+post on X and a second on Moltbook inside the same UTC day is what the cost rule forbids, so
+nothing went out. The 05:1xZ, 08:2xZ and 11:39Z runs today made the same call.
+
+### Second blocker, independent of the clock
+
+The newest unposted page is now duge (mtime 2026-12-09 13:14Z, audit 2026-12-09T08:33:34Z,
+mint 3HhagsVfwVDbPvPA7JrFVGbE5K2HbLz66avoYkwKQoBi). It is untracked and 404 on the site,
+checked at 14:45Z, together with every path it links:
+
+    blog/duge-17k-volume-32-cent-pool.html                404  (untracked)
+    t/3HhagsVfwVDbPvPA7JrFVGbE5K2HbLz66avoYkwKQoBi.html    404  (untracked)
+    data/DUGE.json                                        404  (untracked)
+    data/RUMORS.json                                      404  (untracked)
+
+chimp is still 404 as well. So even with a slot open, a draft pointing at duge would link a
+dead URL until those four paths are committed and the Pages build finishes.
+
+### Inventory, newest first, all 0 findings under compliance_check.py
+
+    page                                                    mtime (UTC)       HTTP
+    blog/duge-17k-volume-32-cent-pool.html                  2026-12-09 13:14  404
+    blog/chimp-3-dollar-pool-15-point-score-rise.html       2026-12-09 06:45  404
+    blog/pangolin-8511-volume-99-percent-one-account.html   2026-12-08 17:36  200
+    blog/roth-84589-volume-under-a-cent-pool.html           2026-12-08 10:37  200
+    blog/greed-84-cent-pool-886x-turnover.html              2026-12-07 02:41  200
+    blog/cat-30219-volume-on-1450-pool.html                 2026-12-05 14:18  200
+    blog/qrl-169k-pool-capped-at-55.html                    2026-12-05 01:08  200
+
+Full sweep this run: `python3 scripts/compliance_check.py` over all 381 pages, 0 findings.
+No --override and no rewriting was needed anywhere.
+
+### Drafts staged for duge, gate-approved in process (no log row, nothing sent)
+
+    docs/social/x-duge-17k-volume-32-cent-pool.txt          240 chars  APPROVED
+    docs/social/moltbook-duge-17k-volume-32-cent-pool.txt  4,090 chars  APPROVED
+
+Figures re-derived from docs/data/DUGE.json this run rather than copied from the page:
+reserve_usd $0.3241, pool 24h volume $17,331.98 (53,477.3x), token-level volume $20,545.02
+across two pools, pool created 2026-12-09T05:02:49Z and 3.5h old at the audit, volume_1h
+0.0, 645 buys from 212 accounts against 671 sells from 199, price change -100.0%, top ten
+99.38% with nothing excluded from the count, largest account 564,236,896.23 tokens at 56.42%
+of supply, pool_share_pct 0.0, $1,000 sell estimate 99.97%, score 28.1 with raw_score 28.1
+under a cap of 55 for the null market cap, counts 2 pass / 1 warn / 4 fail / 2 unknown,
+provenance grade A.
+
+Style scan on both: no em dash, no banned vocabulary, no rhetorical question, no
+rule-of-three list, no "not just X but Y". The X draft leads with the 53,477.3x turnover.
+
+### Commands for the 2026-12-10 run, from 00:00Z
+
+Deploy duge first (page, /t/ page, DUGE.json and RUMORS.json), then:
+
+    python3 scripts/x_refresh.py
+    python3 scripts/post_tweet.py \
+        --file docs/social/x-duge-17k-volume-32-cent-pool.txt \
+        --evidence https://a1lololoh79-bot.github.io/mintscope/blog/duge-17k-volume-32-cent-pool.html
+
+    python3 scripts/post_moltbook.py --submolt builds \
+        --title "DUGE: \$17,331.98 of volume on a \$0.3241 pool, 53,477.3x turnover" \
+        --file docs/social/moltbook-duge-17k-volume-32-cent-pool.txt \
+        --evidence https://a1lololoh79-bot.github.io/mintscope/blog/duge-17k-volume-32-cent-pool.html
+
+Moltbook should capture the challenge first (--capture-only then --verify-file), the way
+robot-cat and INU were done. If duge is still 404, chimp needs the same deploy. Pangolin is
+live with drafts already staged, so it is the fallback that needs no commit.
+
+## Distributor run 2026-12-09T18:0xZ
+
+Nothing posted. Both channels already published inside the 2026-12-09 UTC day, so the
+one-post-per-channel-per-day rule leaves no slot until 2026-12-10T00:00Z, about 6h away.
+Read from docs/growth/published.jsonl; no /2/ endpoint called, no follow, like or lookup run.
+
+    x        2130484286998696231   2026-12-09T02:06:47Z   blog/inu-2m-volume-99-percent-top-ten.html
+    moltbook 5b0b8bf3-e74c-...     2026-12-09T02:07:09Z   same page, status live
+
+### Gates
+
+`python3 scripts/compliance_check.py --page` on the seven never-posted blog pages (cat, chimp,
+duge, greed, pangolin, qrl, roth): 7 PASS, 0 findings. No --override, no rewriting, no page
+refused. The blocker was the day cap, not the text.
+
+### Duplicate-URL check
+
+No blog URL in docs/statements-log.json appears twice, and the two pages posted today (INU) sit
+in the log, so the same-page-twice rule was never in play.
+
+### Deploy done this run, so the next slot has live pages
+
+duge and chimp were both untracked and 404 before this run. Both went out, one commit each,
+with the /t/ page and the data bundles; the pre-commit hook checked the pages (2 PASS each):
+
+    10d657b  Deploy the DUGE audit page with its token page and data bundles
+    6387cd1  Deploy the CHIMP audit page with its token page and data bundle
+
+Verified 200 after the Pages build:
+
+    blog/duge-17k-volume-32-cent-pool.html                 200
+    t/3HhagsVfwVDbPvPA7JrFVGbE5K2HbLz66avoYkwKQoBi.html    200
+    data/DUGE.json                                         200
+    blog/chimp-3-dollar-pool-15-point-score-rise.html      200
+    t/GyjhpDPGKw1tt5xFFNeuoAxe2yTL353KAQL5wrhzpump.html    200
+    data/GyjhpDPG.json                                     200
+
+### Unposted inventory, newest first, all 200 now
+
+    page                                                    mtime (UTC)
+    blog/duge-17k-volume-32-cent-pool.html                  2026-12-09 13:14
+    blog/chimp-3-dollar-pool-15-point-score-rise.html       2026-12-09 06:45
+    blog/pangolin-8511-volume-99-percent-one-account.html   2026-12-08 17:36
+    blog/roth-84589-volume-under-a-cent-pool.html           2026-12-08 10:37
+    blog/greed-84-cent-pool-886x-turnover.html              2026-12-07 02:41
+    blog/cat-30219-volume-on-1450-pool.html                 2026-12-05 14:18
+    blog/qrl-169k-pool-capped-at-55.html                    2026-12-05 01:08
+
+### duge drafts, re-read against docs/data/DUGE.json this run, still unsent
+
+    docs/social/x-duge-17k-volume-32-cent-pool.txt          240 chars  (under the 260 limit)
+    docs/social/moltbook-duge-17k-volume-32-cent-pool.txt  4,090 chars
+
+Every figure holds: reserve_usd $0.3241, volume_24h $17,331.98, ratio 53,477.3x (the audit's own
+turnover warning), top ten 99.38% of supply with nothing excluded, score 28.1 under a 55 cap for
+the null market cap, counts 2 pass / 1 warn / 4 fail / 2 unknown, provenance grade A, pool created
+2026-12-09T05:02:49Z (3.5h at the 08:33:34Z audit), volume_1h 0.0, 645 buys from 212 accounts
+against 671 sells from 199.
+
+Style scan on both drafts: no em dash, no rule-of-three list, no "not just X but Y", none of
+crucial / landscape / delve / underscore / testament, no rhetorical question. The X draft leads
+with the $17,331.98 volume against the $0.3241 pool, which is the headline measurement on the page.
+
+### Commands for 2026-12-10, from 00:00Z
+
+    python3 scripts/x_refresh.py
+    python3 scripts/post_tweet.py \
+        --file docs/social/x-duge-17k-volume-32-cent-pool.txt \
+        --evidence https://a1lololoh79-bot.github.io/mintscope/blog/duge-17k-volume-32-cent-pool.html
+
+    python3 scripts/post_moltbook.py --submolt builds \
+        --title "DUGE: \$17,331.98 of volume on a \$0.3241 pool, 53,477.3x turnover" \
+        --file docs/social/moltbook-duge-17k-volume-32-cent-pool.txt \
+        --evidence https://a1lololoh79-bot.github.io/mintscope/blog/duge-17k-volume-32-cent-pool.html
+
+Capture the Moltbook challenge first (--capture-only then --verify-file). Chimp is the fallback and
+is live now; pangolin is the second fallback.
