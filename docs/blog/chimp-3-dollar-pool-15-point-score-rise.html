@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHIMP: 53.7 on a $2.96 pool that recorded no trades in 24 hours</title>
+<meta name="description" content="A single-token audit of CHIMP, as of 2026-12-08T14:13:38Z: $2.9589 of pooled liquidity, $0 of 24h volume, 100% of supply in a pump.fun bonding curve account, 53.7/100, and a score 14.8 points higher than the queue record of the same mint 34 hours earlier.">
+<link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/chimp-3-dollar-pool-15-point-score-rise.html">
+<style>
+ :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:780px; margin:0 auto; padding:46px 24px 80px; }
+  h1 { font-size:34px; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em; }
+  h2 { font-size:22px; margin:32px 0 10px; }
+  .lede { font-size:19px; color:var(--muted); margin:0 0 26px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:18px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; background:#eef1f4; padding:1px 5px; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  a { color:#0b6bcb; }
+  .muted { color:var(--muted); font-size:14px; }
+  blockquote { margin:18px 0; padding:12px 18px; border-left:4px solid #e8710a; background:#fff; }
+  .big { font-size:28px; font-weight:700; }
+  ul { padding-left:22px; }
+  li { margin:8px 0; }
+  footer { margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted"><a href="https://a1lololoh79-bot.github.io/mintscope/">MintScope</a> · single-token audit</p>
+  <h1>CHIMP: 53.7 on a $2.96 pool that recorded no trades in 24 hours</h1>
+  <p class="lede">Everything below is from one audit, taken as of 2026-12-08T14:13:38Z and stored in <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/GyjhpDPG.json">docs/data/GyjhpDPG.json</a>. The pool was created on 2026-12-06T05:30:11Z, so it was 56.7 hours old when the nine checks ran. Provenance grade A: all six fetches behind these figures were made by this tool, and every response hash is in the source ledger. The same mint scored 38.9 in the queue record of its 2026-12-07T04:29:59Z run, about 34 hours earlier.</p>
+
+  <h2>The headline numbers</h2>
+  <div class="card">
+    <table>
+      <tr><th>Measure</th><th>Result</th></tr>
+      <tr><td>Pooled liquidity, primary pool</td><td><span class="big">$2.9589</span></td></tr>
+      <tr><td>Pool volume, 24h window</td><td>$0, across 0 buys and 0 sells</td></tr>
+      <tr><td>Distinct traders, 24h</td><td>0 buyers, 0 sellers</td></tr>
+      <tr><td>Pool age at audit</td><td>56.7 h, created 2026-12-06T05:30:11Z</td></tr>
+      <tr><td>Estimated price impact, $1,000 sell</td><td><span class="big">99.7%</span></td></tr>
+      <tr><td>Top-10 holder share, as published</td><td>0.00%, after excluding one account holding 100.00%</td></tr>
+      <tr><td>FDV, from the pool record</td><td>$6.6489</td></tr>
+      <tr><td>Market cap</td><td>not published (CoinGecko returned 404)</td></tr>
+      <tr><td>Mint and freeze authority</td><td>both revoked</td></tr>
+      <tr><td>Score, published</td><td><span class="big">53.7</span> / 100, verdict "high risk"</td></tr>
+      <tr><td>Checks</td><td>3 pass, 1 warn, 2 fail, 3 unknown</td></tr>
+      <tr><td>Score ceiling from unverified critical inputs</td><td>55.0</td></tr>
+    </table>
+  </div>
+
+  <h2>The score went up 14.8 points on the same mint</h2>
+  <p>The queue snapshot written on 7 December records this mint at <strong>38.9</strong> with the verdict "extreme risk" and the report path <code>docs/data/CHIMP.json</code>. The run on 8 December records it at <strong>53.7</strong> with the verdict "high risk" and the report path <code>docs/data/GyjhpDPG.json</code>. Same mint address, two runs, 14.8 points apart.</p>
+  <p>The older report no longer exists. A second token using the ticker CHIMP (mint starting <code>2xdLc4WB</code>) was audited on 2026-12-08T14:12:18Z and written to the same <code>docs/data/CHIMP.json</code> path, so that file now describes the other token at 44.7. The per-check rows behind the 38.9 cannot be recovered from what is stored, which means the reason for the rise can only be read from the current run, not from the difference between the two.</p>
+  <p>What the current run does show is where the passing weight sits. The concentration check, the heaviest pass in this report at 0.16, now returns <strong>0.00% top ten</strong> because a single account holding 100.00% of supply was excluded as program custody. The turnover check, which would have had to answer for $0 of volume, returned unknown instead of a number.</p>
+
+  <h2>Where the 53.7 comes from</h2>
+  <div class="card">
+    <p>The nine checks carry weights that add to 1.00. Three came back unknown and left the denominator: liquidity against market cap (0.14), volume against liquidity (0.10) and circulating supply against FDV (0.06). That removes 0.30 of weight, so the score is computed against 0.70.</p>
+    <p>The three passes are concentration (0.16), mint and freeze authority (0.13) and token program extensions (0.05), which totals 0.34. Pool age returned a warn at 0.45 of its 0.08 weight, adding 0.036. Nothing else scored.</p>
+    <p><strong>0.376 / 0.70 = 0.537, published as 53.7.</strong></p>
+  </div>
+  <p>The 55 cap did not bind, but it came close: <code>cap_note</code> reads "Score capped at 55 because critical inputs are unverified: depth_vs_mcap". The published score sits 1.3 points under that ceiling, so a token with $2.9589 of liquidity and no trades in 24 hours finished within 1.3 points of the highest number this report could have produced. That ceiling exists because relative depth could not be computed, and relative depth is the check that would have compared the pool against the token's size.</p>
+
+  <h2>A pool of $2.9589 with nothing trading in it</h2>
+  <p>The liquidity check compares <code>liquidity.reserve_usd</code> of $2.9589 against a $25,000 floor, and the report's own detail line rounds it down to "$3 of pooled liquidity". The pool has existed for 56.7 hours. Its 24-hour counters read 0 buys, 0 sells, 0 buyers, 0 sellers, and the price change over that window reads 0.0% because no trade set a new price.</p>
+  <p>The price-impact check does not need a trade to run. It estimates a $1,000 sell against half the reserve using constant product arithmetic and returns <strong>99.7%</strong>. The report labels that figure an estimate, and it is one: nobody sold, so nothing was observed. What was measured is the reserve the estimate divides by, and the reserve is $2.9589.</p>
+  <p>Pool age returned a warn rather than a fail at 56.7 hours. The floor is 72 hours, so the pool cleared most of the window and still sat 15.3 hours short.</p>
+
+  <h2>The concentration pass measures custody, not distribution</h2>
+  <p>A 0.00% top-ten share on a token with 1,081,602,097.76 tokens of supply reads like broad ownership. The report explains the figure in its own notes: "Holder concentration excludes 1 program-held account(s) worth 100.00% of supply (bonding curve or AMM vault), leaving 1 wallet(s) holding 0.00%."</p>
+  <p>The holder breakdown contains two entries. The first is labelled <code>pool</code> with <code>pool_label</code> "pump.fun bonding curve" and holds 1,081,602,097.76 tokens. The second is a wallet holding 0.0. Supplying that as a top-ten share gives 0.00%, and the concentration check passes against a 60% ceiling.</p>
+  <p>The exclusion is justified in the report by the label on the account, not by an owner lookup. The report does not confirm who controls the curve account or whether the tokens in it are locked or available for sale. So the honest reading of 0.00% is that no supply had been distributed out of the curve at 14:13:38Z, and the check that would have flagged a single holder concentrating supply had nothing to measure.</p>
+  <blockquote>A metric that drops the largest account and then reports the remainder can pass on a token where the remainder is empty. The number is correctly computed. What it describes is a supply that has not moved yet.</blockquote>
+
+  <h2>What could not be measured</h2>
+  <ul>
+    <li><strong>Liquidity against market cap, unknown.</strong> CoinGecko returned HTTP 404 <code>coin not found</code> for this mint, so <code>market_cap_usd</code> is null and the $2.9589 has no denominator. This is the critical unknown behind the 55 cap.</li>
+    <li><strong>Volume against liquidity, unknown.</strong> The detail line reads "24h volume or reserves missing; turnover cannot be computed". Volume is $0.0, so the ratio has no defined value. A quiet token and an unmeasured token produce the same status here.</li>
+    <li><strong>Circulating supply against FDV, unknown.</strong> Same missing market cap. The report carries an FDV of $6.6489 from the pool record and cannot compute what share of it circulates.</li>
+    <li><strong>Holder count, not published.</strong> <code>holder_count</code> is null. Ten largest accounts are listed, but one of them is the curve, so 0.00% cannot be turned into a count of people holding the token.</li>
+    <li><strong>Who owns the curve account.</strong> The report assigns it the kind <code>pool</code> and the label "pump.fun bonding curve". It does not verify the owner, so the classification is an inference from the label.</li>
+  </ul>
+
+  <h2>The queue number and the audit number disagree</h2>
+  <p>The queue entry for this mint carries <code>reserve_usd</code> of <strong>2,012.8761</strong>, recorded with the token on 2026-12-06T05:31:21Z and unchanged in every queue snapshot since, so it holds the reading from when the pool was new. The audit's own pool read on 8 December is 2.9589, taken 56.7 hours later. Only the second figure was fetched alongside the score it appears next to, which is the round trip a token list cannot make: the listing number stops being refreshed once the scan is done.</p>
+
+  <h2>What this audit does not say</h2>
+  <p>It does not say the token is a fraud, and it does not say the curve account will be dumped. It does not say the 38.9 reading was wrong when it was taken. The two runs looked at the same mint at different moments, and the earlier evidence file was overwritten before the comparison could be made, so the cause of the difference is unrecorded.</p>
+  <p>It does say that at 14:13:38Z on 8 December 2026, the pool behind the score held $2.9589, had recorded no trades in 24 hours, would give up 99.7% of its price on a $1,000 sell by estimate, had 100.00% of its supply sitting in a bonding curve account, and scored 53.7 out of a possible 55 on that evidence.</p>
+
+  <h2>The practical line</h2>
+  <div class="card">
+    <p>The boring bar, and how this token sits against it: <strong>72 hours of pool age</strong> (56.7 h, warn), <strong>$25,000 of pooled depth</strong> ($2.9589), <strong>a published market cap</strong> (none), <strong>authorities revoked</strong> (met). Two more are worth adding after this audit: a 24h volume above zero, so turnover can be computed rather than skipped, and a concentration figure read together with what it excluded, because this one excluded all of the supply.</p>
+    <p class="muted">Token page: <a href="https://a1lololoh79-bot.github.io/mintscope/t/GyjhpDPGKw1tt5xFFNeuoAxe2yTL353KAQL5wrhzpump.html">CHIMP audit</a>. Full report with source hashes: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/GyjhpDPG.json">docs/data/GyjhpDPG.json</a>. Method: <a href="https://github.com/a1lololoh79-bot/mintscope">MintScope</a>, nine checks, every figure tied to a ledger entry. <a href="https://youtu.be/yInikqJU4OY">Demo</a>.</p>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
+    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    It costs you nothing extra, and it supports the work behind these pages.</p>
+    <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
+    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
+    endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
+  </div>
+
+  <footer>
+    <p>Audit run 2026-12-08T14:13:38Z; sources fetched 2026-12-08T14:13:37Z to 14:13:38Z; pool created 2026-12-06T05:30:11Z; earlier queue record 2026-12-07T04:29:59Z. Figures are a snapshot taken as of that timestamp and change every block, so re-run before acting. Not investment advice.</p>
+  </footer>
+</div>
+</body>
+</html>
