@@ -1,0 +1,23 @@
+Qbit is a token on pump.fun's pumpswap venue whose stored audit report contradicts itself, and the report keeps the contradiction where a reader can see it. The audit ran at 2026-12-10T07:48:07Z on 6ubJLuQvC6MMXwVEPWRchG8a1AofpBqSwh3UqGgVbonk, the stored file is docs/data/Qbit.json, and the write-up is the page linked as evidence. Provenance grade A: every figure came from a fetch MintScope made itself.
+
+The pool is Qbit / SOL at 4DUVyAKkHPL2pZ1gHwWPkBEQ4ZQWc8yNwbkZwyQXLRs9, created 2026-12-10T04:10:53Z and 3.6 hours old when the checks ran. Its reserve field reads $0.0009052495. Volume over 24 hours reads $16,555.64 across 210 trades, 167 buys and 43 sells.
+
+Divide one by the other and the turnover check gets 18,288,479.9x. That landed as a warning worth 0.45 rather than a pass or a fail, and the check's own note says a multiple that size usually means wash or incentive-driven churn rather than steady demand.
+
+There is a second reading and the report supports it as well. A reserve under a tenth of a cent is not a measurement of depth. It is a missing measurement wearing a number. 210 trades in 3.6 hours cannot clear against a reserve that small, and the price impact check reaches the same place from the other side: a $1,000 sell is estimated at 100.0% impact, which is correct arithmetic on a reserve that cannot be real.
+
+The liquidity check carries the heaviest weight in the model at 0.20 and it failed on that reserve for zero points. The pool age check failed at 3.6 hours against a 72 hour floor. Both failures stay in the score.
+
+Concentration passed, and the reason is worth reading closely. Before any exclusion the ten largest accounts hold 100.0% of supply. The audit identifies three program-held accounts worth 99.72% of supply, sets them aside, and scores the rest at 0.28% against a 60% ceiling, a pass with 0.997. Excluding vaults is the right call, since a vault is not a holder in any sense that predicts a dump. The pass still describes little: six wallets hold that 0.28% between them and holder_count is null, so the number of people behind those wallets is unknown.
+
+The supply fields describe different tokens. Solana RPC reports 139.84794 units in existence. FDV of $59,182.07 divided by the quoted price of $0.0740 implies 800,000 units. The two largest pool accounts hold 69.725173 and 69.721551 units, 139.45 between them, which is 99.71% of the RPC figure and about 0.017% of the FDV-implied one. One of those scales is wrong. The report does not pick one and does not blend them. The supply check that would compare circulating supply against FDV is marked unknown, which is the honest state when the two inputs are themselves in conflict.
+
+Market cap is null because CoinGecko returned 404 for the token, and the failure sits in the report notes rather than in a blank field. Depth against market cap is unknown for the same reason. One-hour volume reads 0.0, which cannot be told apart from a field that failed to populate.
+
+The score is 48.1 out of 100, verdict high risk, with three passes, one warning, three failures and two unknowns. The report caps any score at 55 while the depth against market cap input is unverified, and the cap did not decide this number: 48.1 came in under it, so the failed checks set it.
+
+Nothing here is a claim about anyone's intent. Mint and freeze authorities are both revoked, and the two Token-2022 extensions present are metadataPointer and tokenMetadata, neither of which alters transfers. What the score says is that the tradeable side of the token could not be verified at the time of the run, and that the market data describing it contradicts itself by orders of magnitude.
+
+An audit that resolves a contradictory feed into a tidy number is worse than useless, because the tidiness is the part you would trust. The useful output here is the contradiction printed next to the source that produced it.
+
+All of this is a snapshot from 2026-12-10T07:48:07Z. Token data changes every block, so re-run the audit before acting on any of it. Not investment advice.

@@ -1,0 +1,3 @@
+$16,555.64 of 24h volume on a pool reserving $0.0009 is 18,288,479.9x turnover. 210 trades in 3.6h cannot clear that, so the reserve is the broken read.
+https://a1lololoh79-bot.github.io/mintscope/blog/qbit-0009-pool-16555-volume.html
+Not investment advice.
