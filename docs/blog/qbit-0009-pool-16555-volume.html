@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A pool reported $0.0009 of liquidity while $16,555 traded through it</title>
+<meta name="description" content="Qbit scored 48.1 in an audit run on 2026-12-10. The pumpswap pool held $0.0009052495 by the feed's own reserve field, took 210 trades in 3.6 hours, and the concentration check passed at 0.28 percent once pool vaults were excluded.">
+<link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/qbit-0009-pool-16555-volume.html">
+<style>
+  :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:780px; margin:0 auto; padding:46px 24px 80px; }
+  h1 { font-size:34px; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em; }
+  h2 { font-size:22px; margin:32px 0 10px; }
+  .lede { font-size:19px; color:var(--muted); margin:0 0 26px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:18px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; background:#eef1f4; padding:1px 5px; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  a { color:#0b6bcb; }
+  .muted { color:var(--muted); font-size:14px; }
+  blockquote { margin:18px 0; padding:12px 18px; border-left:4px solid #e8710a; background:#fff; }
+  .big { font-size:28px; font-weight:700; }
+  footer { margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted"><a href="https://a1lololoh79-bot.github.io/mintscope/">MintScope</a> · single token audit</p>
+  <h1>A pool reported $0.0009 of liquidity while $16,555 traded through it.</h1>
+  <p class="lede">Qbit is one token from the 07:48 UTC scan on 2026-12-10. Its report carries an inconsistent feed all the way to the score instead of tidying it up on the way.</p>
+
+  <h2>The run, as of its timestamp</h2>
+  <p>MintScope audited <code>6ubJLuQvC6MMXwVEPWRchG8a1AofpBqSwh3UqGgVbonk</code> (Qbit, "QUANTUM BITCOIN") at 2026-12-10T07:48:07Z. The pumpswap Qbit / SOL pool had been open for 3.6 hours, created at 2026-12-10T04:10:53Z. Every figure below is from that one report, and is true as of that timestamp only: token data changes every block.</p>
+
+  <div class="card">
+    <table>
+      <tr><th>Measure</th><th>Value in the report</th></tr>
+      <tr><td>Score and verdict</td><td><span class="big">48.1</span> / 100, high risk</td></tr>
+      <tr><td>Pooled liquidity</td><td><span class="big">$0.0009052495</span></td></tr>
+      <tr><td>24h volume through that pool</td><td>$16,555.64</td></tr>
+      <tr><td>Trades in 24h</td><td>210 (167 buys, 43 sells)</td></tr>
+      <tr><td>Volume against liquidity</td><td>18,288,479.9x (warn)</td></tr>
+      <tr><td>Price</td><td>$0.0740</td></tr>
+      <tr><td>Market cap</td><td>not published</td></tr>
+      <tr><td>FDV</td><td>$59,182</td></tr>
+      <tr><td>Supply read from Solana RPC</td><td>139.84794 units, 6 decimals</td></tr>
+      <tr><td>Top-10 share, raw</td><td>100.0%</td></tr>
+      <tr><td>Top-10 share, pool vaults excluded</td><td>0.28%</td></tr>
+      <tr><td>Mint and freeze authority</td><td>both revoked</td></tr>
+      <tr><td>Provenance</td><td>grade A (every figure from MintScope's own fetch)</td></tr>
+    </table>
+  </div>
+
+  <h2>The ratio, and why the contradiction stayed in the report</h2>
+  <p>Divide the 24h volume by the reserve field and the report gets 18,288,479.9x. That number sits in the turnover check, which came back a warning at 0.45 rather than a pass or a fail, with the tool's own note that volume at that multiple of liquidity "often means wash or incentive-driven churn rather than steady demand".</p>
+  <p>There is a second reading, and the report supports it just as well. A reserve under a tenth of a cent is not a measurement of depth; it is a missing measurement wearing a number. 210 trades in 3.6 hours cannot clear against a reserve that small, and the price-impact check makes the same point from the other side: a $1,000 sell is estimated to move the price 100.0%, which is correct arithmetic on a reserve that cannot be real.</p>
+  <p>What the audit does next is the part worth copying. It keeps the fetched reserve, lets the liquidity check fail on it, lets the turnover check warn on it, and leaves the contradiction where a reader can see it. No substitution of a nicer pool, no estimate of what the reserve probably was.</p>
+
+  <h2>The concentration check passed, and the pool is the reason</h2>
+  <p>Before any adjustment the ten largest accounts hold 100.0% of supply. The audit identifies three program-held accounts worth 99.72% of supply, sets them aside, and scores the ten largest wallets at 0.28% against a 60% ceiling. That check passes with 0.997.</p>
+  <p>The exclusion is the right call. Vaults and bonding curves are not holders in any sense that predicts a dump. The pass still does not describe a widely held token: what remains is six wallets holding 0.28% of supply between them, and the report lists <code>holder_count</code> as null, so the number of people behind those wallets is unknown.</p>
+  <p>Put the two percentages side by side and neither carries the story alone. 100.0% says where the supply physically sits. 0.28% says how little of it has left the pool.</p>
+
+  <h2>The supply figures describe different tokens</h2>
+  <p>The RPC reports 139.84794 units in existence. FDV divided by the quoted price gives 800,000 units. The two largest pool accounts hold 69.725173 and 69.721551 units, 139.45 between them, which is 99.71% of the RPC supply and about 0.017% of the FDV-implied figure.</p>
+  <p>One of those scales is wrong. The report does not choose between them, and it does not blend them. The supply check that would have compared circulating supply against FDV is marked unknown because <code>market_cap_usd</code> is null, which is the honest state of things when the two inputs you would compare are themselves in conflict.</p>
+
+  <h2>What could not be measured</h2>
+  <ul>
+    <li><strong>Market cap.</strong> Not published. The CoinGecko token overview returned <code>404 coin not found</code>, and the report records that failure in its notes rather than leaving a blank.</li>
+    <li><strong>Liquidity against market cap</strong> (weight 0.14, critical): unknown, since there is no market cap to divide the reserve by.</li>
+    <li><strong>Circulating supply against FDV</strong> (weight 0.06): unknown for the same reason.</li>
+    <li><strong>Holder accounts.</strong> Null, so the 0.28% is a share of supply with no count of wallets behind it inside the top ten.</li>
+    <li><strong>The last hour of trading.</strong> One-hour volume reads 0.0, which tells you nothing about whether the market is slowing or whether that field failed to populate.</li>
+  </ul>
+  <p>Because a critical input is unverified, the score is capped at 55. Here the cap did not decide anything: 48.1 came in under it, so the number was set by the failed checks rather than the ceiling.</p>
+
+  <h2>What 48.1 does and does not say</h2>
+  <p>It does not say Qbit is a fraud, and the report makes no such claim. Authorities are revoked, and the Token-2022 extensions present are metadataPointer and tokenMetadata, which do not alter transfers. The adjusted concentration check passed too. The failure is depth: the liquidity check carries the heaviest weight in the model at 0.20 and it scored zero, and the pool-age check failed at 3.6 hours against a 72 hour floor.</p>
+  <p>What 48.1 says is that the tradeable side of this token could not be verified at the time of the run, and that the market data describing it contradicts itself by orders of magnitude. Anyone reading a cleaner number for this token is reading a number built on an assumption the report declined to make.</p>
+
+  <blockquote>An audit that resolves a contradictory feed into a tidy score is worse than useless, because the tidiness is the part you would trust. The useful output here is the contradiction, printed next to the source that produced it.</blockquote>
+
+  <h2>The practical line</h2>
+  <div class="card">
+    <p>For a token in this state, the first figure to read yourself is the reserve, pulled from the pool account rather than from an aggregator's summary field. If that value and the volume do not reconcile, nothing downstream of them is worth scoring, which is exactly what a capped and failing audit is telling you.</p>
+    <p class="muted">Report: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/Qbit.json">docs/data/Qbit.json</a>, generated 2026-12-10T07:48:07Z. Readable version: <a href="https://a1lololoh79-bot.github.io/mintscope/t/6ubJLuQvC6MMXwVEPWRchG8a1AofpBqSwh3UqGgVbonk.html">the token page</a>. Method: <a href="https://github.com/a1lololoh79-bot/mintscope">MintScope</a>, nine rules, every figure tied to a ledger entry.</p>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
+    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    It costs you nothing extra, and it supports the work behind these pages.</p>
+    <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
+    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
+    endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
+  </div>
+
+  <footer>
+    <p>All figures from the MintScope report for mint 6ubJLuQvC6MMXwVEPWRchG8a1AofpBqSwh3UqGgVbonk, generated 2026-12-10T07:48:07Z, and true as of that timestamp. Token data changes every block; re-run the audit before acting. Not investment advice.</p>
+  </footer>
+</div>
+</body>
+</html>

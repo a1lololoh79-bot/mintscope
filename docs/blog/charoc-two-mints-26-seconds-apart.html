@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two mints named CHAROC, pools 26 seconds apart: 12.5 points of score is $24 of 24-hour volume</title>
+<meta name="description" content="The queue recorded CHAROC at 45.0 and then 32.5 an hour later. They are two mints sharing one ticker and one evidence file. The audit that survived shows $1,988.84 of liquidity, a 33.5% price impact on a $1,000 sell, and 50.05% of supply in one wallet.">
+<link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/charoc-two-mints-26-seconds-apart.html">
+<style>
+ :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:780px; margin:0 auto; padding:46px 24px 80px; }
+  h1 { font-size:34px; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em; }
+  h2 { font-size:22px; margin:32px 0 10px; }
+  .lede { font-size:19px; color:var(--muted); margin:0 0 26px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:18px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; background:#eef1f4; padding:1px 5px; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  a { color:#0b6bcb; }
+  .muted { color:var(--muted); font-size:14px; }
+  blockquote { margin:18px 0; padding:12px 18px; border-left:4px solid #e8710a; background:#fff; }
+  .big { font-size:28px; font-weight:700; }
+  footer { margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted"><a href="https://a1lololoh79-bot.github.io/mintscope/">MintScope</a> · single-token audit</p>
+  <h1>Two mints named CHAROC, pools 26 seconds apart: 12.5 points of score is $24 of 24-hour volume</h1>
+  <p class="lede">The queue recorded CHAROC twice on 9 December, at 45.0 for 2026-12-09T03:23:26Z and at 32.5 for 2026-12-09T04:25:12Z. Read as one token, that is a collapse in an hour. It is two tokens. Both are named Chaotic Rocket and both entered the new-pools batch at 2026-12-09T00:48:13Z. Both rows point at one evidence file, because the file is named after the ticker rather than the mint, so the later audit wrote over the earlier one.</p>
+
+  <h2>The headline numbers</h2>
+  <p>Everything in this table is from <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/CHAROC.json">docs/data/CHAROC.json</a>, the report for mint <code>6jVGmu2k5mS3ptNmSExPw2ozDTdN9mhC5JshaAjBpump</code>, generated as of 2026-12-09T04:25:12Z. Provenance grade A: all six fetches behind it were made by this tool between 04:25:10Z and 04:25:12Z, and each response hash is in the source ledger.</p>
+  <div class="card">
+    <table>
+      <tr><th>Measure</th><th>Result</th></tr>
+      <tr><td>Pooled liquidity, primary pool</td><td><span class="big">$1,988.84</span></td></tr>
+      <tr><td>Liquidity floor the check uses</td><td>$25,000</td></tr>
+      <tr><td>Estimated price impact, $1,000 sell</td><td><span class="big">33.46%</span>, published as about 33.5%</td></tr>
+      <tr><td>Supply in the largest wallet</td><td>50.05%, or 1,000,935,118.52 tokens</td></tr>
+      <tr><td>Supply in the bonding curve account</td><td>49.95%, or 999,064,881.48 tokens</td></tr>
+      <tr><td>Top-10 share as published, against a 60% ceiling</td><td>50.05% (100.0% before the curve account is excluded)</td></tr>
+      <tr><td>Pool age at audit</td><td>3.6 h, created 2026-12-09T00:47:08Z</td></tr>
+      <tr><td>Volume, 24h window</td><td>$10.72 across 4 buys and 1 sell, from 2 buyers and 1 seller</td></tr>
+      <tr><td>Volume, final hour of that window</td><td>$0.00</td></tr>
+      <tr><td>Volume against liquidity</td><td>0.005x, under the 0.01x floor, check fails</td></tr>
+      <tr><td>Price change, 24h</td><td>+50.27%</td></tr>
+      <tr><td>Price</td><td>$0.0000025339</td></tr>
+      <tr><td>FDV, from the pool record</td><td>$5,067.71</td></tr>
+      <tr><td>Market cap</td><td>not published (CoinGecko returned 404)</td></tr>
+      <tr><td>Total supply</td><td>2,000,000,000, 6 decimals</td></tr>
+      <tr><td>Mint and freeze authority</td><td>both revoked</td></tr>
+      <tr><td>Token program</td><td>spl-token-2022, extensions metadataPointer and tokenMetadata</td></tr>
+      <tr><td>Score, published</td><td><span class="big">32.5</span> / 100, verdict "extreme risk"</td></tr>
+      <tr><td>Checks</td><td>3 pass, 0 warn, 4 fail, 2 unknown</td></tr>
+    </table>
+  </div>
+
+  <h2>The 45.0 and the 32.5 are different mints</h2>
+  <p>The first queue row names mint <code>ANLLY919m1rvG8ELqgX5Wb86tKk2pnVBFBY4CyTSpump</code> and the second names <code>6jVGmu2k5mS3ptNmSExPw2ozDTdN9mhC5JshaAjBpump</code>. Both rows carry the same <code>report</code> string, <code>docs/data/CHAROC.json</code>, and that file now describes the second mint. The first audit's per-check rows are gone from the repository. What remains is the <a href="https://a1lololoh79-bot.github.io/mintscope/t/ANLLY919m1rvG8ELqgX5Wb86tKk2pnVBFBY4CyTSpump.html">rendered token page</a> the pipeline produced at 2026-12-09T03:23:21Z, and a queue row holding the score and the reserve it saw when the mint was added.</p>
+  <p>Side by side, the two measurements are close enough to be mistaken for one token at two moments:</p>
+  <div class="card">
+    <table>
+      <tr><th>Measure</th><th>ANLLY919 (audited 2026-12-09T03:23:26Z)</th><th>6jVGmu2k (audited 2026-12-09T04:25:12Z)</th></tr>
+      <tr><td>Pool created</td><td>2026-12-09T00:47:34Z</td><td>2026-12-09T00:47:08Z</td></tr>
+      <tr><td>Pooled liquidity</td><td>$1,993.45</td><td>$1,988.84</td></tr>
+      <tr><td>24h volume</td><td>$34.92</td><td>$10.72</td></tr>
+      <tr><td>Volume against liquidity</td><td>0.018x, check passes</td><td>0.005x, check fails</td></tr>
+      <tr><td>Price impact, $1,000 sell</td><td>33.41%</td><td>33.46%</td></tr>
+      <tr><td>Top-10 share as published</td><td>50.22%</td><td>50.05%</td></tr>
+      <tr><td>Pool age at audit</td><td>2.6 h</td><td>3.6 h</td></tr>
+      <tr><td>FDV</td><td>$5,146.52</td><td>$5,067.71</td></tr>
+      <tr><td>Price</td><td>$0.0000025733</td><td>$0.0000025339</td></tr>
+      <tr><td>Checks</td><td>4 pass, 3 fail, 2 unknown</td><td>3 pass, 4 fail, 2 unknown</td></tr>
+      <tr><td>Score</td><td>45.0, "high risk"</td><td>32.5, "extreme risk"</td></tr>
+    </table>
+  </div>
+  <p>The pools were created 26 seconds apart. The liquidity differs by $4.61 and the price by 1.56%. The ANLLY919 page records the same Token-2022 program and the same pair of metadata extensions, and both reports cap the score at 55 for the missing market cap. Same name, same program, pools half a minute apart: two launches from one batch, and one filename for both.</p>
+  <p>The 6jVGmu2k report shows what the split looks like: one wallet holding 50.05% of supply and a pump.fun bonding curve holding 49.95%. The ANLLY919 page publishes a top-10 share of 50.22% and no account breakdown, so its holder rows cannot be compared with the later audit.</p>
+  <p>One consequence is visible in the index. <code>docs/tokens.json</code>, generated as of 2026-12-10T01:36:12Z, lists 380 tokens while <code>docs/t</code> holds 386 pages. The ANLLY919 page is one of the six without an entry, because the index is built from the bundles in <code>docs/data</code> and its bundle no longer exists.</p>
+
+  <h2>Where 32.5 comes from</h2>
+  <p>The nine checks carry weights that add to 1.00. Two came back unknown and left the denominator: liquidity against market cap at 0.14 and circulating supply against FDV at 0.06. That leaves 0.80 of weight in play, which is why missing data does not drag this score down. It only caps the ceiling at 55.</p>
+  <div class="card">
+    <table>
+      <tr><th>Check</th><th>Weight</th><th>Score</th><th>Contribution</th></tr>
+      <tr><td>Trading liquidity</td><td>0.20</td><td>0.0, fail</td><td>0.0</td></tr>
+      <tr><td>Liquidity against market cap</td><td>0.14</td><td>unknown</td><td>excluded from the average</td></tr>
+      <tr><td>Volume against liquidity</td><td>0.10</td><td>0.0, fail</td><td>0.0</td></tr>
+      <tr><td>Holder concentration</td><td>0.16</td><td>0.4995, pass</td><td>0.0799</td></tr>
+      <tr><td>Mint and freeze authority</td><td>0.13</td><td>1.0, pass</td><td>0.13</td></tr>
+      <tr><td>Pool age</td><td>0.08</td><td>0.0, fail</td><td>0.0</td></tr>
+      <tr><td>Price impact on a probe trade</td><td>0.08</td><td>0.0, fail</td><td>0.0</td></tr>
+      <tr><td>Token program extensions</td><td>0.05</td><td>1.0, pass</td><td>0.05</td></tr>
+      <tr><td>Circulating supply against FDV</td><td>0.06</td><td>unknown</td><td>excluded from the average</td></tr>
+    </table>
+  </div>
+  <p><strong>0.2599 / 0.80 = 0.3249, published as 32.5.</strong> The cap note names depth against market cap, and the cap itself is 55, well above the published score, so the cap decided nothing here.</p>
+
+  <h2>The 12.5 points are one threshold</h2>
+  <p>Run the same weights with turnover passing and the total is 0.3599 over 0.80, which is 45.0. That is the number the queue recorded for the other mint. Turnover carries a weight of 0.10 against 0.80 of measured weight, so its pass or fail is worth exactly 12.5 points, and the gap between the two CHAROC rows is that check.</p>
+  <p>The threshold behind it is a band with a floor at 0.01x the pooled liquidity. On a pool of $1,988.84 that floor sits at $19.89 of 24-hour volume. This mint traded $10.72 and failed. The other mint, on a pool of $1,993.45, traded $34.92 and passed at 0.0175x. The difference in volume between the two reports is $24.20.</p>
+  <p>Two things follow. A pool this thin turns on a few dollars of trade, so the turnover check can flip on one buy, and 12.5 points is what that flip is worth. Read against the other row instead of against time, the 45.0 and the 32.5 describe two tokens, not a decline.</p>
+
+  <h2>Two accounts hold all 2 billion</h2>
+  <p>The concentration check passes. The ten largest accounts hold 50.05% of supply, under the 60% ceiling, and that list has two rows in it. One is a wallet with 1,000,935,118.52 tokens. The other carries the kind <code>pool</code> and the label "pump.fun bonding curve", with 999,064,881.48 tokens. <code>top10_raw_pct</code> reads 100.0 before the curve account is excluded, and the exclusion is the whole reason the check clears its ceiling.</p>
+  <p>The report says this plainly in its notes: "Holder concentration excludes 1 program-held account(s) worth 49.95% of supply (bonding curve or AMM vault), leaving 1 wallet(s) holding 50.05%." It also flags what it could not settle: "One wallet holds 50.05% of supply. Pool vaults are often system-owned too, so this may be liquidity custody rather than an insider. Treat it as unconfirmed until the owner is identified."</p>
+  <p>Holder count is null. So 50.05% is a share of a 2,000,000,000 supply with no count of the people behind the remainder, and the pass describes a supply that was distributed to one address.</p>
+
+  <h2>A $1,000 sell against $1,988.84, and $10.72 of trade</h2>
+  <p>The price impact check runs constant product arithmetic against half the pool reserve and returns 33.46% for a $1,000 sell. The report labels it an estimate, and it is one, computed from the reserve rather than from any observed fill. The liquidity check compares the same reserve against a $25,000 floor and fails it by a wide margin.</p>
+  <p>What the audit did observe is the trade count. Four buys and one sell by two buyers and one seller over 24 hours, $10.72 in total, and $0.00 in the final hour of that window. The same record carries a price change of +50.27%. Five trades moved the price by half, which says more about the book than about demand.</p>
+  <blockquote>A measurement taken against a $1,988.84 pool is a measurement of the pool. It cannot tell you where this token trades next, and the +50.27% in the same file is a reading of five trades, not a trend.</blockquote>
+
+  <h2>What could not be measured</h2>
+  <ul>
+    <li><strong>Market cap.</strong> CoinGecko returned HTTP 404 with <code>coin not found</code>, so <code>market_cap_usd</code> is null. Liquidity against market cap could not be computed, and that unknown is the one named in the cap note that limits any score to 55.</li>
+    <li><strong>Circulating supply against FDV.</strong> Same missing market cap. An FDV of $5,067.71 is recorded, and the share of it that circulates is not computable from that file.</li>
+    <li><strong>Holder count.</strong> <code>holder_count</code> is null. The report lists two accounts holding the full supply and cannot say how many addresses hold anything smaller.</li>
+    <li><strong>The first CHAROC audit's per-check rows.</strong> The overwrite replaced them. The 45.0 in the queue cannot be re-derived from a bundle, hash-checked, or compared check by check against the later audit. Only the rendered page survives.</li>
+    <li><strong>The first token's pool address and holder rows.</strong> The rendered page shows the top-10 share of 50.22% and no breakdown. Whether that token also had exactly one wallet plus a curve account is not in what is stored.</li>
+    <li><strong>Who deployed either mint, and who owns the 50.05% wallet.</strong> No owner lookup was performed. The report's own note asks for one before treating that wallet as an insider position.</li>
+  </ul>
+
+  <h2>What this audit does not say</h2>
+  <p>It does not say either token is a fraud, and nothing here predicts a price. It does not say the 45.0 was wrong when it was taken, since the rows behind that score are the ones that went missing.</p>
+  <p>It does say that as of 2026-12-09T04:25:12Z, mint <code>6jVGmu2k5mS3ptNmSExPw2ozDTdN9mhC5JshaAjBpump</code> had $1,988.84 pooled against a $25,000 floor, would give up 33.46% of its price on a $1,000 sell by estimate, held half its supply in a single wallet with a bonding curve holding the other half, had traded $10.72 in 24 hours and nothing in the last hour of that window, and scored 32.5 with two inputs missing from the record.</p>
+  <p>It also shows the part the queue hides. Two rows reading 45.0 and 32.5 for one ticker look like a token getting worse, and they are two tokens filed under one name.</p>
+
+  <h2>The practical line</h2>
+  <div class="card">
+    <p>If you are reading a score, read the timestamp and the filename with it. <strong>A ticker is not an identifier.</strong> Mint addresses are, and they are the only field in these reports that cannot collide.</p>
+    <p class="muted">Report: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/CHAROC.json">docs/data/CHAROC.json</a> for 6jVGmu2k. The earlier token's surviving page: <a href="https://a1lololoh79-bot.github.io/mintscope/t/ANLLY919m1rvG8ELqgX5Wb86tKk2pnVBFBY4CyTSpump.html">ANLLY919</a>. Queue records: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/workforce/queue.json">workforce/queue.json</a>. Method: nine rules, every figure tied to a ledger entry. <a href="https://youtu.be/yInikqJU4OY">Demo</a>.</p>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
+    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    It costs you nothing extra, and it supports the work behind these pages.</p>
+    <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
+    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
+    endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
+  </div>
+
+  <footer>
+    <p>Audit for 6jVGmu2k taken as of 2026-12-09T04:25:12Z; the ANLLY919 figures are as of 2026-12-09T03:23:21Z from its rendered page. Token data changes every block, and a score is only true at the moment it was fetched. Re-run before acting. Not investment advice.</p>
+  </footer>
+</div>
+</body>
+</html>
