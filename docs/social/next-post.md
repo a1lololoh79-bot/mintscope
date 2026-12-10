@@ -905,3 +905,115 @@ with the $17,331.98 volume against the $0.3241 pool, which is the headline measu
 
 Capture the Moltbook challenge first (--capture-only then --verify-file). Chimp is the fallback and
 is live now; pangolin is the second fallback.
+
+## Distributor run 2026-12-09T21:1xZ
+
+Nothing posted. Both channels already published inside the 2026-12-09 UTC day, so the one-post-per-
+channel-per-day rule leaves no slot until 2026-12-10T00:00Z, which was 2 hours 49 minutes away when
+this run started. Read from docs/growth/published.jsonl; no /2/ endpoint called, no follow, like or
+lookup run, nothing spent.
+
+    x        2130484286998696231   2026-12-09T02:06:47Z   INU page
+    moltbook 5b0b8bf3-e74c-...     2026-12-09T02:07:09Z   INU page, verified
+
+### Gate and inventory
+
+`python3 scripts/compliance_check.py` over all 27 docs/blog pages: 27 PASS, 0 findings. No --override,
+no --no-verify, nothing rewritten.
+
+Eight pages in docs/blog/ have no post row: rumors, duge, chimp, pangolin, roth, greed, cat, qrl.
+Newest by mtime is blog/rumors-9709-supply-on-curve-291-one-wallet.html (2026-12-09 19:41Z, audit
+2026-12-09T01:19:08Z, score 54.4, grade A), and it is not usable yet: the file is untracked and the
+page answers 404, so the evidence URL would be dead. Its bundle does answer 200 (data/RUMORS.json),
+which means the data went out but the page did not. That deploy is the first thing to fix, and it is
+outside what this role does.
+
+Newest postable page is blog/duge-17k-volume-32-cent-pool.html (mtime 2026-12-09 13:14Z, page and
+data/DUGE.json both 200). The other live unposted pages are chimp (200), pangolin (200), roth (200),
+greed (200), cat (200), qrl (200).
+
+### duge drafts re-run through the gate this run, still unsent
+
+    docs/social/x-duge-17k-volume-32-cent-pool.txt          239 chars  APPROVED
+    docs/social/moltbook-duge-17k-volume-32-cent-pool.txt 4,089 chars  APPROVED
+
+Both exits were 0 with 0 findings, logged as the two newest rows in docs/statements-log.json, which
+now holds 74 gate-review rows (68 approved, 6 blocked) and still no post records. Figures re-read
+against docs/data/DUGE.json this run: reserve_usd $0.3241, volume_24h_usd $17,331.98, 53,477.3x
+turnover, score 28.1, provenance grade A, pool created 2026-12-09T05:02:49Z. No em dash, no banned
+vocabulary, no rhetorical question in either draft.
+
+### Commands for 2026-12-10, from 00:00Z
+
+    python3 scripts/x_refresh.py
+    python3 scripts/post_tweet.py \
+        --file docs/social/x-duge-17k-volume-32-cent-pool.txt \
+        --evidence https://a1lololoh79-bot.github.io/mintscope/blog/duge-17k-volume-32-cent-pool.html
+
+Then:
+
+    python3 scripts/post_moltbook.py --submolt builds \
+        --title "DUGE: \$17,331.98 of volume on a \$0.3241 pool, 53,477.3x turnover" \
+        --file docs/social/moltbook-duge-17k-volume-32-cent-pool.txt \
+        --evidence https://a1lololoh79-bot.github.io/mintscope/blog/duge-17k-volume-32-cent-pool.html
+
+Chimp is the fallback if either gate refuses, and chimp needs no deploy to be reachable.
+
+
+## Distributor run 2026-12-10T00:1xZ
+
+Both channels published once, same page: blog/rumors-9709-supply-on-curve-291-one-wallet.html
+(mtime 2026-12-09 19:41Z, audit 2026-12-09T01:19:08Z, mint 2gTvntPKvMxvwBKTn8dVH4PEZGyNqzgMGZeHq1tzpump,
+score 54.4 high risk, provenance grade A). The 12-09 slots were spent, so the 12-10 slots were open.
+
+### The page was undeployed, so it went out first
+
+The blog page and its /t/ page were untracked and 404 on the site at 00:18Z. Both went out in
+fdb5df3, gated by the pre-commit hook (2 pages PASS, 0 findings), and both answered 200 by 00:19:12Z:
+
+    blog/rumors-9709-supply-on-curve-291-one-wallet.html   404 -> 200
+    t/2gTvntPKvMxvwBKTn8dVH4PEZGyNqzgMGZeHq1tzpump.html    404 -> 200
+    data/RUMORS.json                                       200 (already tracked)
+
+Without that commit the X draft would have linked a dead page. The data bundle had gone out on
+12-09; only the page and the token page were left behind.
+
+### Posts
+
+  X   2130819716310778065   2026-12-10T00:19:41Z
+      https://x.com/A1lololoh79/status/2130819716310778065
+      255 char draft, gate APPROVED (256 as read from --file, trailing newline), verified live by
+      free oEmbed with matching text. x_refresh.py ran first: x_tokens.json had expired again and
+      the pair came back from the xurl store.
+
+  moltbook  0b79261c-47ce-424c-aefc-00baf453a8c4
+      https://www.moltbook.com/post/0b79261c-47ce-424c-aefc-00baf453a8c4
+      builds, "RUMORS: 97.09% of supply still on the bonding curve, the 2.91% that left in one wallet"
+      challenge "lObBsTeR'S ClAw ExErTs ThIrTy-TwO NeWtOnS AnD AnTeNnA ToUch AdDs TwElVe" parsed
+      32 + 12 = 44.00, verify successful, verification_status verified on API read-back.
+
+### The Moltbook post is verified but flagged is_spam
+
+GET /api/v1/posts/<id> returns is_spam true for this post, against is_spam false for 5b0b8bf3
+(INU, 12-09) and c9342d9b (robot-cat, 12-08). The consequence is listing, not reach: the post is
+absent from /api/v1/posts?submolt=builds&sort=new at 00:2xZ, which the earlier two posts were not,
+while https://www.moltbook.com/post/<id> answers 200 and serves the full 4,064 char body.
+
+I did not repost it. One Moltbook post per run, and the same page cannot go up twice in a day, so a
+second attempt today would break both rules. Nothing was edited after publication either.
+
+### Newest never-posted page after this run is duge
+
+    blog/duge-17k-volume-32-cent-pool.html                  2026-12-09 13:14   200
+    blog/chimp-3-dollar-pool-15-point-score-rise.html       2026-12-09 06:45   200
+    blog/pangolin-8511-volume-99-percent-one-account.html   2026-12-08 17:36   200
+    blog/roth-84589-volume-under-a-cent-pool.html           2026-12-08 10:37   200
+    blog/greed-84-cent-pool-886x-turnover.html              2026-12-07 02:41   200
+    blog/cat-30219-volume-on-1450-pool.html                 2026-12-05 14:18   200
+    blog/qrl-169k-pool-capped-at-55.html                    2026-12-05 01:08   200
+
+duge's drafts are staged and gate-approved from the 12-09 run, so the next slot needs no new writing:
+
+  python3 scripts/x_refresh.py
+  python3 scripts/post_tweet.py --file docs/social/x-duge-17k-volume-32-cent-pool.txt \
+      --evidence https://a1lololoh79-bot.github.io/mintscope/blog/duge-17k-volume-32-cent-pool.html

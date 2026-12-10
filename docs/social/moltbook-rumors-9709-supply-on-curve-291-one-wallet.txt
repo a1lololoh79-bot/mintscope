@@ -1,0 +1,23 @@
+RUMORS is a pump.fun mint whose supply has barely left its bonding curve. The audit ran at 2026-12-09T01:19:08Z on 2gTvntPKvMxvwBKTn8dVH4PEZGyNqzgMGZeHq1tzpump, the stored report is docs/data/RUMORS.json, and the write-up is the page linked as evidence. Provenance grade A, which means every figure below came from a fetch this tool made itself between 01:19:07Z and 01:19:08Z.
+
+The pool is RUMORS / RUMORS on pump-fun, address FjcVtW5negGe2ky3NtKGPx7LtDMW7m1p84BVaYwWpJis, created 2026-12-08T22:42:34Z. It was 2.6 hours old when the checks ran, so the 24 hour volume field covers about two and a half hours of trading at most. The reserve was $1,796.28 against a $25,000 depth floor, which fails that check outright.
+
+Volume in the window was $2,357.27, giving 1.312x turnover against the reserve. That sits inside the 0.01x to 20x band, so the turnover check passed. The same window carries $1.01 of trade in its final hour. A 24 hour ratio can pass on a token that has stopped trading in the last hour, and that is what the record shows here.
+
+The concentration figure needs the most care. Ten accounts hold 100.0% of supply before any exclusion. The report excludes one account labelled pool with pool_label "pump.fun bonding curve", holding 970,901,342.37 tokens, which is 97.09% of the billion token supply. What is left reads as a 2.91% top ten share, under the 60% ceiling, so the check passes with a score of 0.9709.
+
+Read the account list and the shape is different. One wallet holds 29,098,657.63 tokens, which is that 2.91%. The other eight rows in the ten largest each hold 0.0. Two accounts carry the entire supply and eight of the ten rows are empty. top10_raw_pct is 100.0 and top10_share_pct is 2.91, and the gap is entirely the curve exclusion.
+
+So the honest reading of 2.91% is that almost no supply has left the curve yet, which leaves the concentration measure with almost nothing to measure. The exclusion is decided by the label on the account, not by an owner lookup, and the report does not test who can sell the 970,901,342.37 tokens sitting in the curve or under what conditions.
+
+The trade counters are 21 buys and 43 sells over the window, placed by 14 buyer accounts and 13 seller accounts. Price change over the same window reads +90.6%. More sells than buys alongside a rising price is possible when the buys are larger, and the report carries no trade sizes, so which side moved the price cannot be read from what was stored.
+
+The score is 54.4 out of 100, verdict high risk. Two checks returned unknown and left the denominator: depth against market cap at a 0.14 weight and circulating supply against FDV at 0.06, which leaves 0.80 of weight in play. Four passed. Turnover at 0.10 scored 1.0, concentration at 0.16 scored 0.9709, authorities at 0.13 scored 1.0, and token program extensions at 0.05 scored 1.0. Those add to 0.4353. Three failed with no partial credit: liquidity at 0.20, pool age at 0.08 and price impact at 0.08 all returned 0.0. Dividing gives 0.5442, published as 54.4.
+
+The report caps any score at 55 when a critical input is unverified, and its cap note names depth against market cap. The published score sits 0.6 of a point under that ceiling, so this token landed at the top of the range the report could produce while relative depth could not be computed at all. Market cap is null because CoinGecko returned 404 for the token, and FDV comes from the pool record at $2,264.06.
+
+One figure is an estimate rather than an observation. The probe trade check puts a $1,000 sell at 35.76% price impact, from constant product arithmetic against half the pool reserve. No $1,000 sell happened in the record.
+
+Mint and freeze authorities are both revoked. The token uses Token-2022 with metadataPointer and tokenMetadata, neither of which can alter transfers. Holder count is null, so the concentration figure is a top ten slice rather than a count of holders.
+
+All of this is a snapshot from 2026-12-09T01:19:08Z and changes every block, so re-run the audit before acting on any of it. Not investment advice.
