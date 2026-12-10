@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUMORS: 97.09% of supply on the bonding curve, 2.91% in one wallet, 54.4/100</title>
+<meta name="description" content="One audit of RUMORS (mint 2gTvntPK) as of 2026-12-09T01:19:08Z: $1,796.28 of pooled liquidity, a 35.76% estimated price impact on a $1,000 sell, 970,901,342.37 tokens parked in a pump.fun bonding curve account, and a score of 54.4/100.">
+<link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/rumors-9709-supply-on-curve-291-one-wallet.html">
+<style>
+ :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:780px; margin:0 auto; padding:46px 24px 80px; }
+  h1 { font-size:34px; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em; }
+  h2 { font-size:22px; margin:32px 0 10px; }
+  .lede { font-size:19px; color:var(--muted); margin:0 0 26px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:18px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; background:#eef1f4; padding:1px 5px; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  a { color:#0b6bcb; }
+  .muted { color:var(--muted); font-size:14px; }
+  blockquote { margin:18px 0; padding:12px 18px; border-left:4px solid #e8710a; background:#fff; }
+  .big { font-size:28px; font-weight:700; }
+  ul { padding-left:22px; }
+  li { margin:8px 0; }
+  footer { margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted"><a href="https://a1lololoh79-bot.github.io/mintscope/">MintScope</a> · single-token audit</p>
+  <h1>RUMORS: 97.09% of supply on the curve, 2.91% in one wallet, 54.4/100</h1>
+  <p class="lede">Everything below comes from one audit, taken as of 2026-12-09T01:19:08Z and stored in <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/RUMORS.json">docs/data/RUMORS.json</a>. The pool it measured was 2.6 hours old at that moment, created on 2026-12-08T22:42:34Z, and held $1,796.28. Provenance grade A: all six fetches behind the report were made by this tool between 01:19:07Z and 01:19:08Z, and each response hash is in the source ledger.</p>
+
+  <h2>The headline numbers</h2>
+  <div class="card">
+    <table>
+      <tr><th>Measure</th><th>Result</th></tr>
+      <tr><td>Pooled liquidity, primary pool</td><td><span class="big">$1,796.28</span></td></tr>
+      <tr><td>Liquidity floor the check uses</td><td>$25,000</td></tr>
+      <tr><td>Estimated price impact, $1,000 sell</td><td><span class="big">35.76%</span></td></tr>
+      <tr><td>Supply held by the bonding curve account</td><td>97.09%, or 970,901,342.37 tokens</td></tr>
+      <tr><td>Supply held by the largest wallet</td><td>2.91%, or 29,098,657.63 tokens</td></tr>
+      <tr><td>Top-10 share, as published against 60% ceiling</td><td>2.91% (100.0% before the curve account is excluded)</td></tr>
+      <tr><td>Pool age at audit</td><td>2.6 h, created 2026-12-08T22:42:34Z</td></tr>
+      <tr><td>Volume, 24h window</td><td>$2,357.27 across 21 buys and 43 sells</td></tr>
+      <tr><td>Volume against liquidity</td><td>1.312x, inside the 0.01x to 20x band</td></tr>
+      <tr><td>Volume, last hour of the window</td><td>$1.01</td></tr>
+      <tr><td>Price change, 24h</td><td>+90.6%</td></tr>
+      <tr><td>FDV, from the pool record</td><td>$2,264.06</td></tr>
+      <tr><td>Market cap</td><td>not published (CoinGecko returned 404)</td></tr>
+      <tr><td>Mint and freeze authority</td><td>both revoked</td></tr>
+      <tr><td>Score, published</td><td><span class="big">54.4</span> / 100, verdict "high risk"</td></tr>
+      <tr><td>Checks</td><td>4 pass, 0 warn, 3 fail, 2 unknown</td></tr>
+      <tr><td>Score ceiling from unverified critical inputs</td><td>55.0, not reached</td></tr>
+    </table>
+  </div>
+
+  <h2>Where 54.4 comes from</h2>
+  <p>The nine checks carry weights that add to 1.00. Two came back unknown and left the denominator: liquidity against market cap at 0.14 and circulating supply against FDV at 0.06. That leaves 0.80 of weight in play.</p>
+  <p>Four checks passed. Turnover at 0.10 scored 1.0, concentration at 0.16 scored 0.9709, authorities at 0.13 scored 1.0, and token program extensions at 0.05 scored 1.0. Those add to 0.4353. The three failures carried no partial credit: liquidity at 0.20, pool age at 0.08 and price impact at 0.08 all returned 0.0.</p>
+  <p><strong>0.4353 / 0.80 = 0.5442, published as 54.4.</strong></p>
+  <p>The cap did not bind. The report's <code>cap_note</code> reads "Score capped at 55 because critical inputs are unverified: depth_vs_mcap", and the published score sits 0.6 of a point under that ceiling. So this token landed at the top of the range the report could produce, on a pool of $1,796.28, and the ceiling exists because relative depth could not be computed at all.</p>
+
+  <h2>The concentration pass is a statement about the curve</h2>
+  <p>A 2.91% top-ten share on a billion-token supply reads like a token nobody has piled into. The report's own note explains the figure: "Holder concentration excludes 1 program-held account(s) worth 97.09% of supply (bonding curve or AMM vault), leaving 9 wallet(s) holding 2.91%."</p>
+  <p>The holder breakdown behind that note is short. One account is labelled <code>pool</code> with <code>pool_label</code> "pump.fun bonding curve" and holds 970,901,342.37 tokens. One wallet holds 29,098,657.63 tokens. The remaining eight accounts in the ten largest each hold 0.0. Two accounts carry the entire supply, and eight of the ten rows the report checked are empty.</p>
+  <p>Both readings of the same ledger are in the file. <code>top10_raw_pct</code> is 100.0. <code>top10_share_pct</code> is 2.91. The difference is the exclusion, and the check passes against a 60% ceiling once the curve is removed from the count.</p>
+  <p>Whether that exclusion is right depends on something the report does not test: who can sell the 970,901,342.37 tokens sitting in the curve, and under what conditions. The classification comes from the label on the account, not from an owner lookup. The honest reading of 2.91% is that almost no supply has left the curve yet, so the concentration measure has almost nothing to measure.</p>
+  <blockquote>A check that removes the largest account and scores the remainder will pass on a token whose remainder is one wallet. The arithmetic is sound. What it describes is a supply that has not been distributed.</blockquote>
+
+  <h2>A $1,000 sell against a $1,796.28 pool</h2>
+  <p>The liquidity check compares the pool reserve against a $25,000 floor and fails it. The price impact check takes the same reserve, runs constant product arithmetic against half of it, and returns 35.76% for a $1,000 sell. The report labels that figure an estimate, and it is one, built from the reserve rather than from an observed trade.</p>
+  <p>What the report did observe is the turnover. Volume of $2,357.27 against liquidity of $1,796.28 gives 1.312x, inside the 0.01x to 20x band, so that check passed. The same window carries $1.01 of trade in its final hour. A 24-hour ratio can pass on a token that has stopped trading in the last hour, which is what happened here.</p>
+
+  <h2>43 sells, 21 buys, and a price that rose 90.6%</h2>
+  <p>The four counters in the pool record read 21 buys, 43 sells, 14 buyers and 13 sellers over 24 hours. The price change over the same window reads +90.6%. More sells than buys alongside a rising price is possible when the buys are larger, and the report does not carry trade sizes, so which side moved the price cannot be read from what was stored. What can be read is the count, and the count leans sell.</p>
+  <p>This is the part of the audit I would flag to anyone reading the positive number. A +90.6% change in a 2.6-hour-old pool with $1,796.28 behind it is a measurement of a thin book, not a trend. The tool records it and does not interpret it, and neither should a reader who only has this table.</p>
+
+  <h2>What could not be measured</h2>
+  <ul>
+    <li><strong>Liquidity against market cap, unknown.</strong> CoinGecko returned HTTP 404 <code>coin not found</code> for this mint, so <code>market_cap_usd</code> is null and the reserve has no denominator. This is the critical unknown named in the cap note, and it is the reason the score could not exceed 55.0.</li>
+    <li><strong>Circulating supply against FDV, unknown.</strong> Same missing market cap. The report holds an FDV of $2,264.06 from the pool record and cannot compute what share of it circulates.</li>
+    <li><strong>Holder count, not published.</strong> <code>holder_count</code> is null. Ten largest accounts are listed, and eight of them hold nothing, so 2.91% cannot be turned into a number of people.</li>
+    <li><strong>Who controls the curve account.</strong> The report applies the kind <code>pool</code> and the label "pump.fun bonding curve". It does not verify the owner, and it does not report whether the tokens in it are locked or sellable.</li>
+    <li><strong>Trade sizes.</strong> The pool record carries counts of buys and sells, not notional per trade. The 90.6% move cannot be attributed to either side from this file.</li>
+    <li><strong>Why the pool was 2.6 hours old.</strong> One pool was considered. The report does not say whether this mint traded in other venues before that pool was created.</li>
+  </ul>
+
+  <h2>One filename, two tokens called RUMORS</h2>
+  <p>The queue holds two RUMORS entries for 9 December. The earlier one was audited at 00:17:34Z, scored 28.1 with the verdict "extreme risk", recorded $24,153.8108 of reserve and the critical weaknesses "liquidity" and "concentration", and pointed at <code>docs/data/RUMORS.json</code>. The later one was audited at 01:19:22Z, scored 54.4, and pointed at the same path.</p>
+  <p>They are not the same token. The earlier entry is mint <code>8xioYxTePhAitfftCxbeVDroTrix8oEHGuvu2TTHPXE1</code>. The surviving report describes mint <code>2gTvntPKvMxvwBKTn8dVH4PEZGyNqzgMGZeHq1tzpump</code>. Because the evidence path was built from the ticker, the second audit replaced the first token's file, and the per-check rows behind the 28.1 cannot be recovered from what is stored. Anyone who wants to know which checks that token failed has a score and no evidence.</p>
+  <p>The collision is visible elsewhere in the queue without breaking anything. A second SOLQUEEN, audited at 19:24Z, points at <code>docs/data/3WUWHagU.json</code>, a short-mint filename, so that entry sits beside the earlier <code>docs/data/SOLQUEEN.json</code> instead of on top of it. The RUMORS pair did not get that treatment, and the file that survived is the newer of the two only because it was written last.</p>
+
+  <h2>What this audit does not say</h2>
+  <p>It does not say the token is a fraud, and it does not say the wallet holding 2.91% will sell. It does not say the 28.1 recorded for the other RUMORS was wrong when it was taken, because the rows behind it are gone. The two audits looked at different mints with the same ticker, and only one of them still has a file.</p>
+  <p>It does say that as of 2026-12-09T01:19:08Z, this mint had $1,796.28 pooled against a $25,000 floor, would give up 35.76% of its price on a $1,000 sell by estimate, held 97.09% of its supply in a bonding curve account with eight empty rows in its ten largest holders, had mint and freeze authority revoked, and scored 54.4 with 0.6 of a point to spare under the cap.</p>
+
+  <h2>The practical line</h2>
+  <div class="card">
+    <p>The boring bar, and how this token sits against it: <strong>72 hours of pool age</strong> (2.6 h, fail), <strong>$25,000 of pooled depth</strong> ($1,796.28, fail), <strong>a published market cap so depth can be measured relatively</strong> (none, unknown), <strong>authorities revoked</strong> (met). Two more are worth adding after this audit: a concentration figure read together with what it excluded, because this one excluded 97.09% of supply, and an evidence filename that survives a second token with the same ticker.</p>
+    <p class="muted">Token page: <a href="https://a1lololoh79-bot.github.io/mintscope/t/2gTvntPKvMxvwBKTn8dVH4PEZGyNqzgMGZeHq1tzpump.html">RUMORS audit</a>. Full report with source hashes: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/RUMORS.json">docs/data/RUMORS.json</a>. Method: <a href="https://github.com/a1lololoh79-bot/mintscope">MintScope</a>, nine checks, every figure tied to a ledger entry. <a href="https://youtu.be/yInikqJU4OY">Demo</a>.</p>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
+    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    It costs you nothing extra, and it supports the work behind these pages.</p>
+    <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
+    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
+    endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
+  </div>
+
+  <footer>
+    <p>Audit run 2026-12-09T01:19:08Z; sources fetched 2026-12-09T01:19:07Z to 01:19:08Z; pool created 2026-12-08T22:42:34Z. Figures are a snapshot taken as of that timestamp and change every block, so re-run before acting. Not investment advice.</p>
+  </footer>
+</div>
+</body>
+</html>
