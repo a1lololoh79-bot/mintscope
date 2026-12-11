@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GABERIL: one wallet holds 82.38% and the pool is 2.6 hours old</title>
+<meta name="description" content="A single-token audit of GABERIL as of 2026-12-10T00:34:10Z: one wallet holds 800,947,998.74 of 972,242,116.42 tokens, $50,567.39 of 24h volume across 646 trades, $14,448.39 of pooled liquidity, and a score of 50.7 capped at 55 by two unmeasured checks.">
+<link rel="canonical" href="https://a1lololoh79-bot.github.io/mintscope/blog/gaberil-82-percent-one-wallet.html">
+<style>
+ :root { --ink:#16181d; --muted:#5b6270; --line:#e3e6ea; --bg:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  .wrap { max-width:780px; margin:0 auto; padding:46px 24px 80px; }
+  h1 { font-size:34px; line-height:1.2; margin:0 0 10px; letter-spacing:-.02em; }
+  h2 { font-size:22px; margin:32px 0 10px; }
+  .lede { font-size:19px; color:var(--muted); margin:0 0 26px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin:18px 0; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:14px; background:#eef1f4; padding:1px 5px; border-radius:4px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+  a { color:#0b6bcb; }
+  .muted { color:var(--muted); font-size:14px; }
+  blockquote { margin:18px 0; padding:12px 18px; border-left:4px solid #e8710a; background:#fff; }
+  .big { font-size:28px; font-weight:700; }
+  ul { padding-left:22px; }
+  li { margin:8px 0; }
+  footer { margin-top:48px; border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted"><a href="https://a1lololoh79-bot.github.io/mintscope/">MintScope</a> · single-token audit</p>
+  <h1>GABERIL: one wallet holds 82.38% and the pool is 2.6 hours old</h1>
+  <p class="lede">This is one audit of one mint. The figures are true as of 2026-12-10T00:34:10Z and stored in <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/GABERIL.json">docs/data/GABERIL.json</a>. The main pool was created at 2026-12-09T21:58:52Z, so it was 2.6 hours old when the nine checks ran. Provenance grade A: all six fetches behind these numbers were made by this tool and their response hashes sit in the source ledger. Data changes every block, so re-run the audit before acting on any of it.</p>
+
+  <h2>The headline numbers</h2>
+  <div class="card">
+    <table>
+      <tr><th>Measure</th><th>Result</th></tr>
+      <tr><td>Largest non-pool wallet</td><td><span class="big">82.38%</span> of supply, 800,947,998.74 tokens</td></tr>
+      <tr><td>Second largest wallet</td><td>15.65%, 152,203,515.39 tokens</td></tr>
+      <tr><td>Those two wallets together</td><td>98.04%</td></tr>
+      <tr><td>Top-10 share, pool accounts excluded</td><td>99.94% across eight wallets</td></tr>
+      <tr><td>Pooled liquidity, primary pool</td><td>$14,448.39</td></tr>
+      <tr><td>Pool volume, 24h window</td><td>$50,567.39</td></tr>
+      <tr><td>Trades in that window</td><td>646 (294 buys, 352 sells)</td></tr>
+      <tr><td>Distinct traders</td><td>291 (199 buyers, 92 sellers)</td></tr>
+      <tr><td>Price change, 24h</td><td>+40.93%</td></tr>
+      <tr><td>Estimated price impact, $1,000 sell</td><td>6.47%</td></tr>
+      <tr><td>FDV, from the token record</td><td>$47,744.55</td></tr>
+      <tr><td>Market cap</td><td>not published (CoinGecko returned 404)</td></tr>
+      <tr><td>Mint and freeze authority</td><td>both revoked</td></tr>
+      <tr><td>Score</td><td><span class="big">50.7</span> / 100, verdict "high risk"</td></tr>
+      <tr><td>Checks</td><td>3 pass, 2 warn, 2 fail, 2 unknown</td></tr>
+      <tr><td>Ceiling from unverified critical inputs</td><td>55.0</td></tr>
+    </table>
+  </div>
+
+  <h2>The concentration failure carries the most weight</h2>
+  <p>The mint has 972,242,116.42 tokens in existence. One account holds <strong>800,947,998.74</strong> of them, which the report labels a wallet rather than a pool vault. A second holds 152,203,515.39. Between them that is 98.04% of the supply, and the remaining six wallets bring the eight-wallet total to 99.94% once the two pool accounts are removed from the ranking.</p>
+  <p>The exclusion is fair: the two accounts hold 614,053.95 tokens between them, 0.06% of supply, and the report names the adjustment in its notes. Every account left in the ranking is labelled a wallet, and the eight wallets together cover 99.94% of supply against a 60% ceiling. The check scored 0.0 on its 0.16 weight.</p>
+  <blockquote>The report attaches its own caveat, and it is worth repeating: a pool vault can be system-owned and look exactly like a wallet. For this token the two vaults were identified and excluded, but the owner of the 82.38% account is not identified, so the balance is confirmed and who controls it is not.</blockquote>
+
+  <h2>Around that supply, the market is busy</h2>
+  <p>The pool did <strong>$50,567.39</strong> of volume in 24 hours across 646 trades. Sells made up the larger share of those trades at 352 against 294 buys, while the account count leaned the other way with 199 buyers and 92 sellers. The pool record puts the price 40.93% higher than a day earlier. Against $14,448.39 of pooled depth, that volume is 3.50 times the liquidity, which sits inside the 0.01x to 20x band the turnover check treats as normal trading rather than churn. It passed with a full point.</p>
+  <p>The price-impact figure is a model, not a measurement. A $1,000 sell would move the price about 6.47%, using the constant-product method against half the pool reserve, which earns a warning and a partial score of 0.45. Against the $25,000 floor, the pool holds 58% of the required depth, so the liquidity check warns as well.</p>
+
+  <h2>What 50.7 does and does not say</h2>
+  <p>The score combines nine weighted checks and lands at 50.7 out of 100. Turnover passed with a full point, and both mint and freeze authority are revoked. The token program is 2022 with two extensions, <code>metadataPointer</code> and <code>tokenMetadata</code>, and neither changes transfer behaviour. Liquidity and price impact warned, while concentration and pool age failed. Two checks could not be scored at all.</p>
+  <p>The pool-age failure is structural rather than a judgement about this token. A pool that is 2.6 hours old has no 72-hour history to read, and the check says so. Any token audited at this age fails it, so an "extreme risk" label on a two-hour-old pool says as much about the clock as about the token.</p>
+  <p>What remains is a supply question the market has not answered: eight wallets hold essentially all of a token that 291 accounts traded in a day. That is not evidence of fraud. It is evidence that the float is thin enough for one seller to clear the book, and the report says exactly that.</p>
+
+  <h2>What could not be measured</h2>
+  <p>Two checks returned <code>UNKNOWN</code>, and both trace to the same missing input: no market cap.</p>
+  <ul>
+    <li><strong>Liquidity against market cap.</strong> CoinGecko returned <code>404 coin not found</code> for this mint, so there is no market cap to divide the $14,448.39 of depth by. Relative depth is therefore unmeasured, not good.</li>
+    <li><strong>Circulating supply against FDV.</strong> The token record carries an FDV of $47,744.55, but no market cap, so the unlocked share cannot be computed.</li>
+  </ul>
+  <p>Two smaller gaps are worth naming. The holder count is <code>null</code>, so the audit read balances without knowing how many accounts exist, and the 2.6-hour pool age means there is no trading history beyond the single 24-hour window. Also unmeasured: who controls the wallet holding 82.38%.</p>
+  <p>Because one of the unknown checks is critical, the score is capped at 55 regardless of how the other checks land. A token with perfect marks in every measurable category would still read 55 today. That cap is deliberate: a score built on a missing input should not read as a clean bill of health.</p>
+
+  <h2>The practical line</h2>
+  <div class="card">
+    <p>The audit describes a token whose trading is real and whose ownership is not distributed. The number to watch is the 82.38% balance: while it stays above 60% of supply, the concentration check has no route to a pass, however many accounts buy in.</p>
+    <p class="muted">Report: <a href="https://github.com/a1lololoh79-bot/mintscope/blob/main/docs/data/GABERIL.json">docs/data/GABERIL.json</a>. Token page: <a href="https://a1lololoh79-bot.github.io/mintscope/t/DsYy8rG5iHiB9Yk8i7FEzXprAmtHpwUBahgBtGh3b29Z.html">GABERIL audit</a>. Method: <a href="https://github.com/a1lololoh79-bot/mintscope">MintScope</a>, nine rules, every figure tied to a ledger entry. <a href="https://youtu.be/yInikqJU4OY">Demo</a>.</p>
+  </div>
+
+  <div class="card" style="margin-top:28px">
+    <p><strong>Where the trade actually happens.</strong> Checking a token is half the job; the other half is the venue you buy on.
+    If the audit passes and you still want in, this is the exchange we have an account on, <a href="https://www.binance.com/register?ref=95350655" rel="sponsored noopener" target="_blank">open a Binance account with code 95350655</a>.
+    It costs you nothing extra, and it supports the work behind these pages.</p>
+    <p class="muted">Affiliate disclosure: some links on this site are referral links, and this site may earn a commission
+    if you sign up through them. That has no effect on the numbers in any audit: each figure still comes from the public
+    endpoint named next to it, and a token that fails a check is reported as failing whether or not you trade it. Binance and the other venues named on this site are not available in the EU/EEA, UK, USA, Singapore, Hong Kong and other restricted jurisdictions, and nothing here is directed at residents of a restricted jurisdiction. Check your own eligibility before signing up.</p>
+  </div>
+
+  <footer>
+    <p>Audit generated 2026-12-10T00:34:10Z against the CoinGecko onchain API and Solana RPC. Token data changes every block; re-run before acting. Not investment advice.</p>
+  </footer>
+</div>
+</body>
+</html>
