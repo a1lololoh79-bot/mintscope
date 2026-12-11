@@ -552523,6 +552523,31 @@
         }
       ],
       "verdict": "pass"
+    },
+    {
+      "reviewed_at": "2026-12-11T01:34:34.037282Z",
+      "rules_version": "2026-12-02.1",
+      "pages": [
+        {
+          "page": "docs/blog/gaberil-82-percent-one-wallet.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        },
+        {
+          "page": "docs/t/DsYy8rG5iHiB9Yk8i7FEzXprAmtHpwUBahgBtGh3b29Z.html",
+          "affiliate_links": [
+            "ref=95350655",
+            "binance.com/register"
+          ],
+          "findings": [],
+          "verdict": "pass"
+        }
+      ],
+      "verdict": "pass"
     }
   ]
 }

@@ -1,0 +1,19 @@
+GABERIL is a token whose supply sits in a handful of wallets and whose pool is younger than a working day. The audit ran at 2026-12-10T00:34:10Z on DsYy8rG5iHiB9Yk8i7FEzXprAmtHpwUBahgBtGh3b29Z. The stored report is docs/data/GABERIL.json, and the page linked as evidence carries the same figures. Provenance grade A: all six fetches behind these numbers came from this tool, and their response hashes sit in the source ledger.
+
+The mint has 972,242,116.42 tokens in existence. One account holds 800,947,998.74 of them, which is 82.38% of supply. A second holds 152,203,515.39, or 15.65%. The two together are 98.04%. Once the two pool vaults are removed from the ranking, the eight largest wallets still cover 99.94% of supply against the 60% ceiling the check applies. The report names that adjustment and shows the excluded accounts hold 0.06% of supply between them, so the exclusion is not what produces the result.
+
+That check failed and scored nothing on a 0.16 weight. The report attaches its own caveat: a pool vault can be system owned and look exactly like a wallet. For this token the two vaults were identified and removed, but nobody has established who controls the account holding 82.38%. The balance is confirmed. The owner is not.
+
+The pool was created at 2026-12-09T21:58:52Z, which made it 2.6 hours old when the checks ran. Any token audited at that age fails the pool age check, because there is no 72 hour history to read. That failure is about the clock as much as about the token.
+
+Around that young pool the trading is real. Volume over the 24 hour window was $50,567.39 across 646 trades, split 294 buys and 352 sells, placed by 291 accounts, 199 of them buying and 92 selling. Pooled liquidity is $14,448.39 against a $25,000 depth floor, which is 58% of the required depth and a warning rather than a failure. A $1,000 sell is estimated at 6.47% price impact, from constant product arithmetic against half the reserve; no trade of that size appears in the record. Price change over the window reads +40.93%.
+
+The score is 50.7 out of 100, verdict high risk. Three checks passed. Two warned, two failed, and two came back unknown. Both unknowns trace to one missing input: CoinGecko returned 404 for this mint, so there is no market cap, and without one the depth against market cap check and the circulating supply against FDV check cannot run. The token record carries an FDV of $47,744.55 and no market cap. Holder count is null, so the concentration figures are a slice of the largest balances rather than a share of a known set of holders.
+
+One of the unknown checks is critical, and the report caps the score at 55 no matter how the rest lands. This token scored 4.3 points under that ceiling.
+
+Mint and freeze authority are both revoked. The token program is 2022 with two extensions, metadataPointer and tokenMetadata, and neither changes transfer behaviour.
+
+The number worth watching is the 82.38% balance. While it stays above 60% of supply, the concentration check has no route to a pass, however many accounts buy.
+
+All of this is a snapshot from 2026-12-10T00:34:10Z, and token data changes every block, so re-run the audit before acting on any of it. Not investment advice.
